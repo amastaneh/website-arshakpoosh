@@ -1,0 +1,25 @@
+# Arshak Poosh — implementation
+
+## Start locally
+
+```sh
+npm ci
+cp .env.example .env.local
+npm run dev
+```
+
+Set `ADMIN_PASSWORD` to a unique strong password and `ADMIN_SESSION_SECRET` to at least 32 random characters (e.g. `openssl rand -hex 32`). Never commit these values. In Vercel, add both as server-side Environment Variables and redeploy. The admin session is an eight-hour signed HttpOnly cookie. Use a strong password and configure platform-level rate limiting before public production admin use.
+
+## Deployment
+
+Import this GitHub repository in Vercel, select Next.js, use the default install/build settings, and add the environment variables above. No database is required.
+
+The admin maintains a local browser draft; it does not mutate production data. Download `products.json`, review it, replace `data/products.json` in GitHub, and redeploy. Image upload is intentionally reserved for phase two. The typed catalog interface can later be backed by Neon.
+
+## Initial data and assets
+
+- Ten entries; first two have 100 stock each, eight are upcoming with no invented price.
+- The supplied **UI mockups**, not standalone product photographs, were the source of the extracted pajama illustrations and brand motif. Navy has five cropped reference views; brown has one flat-lay until matching photos arrive. Replace with original photos before using as a verified product gallery.
+- The initial price 380,000 toman follows the supplied home/detail mockups; other mockups show differing figures. Confirm both prices and size availability before launch.
+- Exact garment measurements were not supplied; the size table explicitly requests confirmation instead of inventing numbers.
+- Original design mockups are stored under `public/images/ui/` for reference, distinct from the implemented UI.

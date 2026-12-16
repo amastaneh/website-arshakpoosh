@@ -1,0 +1,2 @@
+import {sizes} from "@/lib/catalog";
+export function SizeTable(){return <div className="size-table-wrap"><table className="size-table"><thead><tr><th>سایز</th><th>دور کمر (سانتی‌متر)</th><th>قد شلوار (سانتی‌متر)</th></tr></thead><tbody>{sizes.map(s=><tr key={s}><th dir="ltr">{s}</th><td>نیاز به تأیید</td><td>نیاز به تأیید</td></tr>)}</tbody></table><p className="muted small">اندازه‌های دقیق هنوز ثبت نشده‌اند. پیش از سفارش برای تأیید سایز تماس بگیرید.</p></div>}

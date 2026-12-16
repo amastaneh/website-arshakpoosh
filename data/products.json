@@ -1,0 +1,228 @@
+[
+  {
+    "slug": "cotton-pajama-navy",
+    "code": "AP-001",
+    "name": "بیژامه نخی چهارخانه سرمه‌ای",
+    "category": "pajamas",
+    "color": "سرمه‌ای و فیروزه‌ای",
+    "price": 380000,
+    "stock": 100,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL",
+      "5XL"
+    ],
+    "description": "بیژامه چهارخانه با کمر کشی و فرم راحت، مناسب استراحت و استفاده روزمره در خانه. برای تأیید جنس دقیق پارچه و اندازه، پیش از سفارش با ما تماس بگیرید.",
+    "material": "پارچه نخی",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/navy-flat.webp",
+        "alt": "نمای فلت‌لی بیژامه"
+      },
+      {
+        "src": "/images/navy-poster.webp",
+        "alt": "پوستر و نمونه تن‌خور"
+      },
+      {
+        "src": "/images/navy-fit.webp",
+        "alt": "نمای تن‌خور"
+      },
+      {
+        "src": "/images/navy-texture.webp",
+        "alt": "نمای نزدیک بافت پارچه"
+      },
+      {
+        "src": "/images/navy-label.webp",
+        "alt": "نمای لیبل"
+      }
+    ]
+  },
+  {
+    "slug": "cotton-pajama-brown",
+    "code": "AP-002",
+    "name": "بیژامه نخی چهارخانه قهوه‌ای",
+    "category": "pajamas",
+    "color": "قهوه‌ای و نعنایی",
+    "price": 380000,
+    "stock": 100,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL",
+      "5XL"
+    ],
+    "description": "بیژامه چهارخانه با کمر کشی و فرم راحت، مناسب استراحت و استفاده روزمره در خانه. برای تأیید جنس دقیق پارچه و اندازه، پیش از سفارش با ما تماس بگیرید.",
+    "material": "پارچه نخی",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/brown-flat.webp",
+        "alt": "نمای فلت‌لی بیژامه"
+      }
+    ]
+  },
+  {
+    "slug": "cotton-shorts-navy",
+    "code": "AP-003",
+    "name": "شلوارک نخی سرمه‌ای",
+    "category": "shorts",
+    "color": "سرمه‌ای",
+    "price": null,
+    "stock": 0,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL",
+      "5XL"
+    ],
+    "description": "این محصول در حال آماده‌سازی و عکسبرداری است. اطلاعات نهایی و موجودی به‌زودی اعلام می‌شود.",
+    "material": "در حال تکمیل",
+    "comingSoon": true,
+    "images": []
+  },
+  {
+    "slug": "cotton-shorts-gray",
+    "code": "AP-004",
+    "name": "شلوارک نخی طوسی",
+    "category": "shorts",
+    "color": "طوسی",
+    "price": null,
+    "stock": 0,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL",
+      "5XL"
+    ],
+    "description": "این محصول در حال آماده‌سازی و عکسبرداری است. اطلاعات نهایی و موجودی به‌زودی اعلام می‌شود.",
+    "material": "در حال تکمیل",
+    "comingSoon": true,
+    "images": []
+  },
+  {
+    "slug": "cotton-undershirt-white",
+    "code": "AP-005",
+    "name": "زیرپوش نخی سفید",
+    "category": "undershirt",
+    "color": "سفید",
+    "price": null,
+    "stock": 0,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL",
+      "5XL"
+    ],
+    "description": "این محصول در حال آماده‌سازی و عکسبرداری است. اطلاعات نهایی و موجودی به‌زودی اعلام می‌شود.",
+    "material": "در حال تکمیل",
+    "comingSoon": true,
+    "images": []
+  },
+  {
+    "slug": "cotton-undershirt-black",
+    "code": "AP-006",
+    "name": "زیرپوش نخی مشکی",
+    "category": "undershirt",
+    "color": "مشکی",
+    "price": null,
+    "stock": 0,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL",
+      "5XL"
+    ],
+    "description": "این محصول در حال آماده‌سازی و عکسبرداری است. اطلاعات نهایی و موجودی به‌زودی اعلام می‌شود.",
+    "material": "در حال تکمیل",
+    "comingSoon": true,
+    "images": []
+  },
+  {
+    "slug": "lounge-pants-black",
+    "code": "AP-007",
+    "name": "شلوار راحتی مشکی",
+    "category": "lounge",
+    "color": "مشکی",
+    "price": null,
+    "stock": 0,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL",
+      "5XL"
+    ],
+    "description": "این محصول در حال آماده‌سازی و عکسبرداری است. اطلاعات نهایی و موجودی به‌زودی اعلام می‌شود.",
+    "material": "در حال تکمیل",
+    "comingSoon": true,
+    "images": []
+  },
+  {
+    "slug": "lounge-pants-gray",
+    "code": "AP-008",
+    "name": "شلوار راحتی طوسی",
+    "category": "lounge",
+    "color": "طوسی",
+    "price": null,
+    "stock": 0,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL",
+      "5XL"
+    ],
+    "description": "این محصول در حال آماده‌سازی و عکسبرداری است. اطلاعات نهایی و موجودی به‌زودی اعلام می‌شود.",
+    "material": "در حال تکمیل",
+    "comingSoon": true,
+    "images": []
+  },
+  {
+    "slug": "cotton-pajama-gray",
+    "code": "AP-009",
+    "name": "بیژامه نخی چهارخانه طوسی",
+    "category": "pajamas",
+    "color": "طوسی",
+    "price": null,
+    "stock": 0,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL",
+      "5XL"
+    ],
+    "description": "این محصول در حال آماده‌سازی و عکسبرداری است. اطلاعات نهایی و موجودی به‌زودی اعلام می‌شود.",
+    "material": "در حال تکمیل",
+    "comingSoon": true,
+    "images": []
+  },
+  {
+    "slug": "cotton-pajama-green",
+    "code": "AP-010",
+    "name": "بیژامه نخی چهارخانه سبز",
+    "category": "pajamas",
+    "color": "سبز",
+    "price": null,
+    "stock": 0,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL",
+      "5XL"
+    ],
+    "description": "این محصول در حال آماده‌سازی و عکسبرداری است. اطلاعات نهایی و موجودی به‌زودی اعلام می‌شود.",
+    "material": "در حال تکمیل",
+    "comingSoon": true,
+    "images": []
+  }
+]
