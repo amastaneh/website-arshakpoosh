@@ -1,48 +1,8 @@
 [
   {
-    "slug": "cotton-pajama-navy",
-    "code": "AP-001",
-    "name": "بیژامه نخی چهارخانه سرمه‌ای",
-    "category": "pajamas",
-    "color": "سرمه‌ای و فیروزه‌ای",
-    "price": 380000,
-    "stock": 100,
-    "sizes": [
-      "XL",
-      "XXL",
-      "XXXL",
-      "XXXXL"
-    ],
-    "description": "شلوار راحتی مردانه چهارخانه، از پارچه کتان نخ‌پنبه سنگ‌شور شده، با تن‌خور آزاد، کمر کشی و دو جیب کاربردی؛ مناسب استراحت و استفاده روزمره در خانه. مطابق مشخصات ارائه‌شده، پارچه لطیف و مناسب پوست حساس است و در برابر آب‌رفت و تغییر رنگ مقاومت دارد. برای انتخاب سایز مناسب، جدول اندازه‌ها را بررسی کنید و ۲ تا ۳ سانتی‌متر خطا در نظر بگیرید.",
-    "material": "کتان نخ‌پنبه سنگ‌شور شده",
-    "comingSoon": false,
-    "images": [
-      {
-        "src": "/images/navy/flat.webp",
-        "alt": "نمای کامل بیژامه سرمه‌ای، نمونه سایز XL"
-      },
-      {
-        "src": "/images/navy/poster.webp",
-        "alt": "پوستر معرفی بیژامه سرمه‌ای"
-      },
-      {
-        "src": "/images/navy/fit.webp",
-        "alt": "تن‌خور بیژامه سرمه‌ای، نمونه سایز XL"
-      },
-      {
-        "src": "/images/navy/folded.webp",
-        "alt": "بیژامه سرمه‌ای تا شده در فضای خانه"
-      },
-      {
-        "src": "/images/navy/label.webp",
-        "alt": "نمای نزدیک بافت، کمر کشی، دوخت و لیبل XL"
-      }
-    ]
-  },
-  {
     "slug": "cotton-pajama-brown",
     "code": "AP-002",
-    "name": "بیژامه نخی چهارخانه قهوه‌ای",
+    "name": "بیژامه نخی مردانه چهارخانه خطی قهوه‌ای و نعنایی",
     "category": "pajamas",
     "color": "قهوه‌ای و نعنایی",
     "price": 380000,
@@ -58,22 +18,582 @@
     "comingSoon": false,
     "images": [
       {
-        "src": "/images/brown/flat.webp",
-        "alt": "نمای کامل بیژامه قهوه‌ای، نمونه سایز XXL"
+        "src": "/images/products/arshakpoosh-pajama-m340-brown-mint-xxl-04.jpeg",
+        "alt": "نمای کامل بیژامه قهوه‌ای و نعنایی، نمونه سایز XXL"
       },
       {
-        "src": "/images/brown/fit.webp",
-        "alt": "تن‌خور بیژامه قهوه‌ای، نمونه سایز XXL"
+        "src": "/images/products/arshakpoosh-pajama-m340-brown-mint-xxl-01.jpeg",
+        "alt": "نمای نزدیک لیبل و دوخت بیژامه قهوه‌ای و نعنایی، نمونه سایز XXL"
       },
       {
-        "src": "/images/brown/folded.webp",
-        "alt": "بیژامه قهوه‌ای تا شده در فضای خانه"
+        "src": "/images/products/arshakpoosh-pajama-m340-brown-mint-xxl-02.jpeg",
+        "alt": "نمای تا شده بیژامه قهوه‌ای و نعنایی، نمونه سایز XXL"
       },
       {
-        "src": "/images/brown/label.webp",
-        "alt": "نمای نزدیک بافت، کمر کشی، دوخت و لیبل XXL"
+        "src": "/images/products/arshakpoosh-pajama-m340-brown-mint-xxl-03.jpeg",
+        "alt": "تن‌خور بیژامه قهوه‌ای و نعنایی، نمونه سایز XXL"
       }
-    ]
+    ],
+    "model": "M340",
+    "pattern": "چهارخانه خطی",
+    "colorKey": "brown-mint",
+    "sizeStock": {}
+  },
+  {
+    "slug": "cotton-pajama-navy",
+    "code": "AP-001",
+    "name": "بیژامه نخی مردانه چهارخانه خطی سرمه‌ای و فیروزه‌ای",
+    "category": "pajamas",
+    "color": "سرمه‌ای و فیروزه‌ای",
+    "price": 380000,
+    "stock": 100,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL"
+    ],
+    "description": "شلوار راحتی مردانه چهارخانه، از پارچه کتان نخ‌پنبه سنگ‌شور شده، با تن‌خور آزاد، کمر کشی و دو جیب کاربردی؛ مناسب استراحت و استفاده روزمره در خانه. مطابق مشخصات ارائه‌شده، پارچه لطیف و مناسب پوست حساس است و در برابر آب‌رفت و تغییر رنگ مقاومت دارد. برای انتخاب سایز مناسب، جدول اندازه‌ها را بررسی کنید و ۲ تا ۳ سانتی‌متر خطا در نظر بگیرید.",
+    "material": "کتان نخ‌پنبه سنگ‌شور شده",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-pajama-m340-navy-turquoise-xl-04.jpeg",
+        "alt": "نمای کامل بیژامه سرمه‌ای و فیروزه‌ای، نمونه سایز XL"
+      },
+      {
+        "src": "/images/products/arshakpoosh-pajama-m340-navy-turquoise-xl-01.jpeg",
+        "alt": "نمای نزدیک لیبل و دوخت بیژامه سرمه‌ای و فیروزه‌ای، نمونه سایز XL"
+      },
+      {
+        "src": "/images/products/arshakpoosh-pajama-m340-navy-turquoise-xl-02.jpeg",
+        "alt": "نمای تا شده بیژامه سرمه‌ای و فیروزه‌ای، نمونه سایز XL"
+      },
+      {
+        "src": "/images/products/arshakpoosh-pajama-m340-navy-turquoise-xl-03.jpeg",
+        "alt": "تن‌خور بیژامه سرمه‌ای و فیروزه‌ای، نمونه سایز XL"
+      },
+      {
+        "src": "/images/products/arshakpoosh-pajama-m340-navy-turquoise-xl-05.jpeg",
+        "alt": "پوستر معرفی بیژامه سرمه‌ای و فیروزه‌ای، نمونه سایز XL"
+      },
+      {
+        "src": "/images/products/arshakpoosh-pajama-m340-navy-turquoise-xl-06.jpeg",
+        "alt": "پوستر معرفی بیژامه سرمه‌ای و فیروزه‌ای، نمونه سایز XL"
+      }
+    ],
+    "model": "M340",
+    "pattern": "چهارخانه خطی",
+    "colorKey": "navy-turquoise",
+    "sizeStock": {}
+  },
+  {
+    "slug": "pajama-m210-navy-off-white",
+    "code": "M210-NAVY-OFF-WHITE",
+    "name": "بیژامه نخی مردانه چهارخانه بلوکی سرمه‌ای و استخوانی",
+    "category": "pajamas",
+    "color": "سرمه‌ای و استخوانی",
+    "price": null,
+    "stock": null,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL"
+    ],
+    "description": "شلوار راحتی مردانه چهارخانه، از پارچه کتان نخ‌پنبه سنگ‌شور شده، با تن‌خور آزاد، کمر کشی و دو جیب کاربردی؛ مناسب استراحت و استفاده روزمره در خانه. مطابق مشخصات ارائه‌شده، پارچه لطیف و مناسب پوست حساس است و در برابر آب‌رفت و تغییر رنگ مقاومت دارد. برای انتخاب سایز مناسب، جدول اندازه‌ها را بررسی کنید و ۲ تا ۳ سانتی‌متر خطا در نظر بگیرید.",
+    "material": "کتان نخ‌پنبه سنگ‌شور شده",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-pajama-m210-navy-off-white-xl-01.png",
+        "alt": "نمای کامل بیژامه سرمه‌ای و استخوانی، نمونه سایز XL"
+      }
+    ],
+    "model": "M210",
+    "pattern": "چهارخانه بلوکی",
+    "colorKey": "navy-off-white",
+    "sizeStock": {}
+  },
+  {
+    "slug": "pajama-m270-dark-navy-cream",
+    "code": "M270-DARK-NAVY-CREAM",
+    "name": "بیژامه نخی مردانه چهارخانه اسکاتلندی خط‌دار سرمه‌ای تیره و کرم",
+    "category": "pajamas",
+    "color": "سرمه‌ای تیره و کرم",
+    "price": null,
+    "stock": null,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL"
+    ],
+    "description": "شلوار راحتی مردانه چهارخانه، از پارچه کتان نخ‌پنبه سنگ‌شور شده، با تن‌خور آزاد، کمر کشی و دو جیب کاربردی؛ مناسب استراحت و استفاده روزمره در خانه. مطابق مشخصات ارائه‌شده، پارچه لطیف و مناسب پوست حساس است و در برابر آب‌رفت و تغییر رنگ مقاومت دارد. برای انتخاب سایز مناسب، جدول اندازه‌ها را بررسی کنید و ۲ تا ۳ سانتی‌متر خطا در نظر بگیرید.",
+    "material": "کتان نخ‌پنبه سنگ‌شور شده",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-pajama-m270-dark-navy-cream-xl-01.png",
+        "alt": "نمای کامل بیژامه سرمه‌ای تیره و کرم، نمونه سایز XL"
+      }
+    ],
+    "model": "M270",
+    "pattern": "چهارخانه اسکاتلندی خط‌دار",
+    "colorKey": "dark-navy-cream",
+    "sizeStock": {}
+  },
+  {
+    "slug": "pajama-m270-navy-gold",
+    "code": "M270-NAVY-GOLD",
+    "name": "بیژامه نخی مردانه چهارخانه اسکاتلندی خط‌دار سرمه‌ای و طلایی",
+    "category": "pajamas",
+    "color": "سرمه‌ای و طلایی",
+    "price": null,
+    "stock": null,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL"
+    ],
+    "description": "شلوار راحتی مردانه چهارخانه، از پارچه کتان نخ‌پنبه سنگ‌شور شده، با تن‌خور آزاد، کمر کشی و دو جیب کاربردی؛ مناسب استراحت و استفاده روزمره در خانه. مطابق مشخصات ارائه‌شده، پارچه لطیف و مناسب پوست حساس است و در برابر آب‌رفت و تغییر رنگ مقاومت دارد. برای انتخاب سایز مناسب، جدول اندازه‌ها را بررسی کنید و ۲ تا ۳ سانتی‌متر خطا در نظر بگیرید.",
+    "material": "کتان نخ‌پنبه سنگ‌شور شده",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-pajama-m270-navy-gold-xl-01.png",
+        "alt": "نمای کامل بیژامه سرمه‌ای و طلایی، نمونه سایز XL"
+      }
+    ],
+    "model": "M270",
+    "pattern": "چهارخانه اسکاتلندی خط‌دار",
+    "colorKey": "navy-gold",
+    "sizeStock": {}
+  },
+  {
+    "slug": "pajama-m340-charcoal-red",
+    "code": "M340-CHARCOAL-RED",
+    "name": "بیژامه نخی مردانه چهارخانه خطی زغالی و قرمز",
+    "category": "pajamas",
+    "color": "زغالی و قرمز",
+    "price": null,
+    "stock": null,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL"
+    ],
+    "description": "شلوار راحتی مردانه چهارخانه، از پارچه کتان نخ‌پنبه سنگ‌شور شده، با تن‌خور آزاد، کمر کشی و دو جیب کاربردی؛ مناسب استراحت و استفاده روزمره در خانه. مطابق مشخصات ارائه‌شده، پارچه لطیف و مناسب پوست حساس است و در برابر آب‌رفت و تغییر رنگ مقاومت دارد. برای انتخاب سایز مناسب، جدول اندازه‌ها را بررسی کنید و ۲ تا ۳ سانتی‌متر خطا در نظر بگیرید.",
+    "material": "کتان نخ‌پنبه سنگ‌شور شده",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-pajama-m340-charcoal-red-xl-01.png",
+        "alt": "نمای کامل بیژامه زغالی و قرمز، نمونه سایز XL"
+      },
+      {
+        "src": "/images/products/arshakpoosh-pajama-m340-charcoal-red-xl-02.png",
+        "alt": "تصویر تکمیلی بیژامه زغالی و قرمز، نمونه سایز XL"
+      }
+    ],
+    "model": "M340",
+    "pattern": "چهارخانه خطی",
+    "colorKey": "charcoal-red",
+    "sizeStock": {}
+  },
+  {
+    "slug": "pajama-m340-dark-grey-white",
+    "code": "M340-DARK-GREY-WHITE",
+    "name": "بیژامه نخی مردانه چهارخانه خطی طوسی تیره و سفید",
+    "category": "pajamas",
+    "color": "طوسی تیره و سفید",
+    "price": null,
+    "stock": null,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL"
+    ],
+    "description": "شلوار راحتی مردانه چهارخانه، از پارچه کتان نخ‌پنبه سنگ‌شور شده، با تن‌خور آزاد، کمر کشی و دو جیب کاربردی؛ مناسب استراحت و استفاده روزمره در خانه. مطابق مشخصات ارائه‌شده، پارچه لطیف و مناسب پوست حساس است و در برابر آب‌رفت و تغییر رنگ مقاومت دارد. برای انتخاب سایز مناسب، جدول اندازه‌ها را بررسی کنید و ۲ تا ۳ سانتی‌متر خطا در نظر بگیرید.",
+    "material": "کتان نخ‌پنبه سنگ‌شور شده",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-pajama-m340-dark-grey-white-xl-01.png",
+        "alt": "نمای کامل بیژامه طوسی تیره و سفید، نمونه سایز XL"
+      }
+    ],
+    "model": "M340",
+    "pattern": "چهارخانه خطی",
+    "colorKey": "dark-grey-white",
+    "sizeStock": {}
+  },
+  {
+    "slug": "pajama-m340-navy-red",
+    "code": "M340-NAVY-RED",
+    "name": "بیژامه نخی مردانه چهارخانه خطی سرمه‌ای و قرمز",
+    "category": "pajamas",
+    "color": "سرمه‌ای و قرمز",
+    "price": null,
+    "stock": null,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL"
+    ],
+    "description": "شلوار راحتی مردانه چهارخانه، از پارچه کتان نخ‌پنبه سنگ‌شور شده، با تن‌خور آزاد، کمر کشی و دو جیب کاربردی؛ مناسب استراحت و استفاده روزمره در خانه. مطابق مشخصات ارائه‌شده، پارچه لطیف و مناسب پوست حساس است و در برابر آب‌رفت و تغییر رنگ مقاومت دارد. برای انتخاب سایز مناسب، جدول اندازه‌ها را بررسی کنید و ۲ تا ۳ سانتی‌متر خطا در نظر بگیرید.",
+    "material": "کتان نخ‌پنبه سنگ‌شور شده",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-pajama-m340-navy-red-xl-01.png",
+        "alt": "نمای کامل بیژامه سرمه‌ای و قرمز، نمونه سایز XL"
+      }
+    ],
+    "model": "M340",
+    "pattern": "چهارخانه خطی",
+    "colorKey": "navy-red",
+    "sizeStock": {}
+  },
+  {
+    "slug": "pajama-m420-charcoal-light-grey",
+    "code": "M420-CHARCOAL-LIGHT-GREY",
+    "name": "بیژامه نخی مردانه چهارخانه چندخطی زغالی و طوسی روشن",
+    "category": "pajamas",
+    "color": "زغالی و طوسی روشن",
+    "price": null,
+    "stock": null,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL"
+    ],
+    "description": "شلوار راحتی مردانه چهارخانه، از پارچه کتان نخ‌پنبه سنگ‌شور شده، با تن‌خور آزاد، کمر کشی و دو جیب کاربردی؛ مناسب استراحت و استفاده روزمره در خانه. مطابق مشخصات ارائه‌شده، پارچه لطیف و مناسب پوست حساس است و در برابر آب‌رفت و تغییر رنگ مقاومت دارد. برای انتخاب سایز مناسب، جدول اندازه‌ها را بررسی کنید و ۲ تا ۳ سانتی‌متر خطا در نظر بگیرید.",
+    "material": "کتان نخ‌پنبه سنگ‌شور شده",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-pajama-m420-charcoal-light-grey-xl-01.png",
+        "alt": "نمای کامل بیژامه زغالی و طوسی روشن، نمونه سایز XL"
+      }
+    ],
+    "model": "M420",
+    "pattern": "چهارخانه چندخطی",
+    "colorKey": "charcoal-light-grey",
+    "sizeStock": {}
+  },
+  {
+    "slug": "pajama-m460-olive-navy",
+    "code": "M460-OLIVE-NAVY",
+    "name": "بیژامه نخی مردانه چهارخانه بلوکی خط‌دار زیتونی و سرمه‌ای",
+    "category": "pajamas",
+    "color": "زیتونی و سرمه‌ای",
+    "price": null,
+    "stock": null,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL"
+    ],
+    "description": "شلوار راحتی مردانه چهارخانه، از پارچه کتان نخ‌پنبه سنگ‌شور شده، با تن‌خور آزاد، کمر کشی و دو جیب کاربردی؛ مناسب استراحت و استفاده روزمره در خانه. مطابق مشخصات ارائه‌شده، پارچه لطیف و مناسب پوست حساس است و در برابر آب‌رفت و تغییر رنگ مقاومت دارد. برای انتخاب سایز مناسب، جدول اندازه‌ها را بررسی کنید و ۲ تا ۳ سانتی‌متر خطا در نظر بگیرید.",
+    "material": "کتان نخ‌پنبه سنگ‌شور شده",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-pajama-m460-olive-navy-xl-01.png",
+        "alt": "نمای کامل بیژامه زیتونی و سرمه‌ای، نمونه سایز XL"
+      }
+    ],
+    "model": "M460",
+    "pattern": "چهارخانه بلوکی خط‌دار",
+    "colorKey": "olive-navy",
+    "sizeStock": {}
+  },
+  {
+    "slug": "pajama-m520-blue-cream-navy",
+    "code": "M520-BLUE-CREAM-NAVY",
+    "name": "بیژامه نخی مردانه چهارخانه کلاسیک آبی، کرم و سرمه‌ای",
+    "category": "pajamas",
+    "color": "آبی، کرم و سرمه‌ای",
+    "price": null,
+    "stock": null,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL"
+    ],
+    "description": "شلوار راحتی مردانه چهارخانه، از پارچه کتان نخ‌پنبه سنگ‌شور شده، با تن‌خور آزاد، کمر کشی و دو جیب کاربردی؛ مناسب استراحت و استفاده روزمره در خانه. مطابق مشخصات ارائه‌شده، پارچه لطیف و مناسب پوست حساس است و در برابر آب‌رفت و تغییر رنگ مقاومت دارد. برای انتخاب سایز مناسب، جدول اندازه‌ها را بررسی کنید و ۲ تا ۳ سانتی‌متر خطا در نظر بگیرید.",
+    "material": "کتان نخ‌پنبه سنگ‌شور شده",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-pajama-m520-blue-cream-navy-xl-01.png",
+        "alt": "نمای کامل بیژامه آبی، کرم و سرمه‌ای، نمونه سایز XL"
+      }
+    ],
+    "model": "M520",
+    "pattern": "چهارخانه کلاسیک",
+    "colorKey": "blue-cream-navy",
+    "sizeStock": {}
+  },
+  {
+    "slug": "pajama-m520-light-blue-ivory",
+    "code": "M520-LIGHT-BLUE-IVORY",
+    "name": "بیژامه نخی مردانه چهارخانه کلاسیک آبی روشن و عاجی",
+    "category": "pajamas",
+    "color": "آبی روشن و عاجی",
+    "price": null,
+    "stock": null,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL"
+    ],
+    "description": "شلوار راحتی مردانه چهارخانه، از پارچه کتان نخ‌پنبه سنگ‌شور شده، با تن‌خور آزاد، کمر کشی و دو جیب کاربردی؛ مناسب استراحت و استفاده روزمره در خانه. مطابق مشخصات ارائه‌شده، پارچه لطیف و مناسب پوست حساس است و در برابر آب‌رفت و تغییر رنگ مقاومت دارد. برای انتخاب سایز مناسب، جدول اندازه‌ها را بررسی کنید و ۲ تا ۳ سانتی‌متر خطا در نظر بگیرید.",
+    "material": "کتان نخ‌پنبه سنگ‌شور شده",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-pajama-m520-light-blue-ivory-xl-01.png",
+        "alt": "نمای کامل بیژامه آبی روشن و عاجی، نمونه سایز XL"
+      }
+    ],
+    "model": "M520",
+    "pattern": "چهارخانه کلاسیک",
+    "colorKey": "light-blue-ivory",
+    "sizeStock": {}
+  },
+  {
+    "slug": "pajama-m560-turquoise-brown-navy",
+    "code": "M560-TURQUOISE-BROWN-NAVY",
+    "name": "بیژامه نخی مردانه چهارخانه پهن چندرنگ فیروزه‌ای، قهوه‌ای و سرمه‌ای",
+    "category": "pajamas",
+    "color": "فیروزه‌ای، قهوه‌ای و سرمه‌ای",
+    "price": null,
+    "stock": null,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL"
+    ],
+    "description": "شلوار راحتی مردانه چهارخانه، از پارچه کتان نخ‌پنبه سنگ‌شور شده، با تن‌خور آزاد، کمر کشی و دو جیب کاربردی؛ مناسب استراحت و استفاده روزمره در خانه. مطابق مشخصات ارائه‌شده، پارچه لطیف و مناسب پوست حساس است و در برابر آب‌رفت و تغییر رنگ مقاومت دارد. برای انتخاب سایز مناسب، جدول اندازه‌ها را بررسی کنید و ۲ تا ۳ سانتی‌متر خطا در نظر بگیرید.",
+    "material": "کتان نخ‌پنبه سنگ‌شور شده",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-pajama-m560-turquoise-brown-navy-xl-01.png",
+        "alt": "نمای کامل بیژامه فیروزه‌ای، قهوه‌ای و سرمه‌ای، نمونه سایز XL"
+      }
+    ],
+    "model": "M560",
+    "pattern": "چهارخانه پهن چندرنگ",
+    "colorKey": "turquoise-brown-navy",
+    "sizeStock": {}
+  },
+  {
+    "slug": "pajama-m630-blue-grey",
+    "code": "M630-BLUE-GREY",
+    "name": "بیژامه نخی مردانه چهارخانه تارتان آبی و طوسی",
+    "category": "pajamas",
+    "color": "آبی و طوسی",
+    "price": null,
+    "stock": null,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL"
+    ],
+    "description": "شلوار راحتی مردانه چهارخانه، از پارچه کتان نخ‌پنبه سنگ‌شور شده، با تن‌خور آزاد، کمر کشی و دو جیب کاربردی؛ مناسب استراحت و استفاده روزمره در خانه. مطابق مشخصات ارائه‌شده، پارچه لطیف و مناسب پوست حساس است و در برابر آب‌رفت و تغییر رنگ مقاومت دارد. برای انتخاب سایز مناسب، جدول اندازه‌ها را بررسی کنید و ۲ تا ۳ سانتی‌متر خطا در نظر بگیرید.",
+    "material": "کتان نخ‌پنبه سنگ‌شور شده",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-pajama-m630-blue-grey-xl-01.png",
+        "alt": "نمای کامل بیژامه آبی و طوسی، نمونه سایز XL"
+      }
+    ],
+    "model": "M630",
+    "pattern": "چهارخانه تارتان",
+    "colorKey": "blue-grey",
+    "sizeStock": {}
+  },
+  {
+    "slug": "pajama-m630-sand-slate-blue",
+    "code": "M630-SAND-SLATE-BLUE",
+    "name": "بیژامه نخی مردانه چهارخانه تارتان شنی و آبی دودی",
+    "category": "pajamas",
+    "color": "شنی و آبی دودی",
+    "price": null,
+    "stock": null,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL"
+    ],
+    "description": "شلوار راحتی مردانه چهارخانه، از پارچه کتان نخ‌پنبه سنگ‌شور شده، با تن‌خور آزاد، کمر کشی و دو جیب کاربردی؛ مناسب استراحت و استفاده روزمره در خانه. مطابق مشخصات ارائه‌شده، پارچه لطیف و مناسب پوست حساس است و در برابر آب‌رفت و تغییر رنگ مقاومت دارد. برای انتخاب سایز مناسب، جدول اندازه‌ها را بررسی کنید و ۲ تا ۳ سانتی‌متر خطا در نظر بگیرید.",
+    "material": "کتان نخ‌پنبه سنگ‌شور شده",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-pajama-m630-sand-slate-blue-xl-01.png",
+        "alt": "نمای کامل بیژامه شنی و آبی دودی، نمونه سایز XL"
+      }
+    ],
+    "model": "M630",
+    "pattern": "چهارخانه تارتان",
+    "colorKey": "sand-slate-blue",
+    "sizeStock": {}
+  },
+  {
+    "slug": "pajama-m630-slate-navy-cream",
+    "code": "M630-SLATE-NAVY-CREAM",
+    "name": "بیژامه نخی مردانه چهارخانه تارتان سرمه‌ای دودی و کرم",
+    "category": "pajamas",
+    "color": "سرمه‌ای دودی و کرم",
+    "price": null,
+    "stock": null,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL"
+    ],
+    "description": "شلوار راحتی مردانه چهارخانه، از پارچه کتان نخ‌پنبه سنگ‌شور شده، با تن‌خور آزاد، کمر کشی و دو جیب کاربردی؛ مناسب استراحت و استفاده روزمره در خانه. مطابق مشخصات ارائه‌شده، پارچه لطیف و مناسب پوست حساس است و در برابر آب‌رفت و تغییر رنگ مقاومت دارد. برای انتخاب سایز مناسب، جدول اندازه‌ها را بررسی کنید و ۲ تا ۳ سانتی‌متر خطا در نظر بگیرید.",
+    "material": "کتان نخ‌پنبه سنگ‌شور شده",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-pajama-m630-slate-navy-cream-xl-01.png",
+        "alt": "نمای کامل بیژامه سرمه‌ای دودی و کرم، نمونه سایز XL"
+      }
+    ],
+    "model": "M630",
+    "pattern": "چهارخانه تارتان",
+    "colorKey": "slate-navy-cream",
+    "sizeStock": {}
+  },
+  {
+    "slug": "pajama-m680-charcoal-slate",
+    "code": "M680-CHARCOAL-SLATE",
+    "name": "بیژامه نخی مردانه چهارخانه ریز زغالی و دودی",
+    "category": "pajamas",
+    "color": "زغالی و دودی",
+    "price": null,
+    "stock": null,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL"
+    ],
+    "description": "شلوار راحتی مردانه چهارخانه، از پارچه کتان نخ‌پنبه سنگ‌شور شده، با تن‌خور آزاد، کمر کشی و دو جیب کاربردی؛ مناسب استراحت و استفاده روزمره در خانه. مطابق مشخصات ارائه‌شده، پارچه لطیف و مناسب پوست حساس است و در برابر آب‌رفت و تغییر رنگ مقاومت دارد. برای انتخاب سایز مناسب، جدول اندازه‌ها را بررسی کنید و ۲ تا ۳ سانتی‌متر خطا در نظر بگیرید.",
+    "material": "کتان نخ‌پنبه سنگ‌شور شده",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-pajama-m680-charcoal-slate-xl-01.png",
+        "alt": "نمای کامل بیژامه زغالی و دودی، نمونه سایز XL"
+      }
+    ],
+    "model": "M680",
+    "pattern": "چهارخانه ریز",
+    "colorKey": "charcoal-slate",
+    "sizeStock": {}
+  },
+  {
+    "slug": "pajama-m750-brown-navy-red",
+    "code": "M750-BROWN-NAVY-RED",
+    "name": "بیژامه نخی مردانه چهارخانه تارتان چندرنگ قهوه‌ای، سرمه‌ای و قرمز",
+    "category": "pajamas",
+    "color": "قهوه‌ای، سرمه‌ای و قرمز",
+    "price": null,
+    "stock": null,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL"
+    ],
+    "description": "شلوار راحتی مردانه چهارخانه، از پارچه کتان نخ‌پنبه سنگ‌شور شده، با تن‌خور آزاد، کمر کشی و دو جیب کاربردی؛ مناسب استراحت و استفاده روزمره در خانه. مطابق مشخصات ارائه‌شده، پارچه لطیف و مناسب پوست حساس است و در برابر آب‌رفت و تغییر رنگ مقاومت دارد. برای انتخاب سایز مناسب، جدول اندازه‌ها را بررسی کنید و ۲ تا ۳ سانتی‌متر خطا در نظر بگیرید.",
+    "material": "کتان نخ‌پنبه سنگ‌شور شده",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-pajama-m750-brown-navy-red-xl-01.png",
+        "alt": "نمای کامل بیژامه قهوه‌ای، سرمه‌ای و قرمز، نمونه سایز XL"
+      }
+    ],
+    "model": "M750",
+    "pattern": "چهارخانه تارتان چندرنگ",
+    "colorKey": "brown-navy-red",
+    "sizeStock": {}
+  },
+  {
+    "slug": "pajama-m810-charcoal-navy-cream",
+    "code": "M810-CHARCOAL-NAVY-CREAM",
+    "name": "بیژامه نخی مردانه چهارخانه درشت زغالی، سرمه‌ای و کرم",
+    "category": "pajamas",
+    "color": "زغالی، سرمه‌ای و کرم",
+    "price": null,
+    "stock": null,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL"
+    ],
+    "description": "شلوار راحتی مردانه چهارخانه، از پارچه کتان نخ‌پنبه سنگ‌شور شده، با تن‌خور آزاد، کمر کشی و دو جیب کاربردی؛ مناسب استراحت و استفاده روزمره در خانه. مطابق مشخصات ارائه‌شده، پارچه لطیف و مناسب پوست حساس است و در برابر آب‌رفت و تغییر رنگ مقاومت دارد. برای انتخاب سایز مناسب، جدول اندازه‌ها را بررسی کنید و ۲ تا ۳ سانتی‌متر خطا در نظر بگیرید.",
+    "material": "کتان نخ‌پنبه سنگ‌شور شده",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-pajama-m810-charcoal-navy-cream-xl-01.png",
+        "alt": "نمای کامل بیژامه زغالی، سرمه‌ای و کرم، نمونه سایز XL"
+      }
+    ],
+    "model": "M810",
+    "pattern": "چهارخانه درشت",
+    "colorKey": "charcoal-navy-cream",
+    "sizeStock": {}
+  },
+  {
+    "slug": "pajama-m920-navy-red-white",
+    "code": "M920-NAVY-RED-WHITE",
+    "name": "بیژامه نخی مردانه چهارخانه درشت چندرنگ سرمه‌ای، قرمز و سفید",
+    "category": "pajamas",
+    "color": "سرمه‌ای، قرمز و سفید",
+    "price": null,
+    "stock": null,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL"
+    ],
+    "description": "شلوار راحتی مردانه چهارخانه، از پارچه کتان نخ‌پنبه سنگ‌شور شده، با تن‌خور آزاد، کمر کشی و دو جیب کاربردی؛ مناسب استراحت و استفاده روزمره در خانه. مطابق مشخصات ارائه‌شده، پارچه لطیف و مناسب پوست حساس است و در برابر آب‌رفت و تغییر رنگ مقاومت دارد. برای انتخاب سایز مناسب، جدول اندازه‌ها را بررسی کنید و ۲ تا ۳ سانتی‌متر خطا در نظر بگیرید.",
+    "material": "کتان نخ‌پنبه سنگ‌شور شده",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-pajama-m920-navy-red-white-xl-01.png",
+        "alt": "نمای کامل بیژامه سرمه‌ای، قرمز و سفید، نمونه سایز XL"
+      }
+    ],
+    "model": "M920",
+    "pattern": "چهارخانه درشت چندرنگ",
+    "colorKey": "navy-red-white",
+    "sizeStock": {}
   },
   {
     "slug": "cotton-shorts-navy",
@@ -181,46 +701,6 @@
     "name": "شلوار راحتی طوسی",
     "category": "lounge",
     "color": "طوسی",
-    "price": null,
-    "stock": 0,
-    "sizes": [
-      "XL",
-      "XXL",
-      "XXXL",
-      "XXXXL",
-      "5XL"
-    ],
-    "description": "این محصول در حال آماده‌سازی و عکسبرداری است. اطلاعات نهایی و موجودی به‌زودی اعلام می‌شود.",
-    "material": "در حال تکمیل",
-    "comingSoon": true,
-    "images": []
-  },
-  {
-    "slug": "cotton-pajama-gray",
-    "code": "AP-009",
-    "name": "بیژامه نخی چهارخانه طوسی",
-    "category": "pajamas",
-    "color": "طوسی",
-    "price": null,
-    "stock": 0,
-    "sizes": [
-      "XL",
-      "XXL",
-      "XXXL",
-      "XXXXL",
-      "5XL"
-    ],
-    "description": "این محصول در حال آماده‌سازی و عکسبرداری است. اطلاعات نهایی و موجودی به‌زودی اعلام می‌شود.",
-    "material": "در حال تکمیل",
-    "comingSoon": true,
-    "images": []
-  },
-  {
-    "slug": "cotton-pajama-green",
-    "code": "AP-010",
-    "name": "بیژامه نخی چهارخانه سبز",
-    "category": "pajamas",
-    "color": "سبز",
     "price": null,
     "stock": 0,
     "sizes": [
