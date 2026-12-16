@@ -21,7 +21,7 @@ The admin maintains a local browser draft; it does not mutate production data. D
 - Ten entries; first two have 100 stock each, eight are upcoming with no invented price.
 - The supplied original 2048 × 2048 WebP assets are stored byte-for-byte under `public/images/navy/`, `public/images/brown/`, and `public/images/brand/`. Navy has five views (including poster); brown has four. Each gallery offers an original-resolution link. Responsive display images use Next.js Image optimization to preserve mobile performance. Older mockup-derived files are retained for compatibility but no longer used for the two products. The logo on the About page uses the supplied original. The XXL filenames depicted the brown colorway, so those images are grouped under brown. The XL/XXL printed labels are photo samples, not a change to catalog sizing.
 - The initial price 380,000 toman follows the supplied home/detail mockups; other mockups show differing figures. Confirm both prices and size availability before launch.
-- Exact garment measurements were not supplied; the size table explicitly requests confirmation instead of inventing numbers.
+- The store supplied a final XL–4XL pajama chart with length, waist, hips, thigh and rise in centimeters, with 2–3 cm tolerance. These are centralized in `lib/size-guide.ts`. 5XL measurements remain unconfirmed; other categories do not inherit the pajama chart.
 - Original design mockups are stored under `public/images/ui/` for reference, distinct from the implemented UI.
 
 ## Validation

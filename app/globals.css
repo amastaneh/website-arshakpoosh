@@ -25,3 +25,7 @@
 .admin-return-nav{margin-bottom:16px}
 @media(max-width:359px){.detail-top .home-return{font-size:11px;padding-inline:7px;gap:4px}.detail-top .home-return svg{width:15px;height:15px}.detail-top .product-list-return{font-size:11px}.product-return-nav{gap:4px}}
 @media(min-width:900px){.internal-page-nav{padding-top:22px}.internal-page-nav + .inner-page{padding-top:22px}}
+
+/* Keep the six-column measurement chart usable on small screens. */
+.measurement-table{margin-top:8px;table-layout:auto}.measurement-table th,.measurement-table td{padding:10px 4px;vertical-align:middle}.measurement-table td{font-variant-numeric:tabular-nums}.measurement-table th[scope=row]{white-space:nowrap}.measurement-table td:nth-child(3){white-space:nowrap}.measurement-table th[scope=col]{line-height:1.35}
+@media(max-width:359px){.measurement-table{font-size:11px}.measurement-table th,.measurement-table td{padding:9px 2px}}
