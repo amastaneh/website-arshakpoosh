@@ -1,10 +1,46 @@
+"use client";
+import {useState} from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {ArrowLeft,Camera} from "lucide-react";
-import {Product,available,formatPrice,productImage,stockLabel} from "@/lib/catalog";
-export function ProductCard({product:p}:{product:Product}){return <article className="product-card"><Link className="product-photo" href={`/products/${p.slug}`} aria-label={p.name}><Image src={productImage(p)} fill sizes="(max-width: 640px) 48vw, (max-width: 1024px) 33vw, 280px" alt={p.images[0]?.alt??p.name} className="object-cover"/><span className={`stock-tag ${available(p)?"in-stock":p.comingSoon||p.stock===null?"soon":"out-stock"}`}>{p.comingSoon?<><Camera size={13}/> به‌زودی</>:stockLabel(p)}</span></Link><div className="product-body"><Link href={`/products/${p.slug}`}><h3>{p.name}</h3></Link><p>{p.color}</p>{p.model&&<span className="model-code" dir="ltr">{p.model}</span>}<span className="size-caption" dir="ltr">{p.sizes.length ? p.sizes[0]+" – "+p.sizes.at(-1):"—"}</span><div className="product-bottom"><strong>{formatPrice(p.price)}</strong><Link className="card-arrow" href={`/products/${p.slug}`} aria-label={`جزئیات ${p.name}`}><ArrowLeft size={18}/></Link></div></div></article>}
+import {ArrowLeft,Check} from "lucide-react";
+import {Product,available,formatPrice,productImage,stockLabel,categoryLabel,fabricPreview} from "@/lib/catalog";
+
+export function FabricSwatch({product:p,active=false}:{product:Product;active?:boolean}){
+ const preview=fabricPreview(p);
+ return <span className={`fabric-swatch ${preview.isDetail?"":"fabric-swatch-crop"}`}>
+   <Image src={preview.src} alt="" fill sizes="(max-width: 640px) 48px, 88px" />
+   {active&&<span className="fabric-check"><Check size={13} strokeWidth={3}/></span>}
+ </span>;
+}
+
+export function ProductCard({product}:{product:Product}) {return <ModelCard variants={[product]}/>}
 
 export function ModelCard({variants}:{variants:Product[]}) {
- const p=variants[0];
- return <div className="model-card"><ProductCard product={p}/>{variants.length>1&&<div className="model-colors"><p>{variants.length.toLocaleString("fa-IR")} رنگ‌بندی</p><div>{variants.map(v=><Link key={v.slug} href={`/products/${v.slug}`} title={v.color} aria-label={v.color}><Image src={productImage(v)} alt={v.color} width={44} height={44}/></Link>)}</div></div>}</div>
+ const [chosen,setChosen]=useState(variants[0]?.slug);
+ const p=variants.find(v=>v.slug===chosen)??variants[0];
+ if(!p)return null;
+ const href=`/products/${p.slug}`;
+ const title=p.model?p.pattern??categoryLabel(p.category):p.name;
+ return <article className="model-card model-card-v2">
+   <Link className="model-image" href={href} aria-label={`مشاهده ${p.name}`}>
+     <Image key={p.images[0]?.src} src={productImage(p)} alt={p.images[0]?.alt??p.name} fill sizes="(max-width: 640px) 47vw, (max-width: 1024px) 32vw, 270px" className="model-main-photo"/>
+     {p.model&&<span className="model-image-code" dir="ltr">{p.model}</span>}
+     <span className={`model-stock ${available(p)?"is-available":p.comingSoon?"is-soon":"is-neutral"}`}>{stockLabel(p)}</span>
+   </Link>
+   <div className="model-card-content">
+     <Link href={href} className="model-heading"><h3>{title}</h3>{p.model&&<small>بیژامه نخی مردانه</small>}</Link>
+     <div className="model-variant-controls">
+       <div className="model-color-header"><span>رنگ‌بندی</span><span>{variants.length.toLocaleString("fa-IR")} رنگ</span></div>
+       <div className="model-swatches" role="group" aria-label={`رنگ‌بندی ${p.model??p.name}`}>
+         {variants.map(v=><button key={v.slug} type="button" className={`model-swatch-btn ${v.slug===p.slug?"selected":""}`} aria-pressed={v.slug===p.slug} title={v.color} aria-label={v.color} onClick={()=>setChosen(v.slug)}><FabricSwatch product={v} active={v.slug===p.slug}/></button>)}
+       </div>
+       <p className="model-selected-color" aria-live="polite">{p.color}</p>
+     </div>
+     <div className="model-card-meta">
+       <span className="model-size" dir="ltr">{p.sizes.length?p.sizes[0]+(p.sizes.length>1?" – "+p.sizes.at(-1):""):"—"}</span>
+       <strong className="model-price">{formatPrice(p.price)}</strong>
+     </div>
+     <Link className="model-view" href={href} aria-label={`جزئیات ${p.name}`}>مشاهده و انتخاب سایز <ArrowLeft size={16}/></Link>
+   </div>
+ </article>
 }

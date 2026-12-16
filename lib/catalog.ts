@@ -23,3 +23,9 @@ export const stockLabel = (p:Product) => available(p) ? "موجود" : p.comingS
 export const sizeAvailable = (p:Product,s:Size) => p.sizes.includes(s) && p.sizeStock?.[s]!==0;
 export const modelKey = (p:Product) => p.model ? p.category+":"+p.model : p.slug;
 export function groupProducts(list:Product[]){const groups=new Map<string,Product[]>();for(const p of list){const k=modelKey(p);const current=groups.get(k);if(current)current.push(p);else groups.set(k,[p]);}return [...groups.values()];}
+
+/** Prefer the genuine close-up over a generic solid swatch. */
+export function fabricPreview(p:Product):{src:string;isDetail:boolean}{
+ const detail=p.images.find(i=>i.alt.startsWith("عکس اورجینال")) ?? p.images.find(i=>i.alt.startsWith("نمای نزدیک"));
+ return {src:detail?.src??productImage(p),isDetail:!!detail};
+}
