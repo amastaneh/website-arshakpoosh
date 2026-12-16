@@ -35,7 +35,7 @@ Instead of an online checkout or payment gateway, the storefront operates as an 
 ## Application Routes & Architecture
 
 - `/` — **Home:** Brand hero banner, quick category pills (`بیژامه نخی`, `شلوارک`, `زیرپوش`, `شلوار راحتی`), ready-to-order featured items, and direct order/Basalam entry points.
-- `/products` — **Product Catalog:** Category and size (`XL`–`5XL`) filtering across 10 initial catalog entries (2 ready plaid cotton pajama colorways with reference-image galleries and default stock of `100`, plus 8 upcoming items rendered with branded "In Photo Shoot / Coming Soon" placeholder cards).
+- `/products` — **Product Catalog:** Category and size (`XL`–`5XL`) filtering across 10 initial catalog entries (2 ready plaid cotton pajama colorways with original-resolution image galleries and default stock of `100`, plus 8 upcoming items rendered with branded "In Photo Shoot / Coming Soon" placeholder cards).
 - `/products/[slug]` — **Product Detail:** Swipeable `1:1` gallery (poster + flat-lay, fabric/label macro, lifestyle, and on-model shots), price in Tomans, fabric/stitching details, size selector, Persian size chart, stock status, and sticky **Call to Order** & **SMS Order** actions.
 - `/size-guide` — **Size Guide:** Persian waist and length table pending confirmed measurements for plus sizes (`XL` through `5XL`).
 - `/about` — **About Brand:** Story of ArshakPoosh, Parthian heritage tied to Quchan, and cotton comfort standards.
@@ -69,7 +69,7 @@ Instead of an online checkout or payment gateway, the storefront operates as an 
 ### ویژگی‌ها و منطق فروشگاهی
 - **کاتالوگ نمایشی بدون درگاه پرداخت:** به جای سبد خرید و پرداخت آنلاین، هر محصول دارای دکمه‌های دسترس‌پذیر در پایین صفحه برای **«تماس برای سفارش» (`tel:+989052420022`)** و **«ارسال پیامک سفارش» (`sms:+989052420022`)** است که متن پیامک را به‌صورت خودکار با نام محصول، رنگ/طرح و سایز انتخاب‌شده آماده می‌کند.
 - **طراحی کاملاً موبایل‌محور:** بهینه‌سازی ویژه برای نمایشگرهای کوچک موبایل، دکمه‌های لمسی درشت، دسترسی راحت با یک دست، تایپوگرافی خوانا با فونت **لاله‌زار (`Lalezar`)** برای تیترهای شاخص و **وزیرمتن (`Vazirmatn`)** برای متون و اعداد، در بستر رنگ‌های **سرمه‌ای تیره (`#10253A`)**، **طلایی گرم (`#C89B3C`)**، **کرم روشن (`#FAF9F6`)** و **شنی ملایم (`#EBD9B4`)**.
-- **ساختار داده‌ای مرحله اول (`products.json`):** شامل **۱۰ محصول اولیه** در دسته‌بندی‌های **بیژامه نخی، شلوارک، زیرپوش و شلوار راحتی**؛ **۲ محصول اول** (دو رنگ بیژامه چهارخانه) دارای گالری مربعی نمونه (`1:1`) و موجودی پیش‌فرض **۱۰۰ عدد** هستند و **۸ محصول دیگر** با تصویر پیش‌فرض هماهنگ با برند و برچسب «در حال عکسبرداری» نمایش داده می‌شوند.
+- **ساختار داده‌ای مرحله اول (`products.json`):** شامل **۱۰ محصول اولیه** در دسته‌بندی‌های **بیژامه نخی، شلوارک، زیرپوش و شلوار راحتی**؛ **۲ محصول اول** (دو رنگ بیژامه چهارخانه) دارای گالری تصاویر اصلی مربعی (`1:1`) و موجودی پیش‌فرض **۱۰۰ عدد** هستند و **۸ محصول دیگر** با تصویر پیش‌فرض هماهنگ با برند و برچسب «در حال عکسبرداری» نمایش داده می‌شوند.
 
 ### صفحات سایت
 1. **صفحه اصلی (`/`):** معرفی برند، دسته‌بندی‌های سریع، محصولات آماده سفارش و مسیر تماس یا ورود به غرفه باسلام (`https://basalam.com/arshakpoosh`).
@@ -105,3 +105,7 @@ The Next.js application is now implemented. See [IMPLEMENTATION.md](IMPLEMENTATI
 | ![Home](docs/previews/home.jpg) | ![Detail](docs/previews/detail.jpg) | ![Admin](docs/previews/admin.jpg) |
 
 ![Desktop storefront](docs/previews/desktop.jpg)
+
+### Original product imagery
+
+The original 2048 × 2048 WebP assets are in [navy](public/images/navy), [brown](public/images/brown), and [brand](public/images/brand). Product pages offer a link to the unaltered full-resolution file.

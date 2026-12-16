@@ -19,24 +19,24 @@
     "comingSoon": false,
     "images": [
       {
-        "src": "/images/navy-flat.webp",
-        "alt": "نمای فلت‌لی بیژامه"
+        "src": "/images/navy/flat.webp",
+        "alt": "نمای کامل بیژامه سرمه‌ای، نمونه سایز XL"
       },
       {
-        "src": "/images/navy-poster.webp",
-        "alt": "پوستر و نمونه تن‌خور"
+        "src": "/images/navy/poster.webp",
+        "alt": "پوستر معرفی بیژامه سرمه‌ای"
       },
       {
-        "src": "/images/navy-fit.webp",
-        "alt": "نمای تن‌خور"
+        "src": "/images/navy/fit.webp",
+        "alt": "تن‌خور بیژامه سرمه‌ای، نمونه سایز XL"
       },
       {
-        "src": "/images/navy-texture.webp",
-        "alt": "نمای نزدیک بافت پارچه"
+        "src": "/images/navy/folded.webp",
+        "alt": "بیژامه سرمه‌ای تا شده در فضای خانه"
       },
       {
-        "src": "/images/navy-label.webp",
-        "alt": "نمای لیبل"
+        "src": "/images/navy/label.webp",
+        "alt": "نمای نزدیک بافت، کمر کشی، دوخت و لیبل XL"
       }
     ]
   },
@@ -60,8 +60,20 @@
     "comingSoon": false,
     "images": [
       {
-        "src": "/images/brown-flat.webp",
-        "alt": "نمای فلت‌لی بیژامه"
+        "src": "/images/brown/flat.webp",
+        "alt": "نمای کامل بیژامه قهوه‌ای، نمونه سایز XXL"
+      },
+      {
+        "src": "/images/brown/fit.webp",
+        "alt": "تن‌خور بیژامه قهوه‌ای، نمونه سایز XXL"
+      },
+      {
+        "src": "/images/brown/folded.webp",
+        "alt": "بیژامه قهوه‌ای تا شده در فضای خانه"
+      },
+      {
+        "src": "/images/brown/label.webp",
+        "alt": "نمای نزدیک بافت، کمر کشی، دوخت و لیبل XXL"
       }
     ]
   },
