@@ -11,3 +11,17 @@
 @media(max-width:639px){.hero{min-height:220px;grid-template-columns:1.6fr 1fr}.hero-copy{padding:17px 15px;gap:8px}.hero h1{font-size:clamp(1.85rem,7vw,2.6rem)}.hero .button{font-size:12px;white-space:nowrap;padding:9px 10px;min-height:44px}.hero-art img{object-position:26% center}.hero-art:after{background:linear-gradient(to left,#10253a 0%,transparent 25%)}.home{gap:24px}.product-body h3{font-size:14px}.product-bottom strong{font-size:12px}.card-arrow{width:44px;height:44px}.section-heading{margin-bottom:10px}.category-chip{min-height:44px}.gallery-dots button{width:44px;height:44px}.detail-top{margin-bottom:8px}}
 @media(max-width:359px){.hero-copy{padding-inline:11px}.hero h1{font-size:1.7rem}.product-body h3{font-size:12px}.product-bottom strong{font-size:10px}.card-arrow{width:36px;height:44px}}
 @media(min-width:900px){.featured-grid{max-width:none}.featured-grid .product-card{grid-template-columns:1fr 1fr;gap:15px}.featured-grid .product-body h3{font-size:21px}.featured-grid .product-bottom{flex-wrap:nowrap}.featured-grid .product-body{padding-inline:13px}.header-contact{align-items:end}}
+
+/* An explicit return to the storefront on all internal routes. */
+.home-return{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:7px 12px;border:1px solid #dfd2b6;border-radius:10px;background:#f3ead8;color:var(--navy);font-size:13px;font-weight:700;line-height:1.5;white-space:nowrap;text-decoration:none}
+.home-return:hover{background:#ebd9b4;border-color:var(--gold)}
+.home-return svg,.product-list-return svg{flex-shrink:0}
+.internal-page-nav{padding-top:15px;display:flex;align-items:center}
+.internal-page-nav + .inner-page{padding-top:14px}
+.product-return-nav{display:flex;align-items:center;flex-wrap:wrap;gap:7px;min-width:0}
+.detail-top .home-return{font-size:13px;color:var(--navy)}
+.detail-top .product-list-return{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:5px 3px;font-size:12px;font-weight:600}
+.detail-top{gap:8px;align-items:center}
+.admin-return-nav{margin-bottom:16px}
+@media(max-width:359px){.detail-top .home-return{font-size:11px;padding-inline:7px;gap:4px}.detail-top .home-return svg{width:15px;height:15px}.detail-top .product-list-return{font-size:11px}.product-return-nav{gap:4px}}
+@media(min-width:900px){.internal-page-nav{padding-top:22px}.internal-page-nav + .inner-page{padding-top:22px}}
