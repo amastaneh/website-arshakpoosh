@@ -23,3 +23,9 @@ The admin maintains a local browser draft; it does not mutate production data. D
 - The initial price 380,000 toman follows the supplied home/detail mockups; other mockups show differing figures. Confirm both prices and size availability before launch.
 - Exact garment measurements were not supplied; the size table explicitly requests confirmation instead of inventing numbers.
 - Original design mockups are stored under `public/images/ui/` for reference, distinct from the implemented UI.
+
+## Validation
+
+Production build and TypeScript checks pass. Browser smoke tests in Chromium covered all seven routes, mobile 320px/360px and desktop 1440px viewport overflow, catalog category and in-stock filters, SKU/size in SMS payload, gallery navigation, failed/successful admin login, product price editing, JSON download content, and logout. Production dependency audit returned zero known vulnerabilities at test time. Live SMS delivery and Vercel deployment were not tested.
+
+[Actual desktop screenshot](docs/previews/desktop.jpg) · [Home](docs/previews/home.jpg) · [Catalog](docs/previews/catalog.jpg) · [Product detail](docs/previews/detail.jpg) · [Admin](docs/previews/admin.jpg)

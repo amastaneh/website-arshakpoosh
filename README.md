@@ -97,3 +97,11 @@ Instead of an online checkout or payment gateway, the storefront operates as an 
 ## Implementation status
 
 The Next.js application is now implemented. See [IMPLEMENTATION.md](IMPLEMENTATION.md) for local setup, Vercel environment variables, JSON export workflow, and initial product-data and image limitations. The UI previews above are the supplied design references, not screenshots of the implemented site.
+
+### Implemented storefront screenshots
+
+| Home | Product detail | Admin |
+|---|---|---|
+| ![Home](docs/previews/home.jpg) | ![Detail](docs/previews/detail.jpg) | ![Admin](docs/previews/admin.jpg) |
+
+![Desktop storefront](docs/previews/desktop.jpg)
