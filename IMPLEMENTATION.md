@@ -33,3 +33,24 @@ Production build and TypeScript checks pass. Browser smoke tests in Chromium cov
 [Actual desktop screenshot](docs/previews/desktop.jpg) · [Home](docs/previews/home.jpg) · [Catalog](docs/previews/catalog.jpg) · [Product detail](docs/previews/detail.jpg) · [Admin](docs/previews/admin.jpg)
 
 The two photographed pajama products use the four sizes in the final supplied reference (XL–4XL). 5XL remains a general catalog size but its measurements and availability for these two colorways are not confirmed. Product copy reflects the supplied material and finish description; no other colorways or reference-store price have been treated as confirmed.
+
+## Model and colorway catalog (2026-12-16)
+
+Product photos now live in `public/images/products/` using
+`arshakpoosh-pajama-mNNN-color-key-size-number.ext`. Each catalog entry is a
+colorway, with a shared model code used to group cards and link colorways on
+the detail page. Each entry has its own unique SKU, gallery, price, total
+stock, and optional per-size stock; a null total is unconfirmed, not zero.
+The old navy and brown slugs and SKUs remain valid. Their existing prices
+and aggregate stock were retained, not distributed across sizes. New
+colorways have unconfirmed prices and stock; displayed pajama sizes use the
+existing XL–4XL size range and require availability confirmation. The gallery
+uses the full-length view (04 for the two multi-view sets, 01 otherwise) and
+keeps all uploaded photos. Model/pattern labels are based on the supplied
+filename grouping and visual classification, not manufacturer identifiers.
+
+To add a colorway: upload the images, create/edit a catalog entry in admin
+with a unique slug and SKU, model code, pattern and color key, then enter
+the image paths in order. Download the JSON draft, commit it to
+`data/products.json`, and redeploy. No source code change is required.
+The admin still uses a local draft, not a live database.
