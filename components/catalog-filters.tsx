@@ -2,7 +2,7 @@
 import {useState} from "react";
 import Link from "next/link";
 import {Search, X, SlidersHorizontal, Check, ChevronDown, PackageOpen, LayoutGrid, ArrowDownUp} from "lucide-react";
-import {categories,sizes,Product,Category,Size,groupProducts,available,sizeAvailable,modelKey} from "@/lib/catalog";
+import {categories,sizes,Product,Category,Size,groupProducts,available,sizeAvailable,modelKey,priceRange} from "@/lib/catalog";
 import {ModelCard} from "./product-card";
 
 const toggle=<T,>(values:T[],value:T)=>values.includes(value)?values.filter(v=>v!==value):[...values,value];
@@ -32,7 +32,7 @@ export function CatalogFilters({products,initialCategory}:{products:Product[];in
   (!selectedSizes.length||selectedSizes.some(s=>sizeAvailable(p,s)))&&(!inStock||available(p))&&(!model||p.model===model)&&(!pattern||p.pattern===pattern)&&(!colors.length||colors.includes(p.color))&&normalize(query).split(" ").every(term=>normalize([p.name,p.code,p.color,p.colorKey,p.pattern,p.model].join(" ")).includes(term)));
  const groups=groupProducts(filtered);
  if(sort!=="default")groups.sort((a,b)=>{
-   const price=(g:Product[])=>Math.min(...g.filter(p=>available(p)&&p.price!==null).map(p=>p.price!));
+   const price=(g:Product[])=>Math.min(...g.map(p=>priceRange(p,selectedSizes.length?selectedSizes:p.sizes)?.min??Infinity));
    const pa=price(a),pb=price(b);if(pa===pb)return 0;if(!Number.isFinite(pa))return 1;if(!Number.isFinite(pb))return -1;
    return sort==="low"?pa-pb:pb-pa;
  });

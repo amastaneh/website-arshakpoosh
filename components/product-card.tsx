@@ -3,7 +3,7 @@ import {useState} from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {ArrowLeft,Check} from "lucide-react";
-import {Product,available,formatPrice,productImage,stockLabel,categoryLabel,fabricPreview} from "@/lib/catalog";
+import {Product,available,displayProductPrice,productImage,stockLabel,categoryLabel,fabricPreview} from "@/lib/catalog";
 
 export function FabricSwatch({product:p,active=false}:{product:Product;active?:boolean}){
  const preview=fabricPreview(p);
@@ -38,7 +38,7 @@ export function ModelCard({variants}:{variants:Product[]}) {
      </div>
      <div className="model-card-meta">
        <span className="model-size" dir="ltr">{p.sizes.length?p.sizes[0]+(p.sizes.length>1?" – "+p.sizes.at(-1):""):"—"}</span>
-       <strong className="model-price">{available(p)?formatPrice(p.price):stockLabel(p)}</strong>
+       <strong className="model-price">{available(p)?displayProductPrice(p):stockLabel(p)}</strong>
      </div>
      <Link className="model-view" href={href} aria-label={`جزئیات ${p.name}`}>{available(p)?"مشاهده و انتخاب سایز":"مشاهده جزئیات"} <ArrowLeft size={16}/></Link>
    </div>

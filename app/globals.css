@@ -218,3 +218,29 @@ body:has(.photo-lightbox[open]){overflow:hidden}
 @media(max-width:700px){
  .admin-header .brand strong{font-size:1.25rem}.admin-nav-tabs{gap:3px;flex-wrap:nowrap}.admin-nav-tabs a{font-size:11px;padding:8px 5px;flex:1;justify-content:center;gap:4px;white-space:nowrap}.admin-nav-tabs a svg{width:15px;flex-shrink:0}.admin-stats>div{padding:10px}.admin-stats strong{font-size:23px}.admin-stats span{font-size:10px}.admin-dashboard-links{grid-template-columns:1fr}.inventory-heading{gap:7px}.inventory-export{width:100%}.inventory-export .button{flex:1}.inventory-toolbar .search-field{flex-basis:100%}.inventory-toolbar select{flex:1}.inventory-summary{gap:8px;font-size:11px}.inventory-table,.inventory-table tbody{display:block}.inventory-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.inventory-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;grid-template-areas:"name name actions" "color color actions" "code model actions" "price stock actions";gap:2px 5px;padding:7px 9px;border-bottom:1px solid var(--line);align-items:center}.inventory-table td{padding:0;border:0;min-width:0;line-height:1.45;font-size:12px}.inventory-table tr:last-child{border-bottom:0}.inv-name{grid-area:name;font-weight:700}.inv-color{grid-area:color;color:#4b5660}.inv-code{grid-area:code;color:#64717b;font-size:11px!important}.inv-model{grid-area:model;color:#64717b;font-size:11px!important}.inv-price{grid-area:price}.inv-stock{grid-area:stock}.inv-actions{grid-area:actions;display:flex;gap:2px}.inv-actions button{width:36px;height:44px;margin:0}.inv-mobile-label{display:inline;font-size:10px;color:var(--muted)}.inventory-table tr:hover td{background:none}.inventory-table tr:hover{background:#faf9f6}
 }
+
+/* Independent SKU prices and channel inventory */
+.size-stock-rows{display:grid;gap:8px;margin:10px 0}
+.size-stock-row{border:1px solid var(--line);border-radius:10px;padding:9px;background:#faf9f6;min-width:0}
+.size-stock-title{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:5px}
+.size-stock-title small{font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+.size-stock-inputs{display:grid;grid-template-columns:minmax(0,1.65fr) repeat(2,minmax(0,1fr));gap:6px}
+.editor .size-stock-inputs label{font-size:11px}
+.editor .size-stock-inputs input{padding:6px;min-height:44px;font-size:13px;direction:ltr;text-align:center}
+.inv-unknown{color:var(--muted);display:inline-block;min-width:25px;text-align:center}
+.inv-size{font-weight:700;white-space:nowrap;text-align:center}
+.inv-basalam-stock{white-space:nowrap}
+.inventory-table th,.inventory-table td{padding-inline:7px}
+.inventory-table-wrap{overflow-x:auto}
+@media(max-width:850px){
+ .inventory-table,.inventory-table tbody{display:block}
+ .inventory-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .inventory-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;grid-template-areas:"name name actions" "color color actions" "code code actions" "model size actions" "price price actions" "stock basalam actions";gap:3px 5px;padding:8px 9px;border-bottom:1px solid var(--line);align-items:center}
+ .inventory-table td{padding:0;border:0;min-width:0;line-height:1.45;font-size:12px}
+ .inv-name{grid-area:name;font-weight:700}.inv-color{grid-area:color}.inv-code{grid-area:code;overflow-wrap:anywhere;white-space:normal}.inv-model{grid-area:model}.inv-size{grid-area:size;text-align:start}.inv-price{grid-area:price}.inv-stock{grid-area:stock}.inv-basalam-stock{grid-area:basalam}.inv-actions{grid-area:actions;display:flex}.inv-mobile-label{display:inline;font-size:11px;color:var(--muted)}
+}
+.sku-edit-form{display:grid;gap:10px;margin-top:12px}
+.sku-edit-form label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.sku-edit-form input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:white;direction:ltr;font:inherit}
+.inventory-dialog .sku-edit-form .button{width:100%;height:46px;background:var(--navy);color:white;margin:0}
+@media(max-width:850px){.inv-actions{flex-direction:column;gap:2px}.inv-actions button{width:35px;height:39px}.inventory-table tr{grid-template-areas:"name name actions" "color color actions" "code code actions" "model size actions" "price price actions" "stock basalam actions"}}

@@ -41,7 +41,15 @@
     "colorPalette": [
       "#433a36",
       "#a8c4bc"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 777000,
+      "XXL": 777000,
+      "XXXL": 777000,
+      "XXXXL": 777000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "cotton-pajama-navy",
@@ -93,7 +101,15 @@
     "colorPalette": [
       "#172c42",
       "#4295aa"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 777000,
+      "XXL": 777000,
+      "XXXL": 777000,
+      "XXXXL": 777000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "pajama-m210-navy-off-white",
@@ -129,7 +145,15 @@
     "colorPalette": [
       "#23374b",
       "#e9e4d7"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 777000,
+      "XXL": 777000,
+      "XXXL": 777000,
+      "XXXXL": 777000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "pajama-m270-dark-navy-cream",
@@ -165,7 +189,15 @@
     "colorPalette": [
       "#15202d",
       "#e1d5b7"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 777000,
+      "XXL": 777000,
+      "XXXL": 777000,
+      "XXXXL": 777000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "pajama-m270-navy-gold",
@@ -201,7 +233,15 @@
     "colorPalette": [
       "#152638",
       "#c6a044"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 777000,
+      "XXL": 777000,
+      "XXXL": 777000,
+      "XXXXL": 777000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "pajama-m340-charcoal-red",
@@ -241,7 +281,15 @@
     "colorPalette": [
       "#434348",
       "#ab3435"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 777000,
+      "XXL": 777000,
+      "XXXL": 777000,
+      "XXXXL": 777000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "pajama-m340-dark-grey-white",
@@ -277,7 +325,15 @@
     "colorPalette": [
       "#49494b",
       "#eeeeea"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 777000,
+      "XXL": 777000,
+      "XXXL": 777000,
+      "XXXXL": 777000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "pajama-m340-navy-red",
@@ -309,7 +365,15 @@
     "colorPalette": [
       "#192a44",
       "#af373a"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 777000,
+      "XXL": 777000,
+      "XXXL": 777000,
+      "XXXXL": 777000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "pajama-m420-charcoal-light-grey",
@@ -345,7 +409,15 @@
     "colorPalette": [
       "#454548",
       "#b7b7b5"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 777000,
+      "XXL": 777000,
+      "XXXL": 777000,
+      "XXXXL": 777000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "pajama-m460-olive-navy",
@@ -381,7 +453,15 @@
     "colorPalette": [
       "#62684a",
       "#26394d"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 777000,
+      "XXL": 777000,
+      "XXXL": 777000,
+      "XXXXL": 777000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "pajama-m520-blue-cream-navy",
@@ -418,7 +498,15 @@
       "#7293af",
       "#e1d5c2",
       "#26394d"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 777000,
+      "XXL": 777000,
+      "XXXL": 777000,
+      "XXXXL": 777000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "pajama-m520-light-blue-ivory",
@@ -454,7 +542,15 @@
     "colorPalette": [
       "#78a9bd",
       "#f0e7d6"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 777000,
+      "XXL": 777000,
+      "XXXL": 777000,
+      "XXXXL": 777000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "pajama-m560-turquoise-brown-navy",
@@ -491,7 +587,15 @@
       "#4e9c9e",
       "#695245",
       "#203349"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 777000,
+      "XXL": 777000,
+      "XXXL": 777000,
+      "XXXXL": 777000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "pajama-m630-blue-grey",
@@ -527,7 +631,15 @@
     "colorPalette": [
       "#526d88",
       "#a8adb1"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 777000,
+      "XXL": 777000,
+      "XXXL": 777000,
+      "XXXXL": 777000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "pajama-m630-sand-slate-blue",
@@ -563,7 +675,15 @@
     "colorPalette": [
       "#c4b492",
       "#60788d"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 777000,
+      "XXL": 777000,
+      "XXXL": 777000,
+      "XXXXL": 777000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "pajama-m630-slate-navy-cream",
@@ -599,7 +719,15 @@
     "colorPalette": [
       "#42566a",
       "#e2d6c0"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 777000,
+      "XXL": 777000,
+      "XXXL": 777000,
+      "XXXXL": 777000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "pajama-m680-charcoal-slate",
@@ -635,7 +763,15 @@
     "colorPalette": [
       "#414344",
       "#87929d"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 777000,
+      "XXL": 777000,
+      "XXXL": 777000,
+      "XXXXL": 777000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "pajama-m750-brown-navy-red",
@@ -672,7 +808,15 @@
       "#765c46",
       "#263749",
       "#a94143"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 777000,
+      "XXL": 777000,
+      "XXXL": 777000,
+      "XXXXL": 777000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "pajama-m810-charcoal-navy-cream",
@@ -709,7 +853,15 @@
       "#454749",
       "#25374c",
       "#ece0c9"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 777000,
+      "XXL": 777000,
+      "XXXL": 777000,
+      "XXXXL": 777000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "pajama-m920-navy-red-white",
@@ -746,7 +898,15 @@
       "#223347",
       "#a33b3d",
       "#f4f1e9"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 777000,
+      "XXL": 777000,
+      "XXXL": 777000,
+      "XXXXL": 777000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "cotton-shorts-navy",
@@ -769,7 +929,23 @@
     "images": [],
     "colorPalette": [
       "#22364b"
-    ]
+    ],
+    "sizePrice": {
+      "XL": null,
+      "XXL": null,
+      "XXXL": null,
+      "XXXXL": null,
+      "5XL": null
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null,
+    "sizeStock": {
+      "XL": 0,
+      "XXL": 0,
+      "XXXL": 0,
+      "XXXXL": 0,
+      "5XL": 0
+    }
   },
   {
     "slug": "cotton-shorts-gray",
@@ -792,7 +968,23 @@
     "images": [],
     "colorPalette": [
       "#8b8d90"
-    ]
+    ],
+    "sizePrice": {
+      "XL": null,
+      "XXL": null,
+      "XXXL": null,
+      "XXXXL": null,
+      "5XL": null
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null,
+    "sizeStock": {
+      "XL": 0,
+      "XXL": 0,
+      "XXXL": 0,
+      "XXXXL": 0,
+      "5XL": 0
+    }
   },
   {
     "slug": "cotton-undershirt-white",
@@ -815,7 +1007,23 @@
     "images": [],
     "colorPalette": [
       "#f5f4ee"
-    ]
+    ],
+    "sizePrice": {
+      "XL": null,
+      "XXL": null,
+      "XXXL": null,
+      "XXXXL": null,
+      "5XL": null
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null,
+    "sizeStock": {
+      "XL": 0,
+      "XXL": 0,
+      "XXXL": 0,
+      "XXXXL": 0,
+      "5XL": 0
+    }
   },
   {
     "slug": "cotton-undershirt-black",
@@ -838,7 +1046,23 @@
     "images": [],
     "colorPalette": [
       "#232326"
-    ]
+    ],
+    "sizePrice": {
+      "XL": null,
+      "XXL": null,
+      "XXXL": null,
+      "XXXXL": null,
+      "5XL": null
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null,
+    "sizeStock": {
+      "XL": 0,
+      "XXL": 0,
+      "XXXL": 0,
+      "XXXXL": 0,
+      "5XL": 0
+    }
   },
   {
     "slug": "lounge-m580-navy",
@@ -874,7 +1098,16 @@
     "sizeStock": {},
     "colorPalette": [
       "#22364b"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 787000,
+      "XXL": 787000,
+      "XXXL": 787000,
+      "XXXXL": 787000,
+      "5XL": 787000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "lounge-m580-olive",
@@ -910,7 +1143,16 @@
     "sizeStock": {},
     "colorPalette": [
       "#596453"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 787000,
+      "XXL": 787000,
+      "XXXL": 787000,
+      "XXXXL": 787000,
+      "5XL": 787000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "lounge-m580-stone-grey",
@@ -946,7 +1188,16 @@
     "sizeStock": {},
     "colorPalette": [
       "#c1bdb3"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 787000,
+      "XXL": 787000,
+      "XXXL": 787000,
+      "XXXXL": 787000,
+      "5XL": 787000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "lounge-m580-charcoal",
@@ -982,7 +1233,16 @@
     "sizeStock": {},
     "colorPalette": [
       "#56534c"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 787000,
+      "XXL": 787000,
+      "XXXL": 787000,
+      "XXXXL": 787000,
+      "5XL": 787000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   },
   {
     "slug": "lounge-m580-sand-khaki",
@@ -1018,6 +1278,15 @@
     "sizeStock": {},
     "colorPalette": [
       "#b7a17e"
-    ]
+    ],
+    "sizePrice": {
+      "XL": 787000,
+      "XXL": 787000,
+      "XXXL": 787000,
+      "XXXXL": 787000,
+      "5XL": 787000
+    },
+    "basalamSizeStock": {},
+    "basalamStock": null
   }
 ]
