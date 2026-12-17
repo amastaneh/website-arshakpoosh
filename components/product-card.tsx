@@ -28,7 +28,7 @@ export function ModelCard({variants}:{variants:Product[]}) {
      <span className={`model-stock ${available(p)?"is-available":p.comingSoon?"is-soon":"is-neutral"}`}>{stockLabel(p)}</span>
    </Link>
    <div className="model-card-content">
-     <Link href={href} className="model-heading"><h3>{title}</h3>{p.model&&<small>بیژامه نخی مردانه</small>}</Link>
+     <Link href={href} className="model-heading"><h3>{title}</h3>{p.model&&<small>{categoryLabel(p.category)} مردانه</small>}</Link>
      <div className="model-variant-controls">
        <div className="model-color-header"><span>رنگ‌بندی</span><span>{variants.length.toLocaleString("fa-IR")} رنگ</span></div>
        <div className="model-swatches" role="group" aria-label={`رنگ‌بندی ${p.model??p.name}`}>

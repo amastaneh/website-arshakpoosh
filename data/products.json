@@ -744,13 +744,13 @@
     "images": []
   },
   {
-    "slug": "lounge-pants-black",
-    "code": "AP-007",
-    "name": "شلوار راحتی مشکی",
+    "slug": "lounge-m580-navy",
+    "code": "M580-NAVY",
+    "name": "شلوار راحتی مردانه شادمهر مدل کلاسیک – سرمه‌ای",
     "category": "lounge",
-    "color": "مشکی",
+    "color": "سرمه‌ای",
     "price": null,
-    "stock": 0,
+    "stock": null,
     "sizes": [
       "XL",
       "XXL",
@@ -758,19 +758,32 @@
       "XXXXL",
       "5XL"
     ],
-    "description": "این محصول در حال آماده‌سازی و عکسبرداری است. اطلاعات نهایی و موجودی به‌زودی اعلام می‌شود.",
-    "material": "در حال تکمیل",
-    "comingSoon": true,
-    "images": []
+    "description": "شلوار راحتی مردانه شادمهر با طرح ساده، تن‌خور آزاد، کمر کشی و دو جیب بزرگ جلو؛ مناسب استفاده روزمره و استراحت در خانه.",
+    "material": "پارچه ساده با بافت ریز (ترکیب الیاف نیاز به تأیید فروشگاه دارد)",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-lounge-m580-navy-xl-01.png",
+        "alt": "نمای کامل شلوار راحتی سرمه‌ای، نمونه سایز XL"
+      },
+      {
+        "src": "/images/products/arshakpoosh-lounge-m580-navy-xl-02.png",
+        "alt": "نمای نزدیک بافت پارچه و دوخت شلوار راحتی سرمه‌ای"
+      }
+    ],
+    "model": "M580",
+    "pattern": "ساده",
+    "colorKey": "navy",
+    "sizeStock": {}
   },
   {
-    "slug": "lounge-pants-gray",
-    "code": "AP-008",
-    "name": "شلوار راحتی طوسی",
+    "slug": "lounge-m580-olive",
+    "code": "M580-OLIVE",
+    "name": "شلوار راحتی مردانه شادمهر مدل کلاسیک – سبز زیتونی",
     "category": "lounge",
-    "color": "طوسی",
+    "color": "سبز زیتونی",
     "price": null,
-    "stock": 0,
+    "stock": null,
     "sizes": [
       "XL",
       "XXL",
@@ -778,9 +791,121 @@
       "XXXXL",
       "5XL"
     ],
-    "description": "این محصول در حال آماده‌سازی و عکسبرداری است. اطلاعات نهایی و موجودی به‌زودی اعلام می‌شود.",
-    "material": "در حال تکمیل",
-    "comingSoon": true,
-    "images": []
+    "description": "شلوار راحتی مردانه شادمهر با طرح ساده، تن‌خور آزاد، کمر کشی و دو جیب بزرگ جلو؛ مناسب استفاده روزمره و استراحت در خانه.",
+    "material": "پارچه ساده با بافت ریز (ترکیب الیاف نیاز به تأیید فروشگاه دارد)",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-lounge-m580-olive-xl-01.png",
+        "alt": "نمای کامل شلوار راحتی سبز زیتونی، نمونه سایز XL"
+      },
+      {
+        "src": "/images/products/arshakpoosh-lounge-m580-olive-xl-02.png",
+        "alt": "نمای نزدیک بافت پارچه و دوخت شلوار راحتی سبز زیتونی"
+      }
+    ],
+    "model": "M580",
+    "pattern": "ساده",
+    "colorKey": "olive",
+    "sizeStock": {}
+  },
+  {
+    "slug": "lounge-m580-stone-grey",
+    "code": "M580-STONE-GREY",
+    "name": "شلوار راحتی مردانه شادمهر مدل کلاسیک – طوسی سنگی روشن",
+    "category": "lounge",
+    "color": "طوسی سنگی روشن",
+    "price": null,
+    "stock": null,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL",
+      "5XL"
+    ],
+    "description": "شلوار راحتی مردانه شادمهر با طرح ساده، تن‌خور آزاد، کمر کشی و دو جیب بزرگ جلو؛ مناسب استفاده روزمره و استراحت در خانه.",
+    "material": "پارچه ساده با بافت ریز (ترکیب الیاف نیاز به تأیید فروشگاه دارد)",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-lounge-m580-stone-grey-xl-01.png",
+        "alt": "نمای کامل شلوار راحتی طوسی سنگی روشن، نمونه سایز XL"
+      },
+      {
+        "src": "/images/products/arshakpoosh-lounge-m580-stone-grey-xl-02.png",
+        "alt": "نمای نزدیک بافت پارچه و دوخت شلوار راحتی طوسی سنگی روشن"
+      }
+    ],
+    "model": "M580",
+    "pattern": "ساده",
+    "colorKey": "stone-grey",
+    "sizeStock": {}
+  },
+  {
+    "slug": "lounge-m580-charcoal",
+    "code": "M580-CHARCOAL",
+    "name": "شلوار راحتی مردانه شادمهر مدل کلاسیک – زغالی",
+    "category": "lounge",
+    "color": "زغالی",
+    "price": null,
+    "stock": null,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL",
+      "5XL"
+    ],
+    "description": "شلوار راحتی مردانه شادمهر با طرح ساده، تن‌خور آزاد، کمر کشی و دو جیب بزرگ جلو؛ مناسب استفاده روزمره و استراحت در خانه.",
+    "material": "پارچه ساده با بافت ریز (ترکیب الیاف نیاز به تأیید فروشگاه دارد)",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-lounge-m580-charcoal-xl-01.png",
+        "alt": "نمای کامل شلوار راحتی زغالی، نمونه سایز XL"
+      },
+      {
+        "src": "/images/products/arshakpoosh-lounge-m580-charcoal-xl-02.png",
+        "alt": "نمای نزدیک بافت پارچه و دوخت شلوار راحتی زغالی"
+      }
+    ],
+    "model": "M580",
+    "pattern": "ساده",
+    "colorKey": "charcoal",
+    "sizeStock": {}
+  },
+  {
+    "slug": "lounge-m580-sand-khaki",
+    "code": "M580-SAND-KHAKI",
+    "name": "شلوار راحتی مردانه شادمهر مدل کلاسیک – خاکی شنی",
+    "category": "lounge",
+    "color": "خاکی شنی",
+    "price": null,
+    "stock": null,
+    "sizes": [
+      "XL",
+      "XXL",
+      "XXXL",
+      "XXXXL",
+      "5XL"
+    ],
+    "description": "شلوار راحتی مردانه شادمهر با طرح ساده، تن‌خور آزاد، کمر کشی و دو جیب بزرگ جلو؛ مناسب استفاده روزمره و استراحت در خانه.",
+    "material": "پارچه ساده با بافت ریز (ترکیب الیاف نیاز به تأیید فروشگاه دارد)",
+    "comingSoon": false,
+    "images": [
+      {
+        "src": "/images/products/arshakpoosh-lounge-m580-sand-khaki-xl-01.png",
+        "alt": "نمای کامل شلوار راحتی خاکی شنی، نمونه سایز XL"
+      },
+      {
+        "src": "/images/products/arshakpoosh-lounge-m580-sand-khaki-xl-02.png",
+        "alt": "نمای نزدیک بافت پارچه و دوخت شلوار راحتی خاکی شنی"
+      }
+    ],
+    "model": "M580",
+    "pattern": "ساده",
+    "colorKey": "sand-khaki",
+    "sizeStock": {}
   }
 ]
