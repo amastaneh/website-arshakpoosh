@@ -122,7 +122,7 @@
   {
     "slug": "pajama-m270-dark-navy-cream",
     "code": "M270-DARK-NAVY-CREAM",
-    "name": "بیژامه نخی مردانه چهارخانه اسکاتلندی خط‌دار سرمه‌ای تیره و کرم",
+    "name": "بیژامه نخی مردانه چهارخانه چندخطی سرمه‌ای تیره و کرم",
     "category": "pajamas",
     "color": "سرمه‌ای تیره و کرم",
     "price": null,
@@ -147,14 +147,14 @@
       }
     ],
     "model": "M270",
-    "pattern": "چهارخانه اسکاتلندی خط‌دار",
+    "pattern": "چهارخانه چندخطی",
     "colorKey": "dark-navy-cream",
     "sizeStock": {}
   },
   {
     "slug": "pajama-m270-navy-gold",
     "code": "M270-NAVY-GOLD",
-    "name": "بیژامه نخی مردانه چهارخانه اسکاتلندی خط‌دار سرمه‌ای و طلایی",
+    "name": "بیژامه نخی مردانه چهارخانه چندخطی سرمه‌ای و طلایی",
     "category": "pajamas",
     "color": "سرمه‌ای و طلایی",
     "price": null,
@@ -179,7 +179,7 @@
       }
     ],
     "model": "M270",
-    "pattern": "چهارخانه اسکاتلندی خط‌دار",
+    "pattern": "چهارخانه چندخطی",
     "colorKey": "navy-gold",
     "sizeStock": {}
   },
@@ -306,7 +306,7 @@
         "alt": "عکس اورجینال از طرح و بافت پارچه بیژامه زغالی و طوسی روشن"
       }
     ],
-    "model": "M420",
+    "model": "M270",
     "pattern": "چهارخانه چندخطی",
     "colorKey": "charcoal-light-grey",
     "sizeStock": {}
@@ -314,7 +314,7 @@
   {
     "slug": "pajama-m460-olive-navy",
     "code": "M460-OLIVE-NAVY",
-    "name": "بیژامه نخی مردانه چهارخانه بلوکی خط‌دار زیتونی و سرمه‌ای",
+    "name": "بیژامه نخی مردانه چهارخانه بلوکی زیتونی و سرمه‌ای",
     "category": "pajamas",
     "color": "زیتونی و سرمه‌ای",
     "price": null,
@@ -338,8 +338,8 @@
         "alt": "عکس اورجینال از طرح و بافت پارچه بیژامه زیتونی و سرمه‌ای"
       }
     ],
-    "model": "M460",
-    "pattern": "چهارخانه بلوکی خط‌دار",
+    "model": "M210",
+    "pattern": "چهارخانه بلوکی",
     "colorKey": "olive-navy",
     "sizeStock": {}
   },
@@ -410,7 +410,7 @@
   {
     "slug": "pajama-m560-turquoise-brown-navy",
     "code": "M560-TURQUOISE-BROWN-NAVY",
-    "name": "بیژامه نخی مردانه چهارخانه پهن چندرنگ فیروزه‌ای، قهوه‌ای و سرمه‌ای",
+    "name": "بیژامه نخی مردانه چهارخانه چندخطی فیروزه‌ای، قهوه‌ای و سرمه‌ای",
     "category": "pajamas",
     "color": "فیروزه‌ای، قهوه‌ای و سرمه‌ای",
     "price": null,
@@ -434,8 +434,8 @@
         "alt": "عکس اورجینال از طرح و بافت پارچه بیژامه فیروزه‌ای، قهوه‌ای و سرمه‌ای"
       }
     ],
-    "model": "M560",
-    "pattern": "چهارخانه پهن چندرنگ",
+    "model": "M270",
+    "pattern": "چهارخانه چندخطی",
     "colorKey": "turquoise-brown-navy",
     "sizeStock": {}
   },
@@ -538,7 +538,7 @@
   {
     "slug": "pajama-m680-charcoal-slate",
     "code": "M680-CHARCOAL-SLATE",
-    "name": "بیژامه نخی مردانه چهارخانه ریز زغالی و دودی",
+    "name": "بیژامه نخی مردانه چهارخانه تارتان زغالی و دودی",
     "category": "pajamas",
     "color": "زغالی و دودی",
     "price": null,
@@ -562,15 +562,15 @@
         "alt": "عکس اورجینال از طرح و بافت پارچه بیژامه زغالی و دودی"
       }
     ],
-    "model": "M680",
-    "pattern": "چهارخانه ریز",
+    "model": "M630",
+    "pattern": "چهارخانه تارتان",
     "colorKey": "charcoal-slate",
     "sizeStock": {}
   },
   {
     "slug": "pajama-m750-brown-navy-red",
     "code": "M750-BROWN-NAVY-RED",
-    "name": "بیژامه نخی مردانه چهارخانه تارتان چندرنگ قهوه‌ای، سرمه‌ای و قرمز",
+    "name": "بیژامه نخی مردانه چهارخانه تارتان قهوه‌ای، سرمه‌ای و قرمز",
     "category": "pajamas",
     "color": "قهوه‌ای، سرمه‌ای و قرمز",
     "price": null,
@@ -594,15 +594,15 @@
         "alt": "عکس اورجینال از طرح و بافت پارچه بیژامه قهوه‌ای، سرمه‌ای و قرمز"
       }
     ],
-    "model": "M750",
-    "pattern": "چهارخانه تارتان چندرنگ",
+    "model": "M630",
+    "pattern": "چهارخانه تارتان",
     "colorKey": "brown-navy-red",
     "sizeStock": {}
   },
   {
     "slug": "pajama-m810-charcoal-navy-cream",
     "code": "M810-CHARCOAL-NAVY-CREAM",
-    "name": "بیژامه نخی مردانه چهارخانه درشت زغالی، سرمه‌ای و کرم",
+    "name": "بیژامه نخی مردانه چهارخانه بلوکی زغالی، سرمه‌ای و کرم",
     "category": "pajamas",
     "color": "زغالی، سرمه‌ای و کرم",
     "price": null,
@@ -626,15 +626,15 @@
         "alt": "عکس اورجینال از طرح و بافت پارچه بیژامه زغالی، سرمه‌ای و کرم"
       }
     ],
-    "model": "M810",
-    "pattern": "چهارخانه درشت",
+    "model": "M210",
+    "pattern": "چهارخانه بلوکی",
     "colorKey": "charcoal-navy-cream",
     "sizeStock": {}
   },
   {
     "slug": "pajama-m920-navy-red-white",
     "code": "M920-NAVY-RED-WHITE",
-    "name": "بیژامه نخی مردانه چهارخانه درشت چندرنگ سرمه‌ای، قرمز و سفید",
+    "name": "بیژامه نخی مردانه چهارخانه بلوکی سرمه‌ای، قرمز و سفید",
     "category": "pajamas",
     "color": "سرمه‌ای، قرمز و سفید",
     "price": null,
@@ -658,8 +658,8 @@
         "alt": "عکس اورجینال از طرح و بافت پارچه بیژامه سرمه‌ای، قرمز و سفید"
       }
     ],
-    "model": "M920",
-    "pattern": "چهارخانه درشت چندرنگ",
+    "model": "M210",
+    "pattern": "چهارخانه بلوکی",
     "colorKey": "navy-red-white",
     "sizeStock": {}
   },
