@@ -37,7 +37,11 @@
     "model": "M340",
     "pattern": "چهارخانه خطی",
     "colorKey": "brown-mint",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#433a36",
+      "#a8c4bc"
+    ]
   },
   {
     "slug": "cotton-pajama-navy",
@@ -85,7 +89,11 @@
     "model": "M340",
     "pattern": "چهارخانه خطی",
     "colorKey": "navy-turquoise",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#172c42",
+      "#4295aa"
+    ]
   },
   {
     "slug": "pajama-m210-navy-off-white",
@@ -93,7 +101,7 @@
     "name": "بیژامه نخی مردانه چهارخانه بلوکی سرمه‌ای و استخوانی",
     "category": "pajamas",
     "color": "سرمه‌ای و استخوانی",
-    "price": null,
+    "price": 380000,
     "stock": 4,
     "sizes": [
       "XL",
@@ -117,7 +125,11 @@
     "model": "M210",
     "pattern": "چهارخانه بلوکی",
     "colorKey": "navy-off-white",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#23374b",
+      "#e9e4d7"
+    ]
   },
   {
     "slug": "pajama-m270-dark-navy-cream",
@@ -125,7 +137,7 @@
     "name": "بیژامه نخی مردانه چهارخانه چندخطی سرمه‌ای تیره و کرم",
     "category": "pajamas",
     "color": "سرمه‌ای تیره و کرم",
-    "price": null,
+    "price": 380000,
     "stock": 3,
     "sizes": [
       "XL",
@@ -149,7 +161,11 @@
     "model": "M270",
     "pattern": "چهارخانه چندخطی",
     "colorKey": "dark-navy-cream",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#15202d",
+      "#e1d5b7"
+    ]
   },
   {
     "slug": "pajama-m270-navy-gold",
@@ -157,7 +173,7 @@
     "name": "بیژامه نخی مردانه چهارخانه چندخطی سرمه‌ای و طلایی",
     "category": "pajamas",
     "color": "سرمه‌ای و طلایی",
-    "price": null,
+    "price": 380000,
     "stock": 5,
     "sizes": [
       "XL",
@@ -181,7 +197,11 @@
     "model": "M270",
     "pattern": "چهارخانه چندخطی",
     "colorKey": "navy-gold",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#152638",
+      "#c6a044"
+    ]
   },
   {
     "slug": "pajama-m340-charcoal-red",
@@ -189,7 +209,7 @@
     "name": "بیژامه نخی مردانه چهارخانه خطی زغالی و قرمز",
     "category": "pajamas",
     "color": "زغالی و قرمز",
-    "price": null,
+    "price": 380000,
     "stock": 5,
     "sizes": [
       "XL",
@@ -217,7 +237,11 @@
     "model": "M340",
     "pattern": "چهارخانه خطی",
     "colorKey": "charcoal-red",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#434348",
+      "#ab3435"
+    ]
   },
   {
     "slug": "pajama-m340-dark-grey-white",
@@ -225,7 +249,7 @@
     "name": "بیژامه نخی مردانه چهارخانه خطی طوسی تیره و سفید",
     "category": "pajamas",
     "color": "طوسی تیره و سفید",
-    "price": null,
+    "price": 380000,
     "stock": 5,
     "sizes": [
       "XL",
@@ -249,7 +273,11 @@
     "model": "M340",
     "pattern": "چهارخانه خطی",
     "colorKey": "dark-grey-white",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#49494b",
+      "#eeeeea"
+    ]
   },
   {
     "slug": "pajama-m340-navy-red",
@@ -257,7 +285,7 @@
     "name": "بیژامه نخی مردانه چهارخانه خطی سرمه‌ای و قرمز",
     "category": "pajamas",
     "color": "سرمه‌ای و قرمز",
-    "price": null,
+    "price": 380000,
     "stock": 4,
     "sizes": [
       "XL",
@@ -277,7 +305,11 @@
     "model": "M340",
     "pattern": "چهارخانه خطی",
     "colorKey": "navy-red",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#192a44",
+      "#af373a"
+    ]
   },
   {
     "slug": "pajama-m420-charcoal-light-grey",
@@ -285,7 +317,7 @@
     "name": "بیژامه نخی مردانه چهارخانه چندخطی زغالی و طوسی روشن",
     "category": "pajamas",
     "color": "زغالی و طوسی روشن",
-    "price": null,
+    "price": 380000,
     "stock": 5,
     "sizes": [
       "XL",
@@ -309,7 +341,11 @@
     "model": "M270",
     "pattern": "چهارخانه چندخطی",
     "colorKey": "charcoal-light-grey",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#454548",
+      "#b7b7b5"
+    ]
   },
   {
     "slug": "pajama-m460-olive-navy",
@@ -317,7 +353,7 @@
     "name": "بیژامه نخی مردانه چهارخانه بلوکی زیتونی و سرمه‌ای",
     "category": "pajamas",
     "color": "زیتونی و سرمه‌ای",
-    "price": null,
+    "price": 380000,
     "stock": 3,
     "sizes": [
       "XL",
@@ -341,7 +377,11 @@
     "model": "M210",
     "pattern": "چهارخانه بلوکی",
     "colorKey": "olive-navy",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#62684a",
+      "#26394d"
+    ]
   },
   {
     "slug": "pajama-m520-blue-cream-navy",
@@ -349,7 +389,7 @@
     "name": "بیژامه نخی مردانه چهارخانه کلاسیک آبی، کرم و سرمه‌ای",
     "category": "pajamas",
     "color": "آبی، کرم و سرمه‌ای",
-    "price": null,
+    "price": 380000,
     "stock": 4,
     "sizes": [
       "XL",
@@ -373,7 +413,12 @@
     "model": "M520",
     "pattern": "چهارخانه کلاسیک",
     "colorKey": "blue-cream-navy",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#7293af",
+      "#e1d5c2",
+      "#26394d"
+    ]
   },
   {
     "slug": "pajama-m520-light-blue-ivory",
@@ -381,7 +426,7 @@
     "name": "بیژامه نخی مردانه چهارخانه کلاسیک آبی روشن و عاجی",
     "category": "pajamas",
     "color": "آبی روشن و عاجی",
-    "price": null,
+    "price": 380000,
     "stock": 5,
     "sizes": [
       "XL",
@@ -405,7 +450,11 @@
     "model": "M520",
     "pattern": "چهارخانه کلاسیک",
     "colorKey": "light-blue-ivory",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#78a9bd",
+      "#f0e7d6"
+    ]
   },
   {
     "slug": "pajama-m560-turquoise-brown-navy",
@@ -413,7 +462,7 @@
     "name": "بیژامه نخی مردانه چهارخانه چندخطی فیروزه‌ای، قهوه‌ای و سرمه‌ای",
     "category": "pajamas",
     "color": "فیروزه‌ای، قهوه‌ای و سرمه‌ای",
-    "price": null,
+    "price": 380000,
     "stock": 3,
     "sizes": [
       "XL",
@@ -437,7 +486,12 @@
     "model": "M270",
     "pattern": "چهارخانه چندخطی",
     "colorKey": "turquoise-brown-navy",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#4e9c9e",
+      "#695245",
+      "#203349"
+    ]
   },
   {
     "slug": "pajama-m630-blue-grey",
@@ -445,7 +499,7 @@
     "name": "بیژامه نخی مردانه چهارخانه تارتان آبی و طوسی",
     "category": "pajamas",
     "color": "آبی و طوسی",
-    "price": null,
+    "price": 380000,
     "stock": 4,
     "sizes": [
       "XL",
@@ -469,7 +523,11 @@
     "model": "M630",
     "pattern": "چهارخانه تارتان",
     "colorKey": "blue-grey",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#526d88",
+      "#a8adb1"
+    ]
   },
   {
     "slug": "pajama-m630-sand-slate-blue",
@@ -477,7 +535,7 @@
     "name": "بیژامه نخی مردانه چهارخانه تارتان شنی و آبی دودی",
     "category": "pajamas",
     "color": "شنی و آبی دودی",
-    "price": null,
+    "price": 380000,
     "stock": 4,
     "sizes": [
       "XL",
@@ -501,7 +559,11 @@
     "model": "M630",
     "pattern": "چهارخانه تارتان",
     "colorKey": "sand-slate-blue",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#c4b492",
+      "#60788d"
+    ]
   },
   {
     "slug": "pajama-m630-slate-navy-cream",
@@ -509,7 +571,7 @@
     "name": "بیژامه نخی مردانه چهارخانه تارتان سرمه‌ای دودی و کرم",
     "category": "pajamas",
     "color": "سرمه‌ای دودی و کرم",
-    "price": null,
+    "price": 380000,
     "stock": 4,
     "sizes": [
       "XL",
@@ -533,7 +595,11 @@
     "model": "M630",
     "pattern": "چهارخانه تارتان",
     "colorKey": "slate-navy-cream",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#42566a",
+      "#e2d6c0"
+    ]
   },
   {
     "slug": "pajama-m680-charcoal-slate",
@@ -541,7 +607,7 @@
     "name": "بیژامه نخی مردانه چهارخانه تارتان زغالی و دودی",
     "category": "pajamas",
     "color": "زغالی و دودی",
-    "price": null,
+    "price": 380000,
     "stock": 3,
     "sizes": [
       "XL",
@@ -565,7 +631,11 @@
     "model": "M630",
     "pattern": "چهارخانه تارتان",
     "colorKey": "charcoal-slate",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#414344",
+      "#87929d"
+    ]
   },
   {
     "slug": "pajama-m750-brown-navy-red",
@@ -573,7 +643,7 @@
     "name": "بیژامه نخی مردانه چهارخانه تارتان قهوه‌ای، سرمه‌ای و قرمز",
     "category": "pajamas",
     "color": "قهوه‌ای، سرمه‌ای و قرمز",
-    "price": null,
+    "price": 380000,
     "stock": 5,
     "sizes": [
       "XL",
@@ -597,7 +667,12 @@
     "model": "M630",
     "pattern": "چهارخانه تارتان",
     "colorKey": "brown-navy-red",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#765c46",
+      "#263749",
+      "#a94143"
+    ]
   },
   {
     "slug": "pajama-m810-charcoal-navy-cream",
@@ -605,7 +680,7 @@
     "name": "بیژامه نخی مردانه چهارخانه بلوکی زغالی، سرمه‌ای و کرم",
     "category": "pajamas",
     "color": "زغالی، سرمه‌ای و کرم",
-    "price": null,
+    "price": 380000,
     "stock": 4,
     "sizes": [
       "XL",
@@ -629,7 +704,12 @@
     "model": "M210",
     "pattern": "چهارخانه بلوکی",
     "colorKey": "charcoal-navy-cream",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#454749",
+      "#25374c",
+      "#ece0c9"
+    ]
   },
   {
     "slug": "pajama-m920-navy-red-white",
@@ -637,7 +717,7 @@
     "name": "بیژامه نخی مردانه چهارخانه بلوکی سرمه‌ای، قرمز و سفید",
     "category": "pajamas",
     "color": "سرمه‌ای، قرمز و سفید",
-    "price": null,
+    "price": 380000,
     "stock": 5,
     "sizes": [
       "XL",
@@ -661,7 +741,12 @@
     "model": "M210",
     "pattern": "چهارخانه بلوکی",
     "colorKey": "navy-red-white",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#223347",
+      "#a33b3d",
+      "#f4f1e9"
+    ]
   },
   {
     "slug": "cotton-shorts-navy",
@@ -678,10 +763,13 @@
       "XXXXL",
       "5XL"
     ],
-    "description": "این محصول در حال آماده‌سازی و عکسبرداری است. اطلاعات نهایی و موجودی به‌زودی اعلام می‌شود.",
-    "material": "در حال تکمیل",
+    "description": "این محصول فعلاً ناموجود است. برای اطلاع از موجودی جدید با ما در ارتباط باشید.",
+    "material": "",
     "comingSoon": true,
-    "images": []
+    "images": [],
+    "colorPalette": [
+      "#22364b"
+    ]
   },
   {
     "slug": "cotton-shorts-gray",
@@ -698,10 +786,13 @@
       "XXXXL",
       "5XL"
     ],
-    "description": "این محصول در حال آماده‌سازی و عکسبرداری است. اطلاعات نهایی و موجودی به‌زودی اعلام می‌شود.",
-    "material": "در حال تکمیل",
+    "description": "این محصول فعلاً ناموجود است. برای اطلاع از موجودی جدید با ما در ارتباط باشید.",
+    "material": "",
     "comingSoon": true,
-    "images": []
+    "images": [],
+    "colorPalette": [
+      "#8b8d90"
+    ]
   },
   {
     "slug": "cotton-undershirt-white",
@@ -718,10 +809,13 @@
       "XXXXL",
       "5XL"
     ],
-    "description": "این محصول در حال آماده‌سازی و عکسبرداری است. اطلاعات نهایی و موجودی به‌زودی اعلام می‌شود.",
-    "material": "در حال تکمیل",
+    "description": "این محصول فعلاً ناموجود است. برای اطلاع از موجودی جدید با ما در ارتباط باشید.",
+    "material": "",
     "comingSoon": true,
-    "images": []
+    "images": [],
+    "colorPalette": [
+      "#f5f4ee"
+    ]
   },
   {
     "slug": "cotton-undershirt-black",
@@ -738,10 +832,13 @@
       "XXXXL",
       "5XL"
     ],
-    "description": "این محصول در حال آماده‌سازی و عکسبرداری است. اطلاعات نهایی و موجودی به‌زودی اعلام می‌شود.",
-    "material": "در حال تکمیل",
+    "description": "این محصول فعلاً ناموجود است. برای اطلاع از موجودی جدید با ما در ارتباط باشید.",
+    "material": "",
     "comingSoon": true,
-    "images": []
+    "images": [],
+    "colorPalette": [
+      "#232326"
+    ]
   },
   {
     "slug": "lounge-m580-navy",
@@ -749,7 +846,7 @@
     "name": "شلوار راحتی مردانه شادمهر مدل کلاسیک – سرمه‌ای",
     "category": "lounge",
     "color": "سرمه‌ای",
-    "price": null,
+    "price": 490000,
     "stock": 5,
     "sizes": [
       "XL",
@@ -774,7 +871,10 @@
     "model": "M580",
     "pattern": "ساده",
     "colorKey": "navy",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#22364b"
+    ]
   },
   {
     "slug": "lounge-m580-olive",
@@ -782,7 +882,7 @@
     "name": "شلوار راحتی مردانه شادمهر مدل کلاسیک – سبز زیتونی",
     "category": "lounge",
     "color": "سبز زیتونی",
-    "price": null,
+    "price": 490000,
     "stock": 5,
     "sizes": [
       "XL",
@@ -807,7 +907,10 @@
     "model": "M580",
     "pattern": "ساده",
     "colorKey": "olive",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#596453"
+    ]
   },
   {
     "slug": "lounge-m580-stone-grey",
@@ -815,7 +918,7 @@
     "name": "شلوار راحتی مردانه شادمهر مدل کلاسیک – طوسی سنگی روشن",
     "category": "lounge",
     "color": "طوسی سنگی روشن",
-    "price": null,
+    "price": 490000,
     "stock": 5,
     "sizes": [
       "XL",
@@ -840,7 +943,10 @@
     "model": "M580",
     "pattern": "ساده",
     "colorKey": "stone-grey",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#c1bdb3"
+    ]
   },
   {
     "slug": "lounge-m580-charcoal",
@@ -848,7 +954,7 @@
     "name": "شلوار راحتی مردانه شادمهر مدل کلاسیک – زغالی",
     "category": "lounge",
     "color": "زغالی",
-    "price": null,
+    "price": 490000,
     "stock": 5,
     "sizes": [
       "XL",
@@ -873,7 +979,10 @@
     "model": "M580",
     "pattern": "ساده",
     "colorKey": "charcoal",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#56534c"
+    ]
   },
   {
     "slug": "lounge-m580-sand-khaki",
@@ -881,7 +990,7 @@
     "name": "شلوار راحتی مردانه شادمهر مدل کلاسیک – خاکی شنی",
     "category": "lounge",
     "color": "خاکی شنی",
-    "price": null,
+    "price": 490000,
     "stock": 3,
     "sizes": [
       "XL",
@@ -906,6 +1015,9 @@
     "model": "M580",
     "pattern": "ساده",
     "colorKey": "sand-khaki",
-    "sizeStock": {}
+    "sizeStock": {},
+    "colorPalette": [
+      "#b7a17e"
+    ]
   }
 ]

@@ -20,7 +20,7 @@ export function HomeCatalog({products}:{products:Product[]}){
      {tabs.map(t=>{const active=t.id===selected;const count=t.id==="all"?groups.length:groups.filter(g=>g[0].category===t.id).length;return <button type="button" key={t.id} aria-pressed={active} className={active?"active":""} onClick={()=>setSelected(t.id)}>{t.id==="all"&&<LayoutGrid size={16}/>}<span>{t.label}</span>{active&&<Check size={15}/>}<small>{count.toLocaleString("fa-IR")}</small></button>})}
    </div>
    <p className="sr-only" aria-live="polite">{visible.length.toLocaleString("fa-IR")} مدل · {visible.reduce((n,g)=>n+g.length,0).toLocaleString("fa-IR")} رنگ</p>
-   {visible.length?<div className="product-grid">{visible.map(g=><ModelCard key={modelKey(g[0])} variants={g}/>)}</div>:<div className="empty-state"><LayoutGrid size={32}/><h2>به‌زودی</h2><p>محصولات این دسته در راه هستند.</p><button className="button navy" onClick={()=>setSelected("all")}>نمایش همه مدل‌ها</button></div>}
+   {visible.length?<div className="product-grid">{visible.map(g=><ModelCard key={modelKey(g[0])} variants={g}/>)}</div>:<div className="empty-state"><LayoutGrid size={32}/><h2>فعلاً ناموجود</h2><p>برای اطلاع از موجودی جدید با ما در ارتباط باشید.</p><button className="button navy" onClick={()=>setSelected("all")}>نمایش همه مدل‌ها</button></div>}
  </section>
 }
 

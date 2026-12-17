@@ -38,9 +38,9 @@ export function ModelCard({variants}:{variants:Product[]}) {
      </div>
      <div className="model-card-meta">
        <span className="model-size" dir="ltr">{p.sizes.length?p.sizes[0]+(p.sizes.length>1?" – "+p.sizes.at(-1):""):"—"}</span>
-       <strong className="model-price">{formatPrice(p.price)}</strong>
+       <strong className="model-price">{available(p)?formatPrice(p.price):stockLabel(p)}</strong>
      </div>
-     <Link className="model-view" href={href} aria-label={`جزئیات ${p.name}`}>مشاهده و انتخاب سایز <ArrowLeft size={16}/></Link>
+     <Link className="model-view" href={href} aria-label={`جزئیات ${p.name}`}>{available(p)?"مشاهده و انتخاب سایز":"مشاهده جزئیات"} <ArrowLeft size={16}/></Link>
    </div>
  </article>
 }
