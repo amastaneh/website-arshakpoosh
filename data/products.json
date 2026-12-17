@@ -6,7 +6,7 @@
     "category": "pajamas",
     "color": "قهوه‌ای و نعنایی",
     "price": 380000,
-    "stock": 100,
+    "stock": 4,
     "sizes": [
       "XL",
       "XXL",
@@ -46,7 +46,7 @@
     "category": "pajamas",
     "color": "سرمه‌ای و فیروزه‌ای",
     "price": 380000,
-    "stock": 100,
+    "stock": 5,
     "sizes": [
       "XL",
       "XXL",
@@ -94,7 +94,7 @@
     "category": "pajamas",
     "color": "سرمه‌ای و استخوانی",
     "price": null,
-    "stock": null,
+    "stock": 4,
     "sizes": [
       "XL",
       "XXL",
@@ -126,7 +126,7 @@
     "category": "pajamas",
     "color": "سرمه‌ای تیره و کرم",
     "price": null,
-    "stock": null,
+    "stock": 3,
     "sizes": [
       "XL",
       "XXL",
@@ -158,7 +158,7 @@
     "category": "pajamas",
     "color": "سرمه‌ای و طلایی",
     "price": null,
-    "stock": null,
+    "stock": 5,
     "sizes": [
       "XL",
       "XXL",
@@ -190,7 +190,7 @@
     "category": "pajamas",
     "color": "زغالی و قرمز",
     "price": null,
-    "stock": null,
+    "stock": 5,
     "sizes": [
       "XL",
       "XXL",
@@ -226,7 +226,7 @@
     "category": "pajamas",
     "color": "طوسی تیره و سفید",
     "price": null,
-    "stock": null,
+    "stock": 5,
     "sizes": [
       "XL",
       "XXL",
@@ -258,7 +258,7 @@
     "category": "pajamas",
     "color": "سرمه‌ای و قرمز",
     "price": null,
-    "stock": null,
+    "stock": 4,
     "sizes": [
       "XL",
       "XXL",
@@ -286,7 +286,7 @@
     "category": "pajamas",
     "color": "زغالی و طوسی روشن",
     "price": null,
-    "stock": null,
+    "stock": 5,
     "sizes": [
       "XL",
       "XXL",
@@ -318,7 +318,7 @@
     "category": "pajamas",
     "color": "زیتونی و سرمه‌ای",
     "price": null,
-    "stock": null,
+    "stock": 3,
     "sizes": [
       "XL",
       "XXL",
@@ -350,7 +350,7 @@
     "category": "pajamas",
     "color": "آبی، کرم و سرمه‌ای",
     "price": null,
-    "stock": null,
+    "stock": 4,
     "sizes": [
       "XL",
       "XXL",
@@ -382,7 +382,7 @@
     "category": "pajamas",
     "color": "آبی روشن و عاجی",
     "price": null,
-    "stock": null,
+    "stock": 5,
     "sizes": [
       "XL",
       "XXL",
@@ -414,7 +414,7 @@
     "category": "pajamas",
     "color": "فیروزه‌ای، قهوه‌ای و سرمه‌ای",
     "price": null,
-    "stock": null,
+    "stock": 3,
     "sizes": [
       "XL",
       "XXL",
@@ -446,7 +446,7 @@
     "category": "pajamas",
     "color": "آبی و طوسی",
     "price": null,
-    "stock": null,
+    "stock": 4,
     "sizes": [
       "XL",
       "XXL",
@@ -478,7 +478,7 @@
     "category": "pajamas",
     "color": "شنی و آبی دودی",
     "price": null,
-    "stock": null,
+    "stock": 4,
     "sizes": [
       "XL",
       "XXL",
@@ -510,7 +510,7 @@
     "category": "pajamas",
     "color": "سرمه‌ای دودی و کرم",
     "price": null,
-    "stock": null,
+    "stock": 4,
     "sizes": [
       "XL",
       "XXL",
@@ -542,7 +542,7 @@
     "category": "pajamas",
     "color": "زغالی و دودی",
     "price": null,
-    "stock": null,
+    "stock": 3,
     "sizes": [
       "XL",
       "XXL",
@@ -574,7 +574,7 @@
     "category": "pajamas",
     "color": "قهوه‌ای، سرمه‌ای و قرمز",
     "price": null,
-    "stock": null,
+    "stock": 5,
     "sizes": [
       "XL",
       "XXL",
@@ -606,7 +606,7 @@
     "category": "pajamas",
     "color": "زغالی، سرمه‌ای و کرم",
     "price": null,
-    "stock": null,
+    "stock": 4,
     "sizes": [
       "XL",
       "XXL",
@@ -638,7 +638,7 @@
     "category": "pajamas",
     "color": "سرمه‌ای، قرمز و سفید",
     "price": null,
-    "stock": null,
+    "stock": 5,
     "sizes": [
       "XL",
       "XXL",
@@ -750,7 +750,7 @@
     "category": "lounge",
     "color": "سرمه‌ای",
     "price": null,
-    "stock": null,
+    "stock": 5,
     "sizes": [
       "XL",
       "XXL",
@@ -758,8 +758,8 @@
       "XXXXL",
       "5XL"
     ],
-    "description": "شلوار راحتی مردانه شادمهر با طرح ساده، تن‌خور آزاد، کمر کشی و دو جیب بزرگ جلو؛ مناسب استفاده روزمره و استراحت در خانه.",
-    "material": "پارچه ساده با بافت ریز (ترکیب الیاف نیاز به تأیید فروشگاه دارد)",
+    "description": "شلوار راحتی مردانه شادمهر مدل کلاسیک M580، رنگ سرمه‌ای؛ با پارچه ساده و بافت ریز، تن‌خور آزاد، کمر کشی و دو جیب کاربردی جلو. انتخابی برای استراحت در خانه و استفاده روزمره، در سایزهای XL تا 5XL.",
+    "material": "پارچه ساده با بافت ریز و دوخت چندردیفه",
     "comingSoon": false,
     "images": [
       {
@@ -783,7 +783,7 @@
     "category": "lounge",
     "color": "سبز زیتونی",
     "price": null,
-    "stock": null,
+    "stock": 5,
     "sizes": [
       "XL",
       "XXL",
@@ -791,8 +791,8 @@
       "XXXXL",
       "5XL"
     ],
-    "description": "شلوار راحتی مردانه شادمهر با طرح ساده، تن‌خور آزاد، کمر کشی و دو جیب بزرگ جلو؛ مناسب استفاده روزمره و استراحت در خانه.",
-    "material": "پارچه ساده با بافت ریز (ترکیب الیاف نیاز به تأیید فروشگاه دارد)",
+    "description": "شلوار راحتی مردانه شادمهر مدل کلاسیک M580، رنگ سبز زیتونی؛ با پارچه ساده و بافت ریز، تن‌خور آزاد، کمر کشی و دو جیب کاربردی جلو. انتخابی برای استراحت در خانه و استفاده روزمره، در سایزهای XL تا 5XL.",
+    "material": "پارچه ساده با بافت ریز و دوخت چندردیفه",
     "comingSoon": false,
     "images": [
       {
@@ -816,7 +816,7 @@
     "category": "lounge",
     "color": "طوسی سنگی روشن",
     "price": null,
-    "stock": null,
+    "stock": 5,
     "sizes": [
       "XL",
       "XXL",
@@ -824,8 +824,8 @@
       "XXXXL",
       "5XL"
     ],
-    "description": "شلوار راحتی مردانه شادمهر با طرح ساده، تن‌خور آزاد، کمر کشی و دو جیب بزرگ جلو؛ مناسب استفاده روزمره و استراحت در خانه.",
-    "material": "پارچه ساده با بافت ریز (ترکیب الیاف نیاز به تأیید فروشگاه دارد)",
+    "description": "شلوار راحتی مردانه شادمهر مدل کلاسیک M580، رنگ طوسی سنگی روشن؛ با پارچه ساده و بافت ریز، تن‌خور آزاد، کمر کشی و دو جیب کاربردی جلو. انتخابی برای استراحت در خانه و استفاده روزمره، در سایزهای XL تا 5XL.",
+    "material": "پارچه ساده با بافت ریز و دوخت چندردیفه",
     "comingSoon": false,
     "images": [
       {
@@ -849,7 +849,7 @@
     "category": "lounge",
     "color": "زغالی",
     "price": null,
-    "stock": null,
+    "stock": 5,
     "sizes": [
       "XL",
       "XXL",
@@ -857,8 +857,8 @@
       "XXXXL",
       "5XL"
     ],
-    "description": "شلوار راحتی مردانه شادمهر با طرح ساده، تن‌خور آزاد، کمر کشی و دو جیب بزرگ جلو؛ مناسب استفاده روزمره و استراحت در خانه.",
-    "material": "پارچه ساده با بافت ریز (ترکیب الیاف نیاز به تأیید فروشگاه دارد)",
+    "description": "شلوار راحتی مردانه شادمهر مدل کلاسیک M580، رنگ زغالی؛ با پارچه ساده و بافت ریز، تن‌خور آزاد، کمر کشی و دو جیب کاربردی جلو. انتخابی برای استراحت در خانه و استفاده روزمره، در سایزهای XL تا 5XL.",
+    "material": "پارچه ساده با بافت ریز و دوخت چندردیفه",
     "comingSoon": false,
     "images": [
       {
@@ -882,7 +882,7 @@
     "category": "lounge",
     "color": "خاکی شنی",
     "price": null,
-    "stock": null,
+    "stock": 3,
     "sizes": [
       "XL",
       "XXL",
@@ -890,8 +890,8 @@
       "XXXXL",
       "5XL"
     ],
-    "description": "شلوار راحتی مردانه شادمهر با طرح ساده، تن‌خور آزاد، کمر کشی و دو جیب بزرگ جلو؛ مناسب استفاده روزمره و استراحت در خانه.",
-    "material": "پارچه ساده با بافت ریز (ترکیب الیاف نیاز به تأیید فروشگاه دارد)",
+    "description": "شلوار راحتی مردانه شادمهر مدل کلاسیک M580، رنگ خاکی شنی؛ با پارچه ساده و بافت ریز، تن‌خور آزاد، کمر کشی و دو جیب کاربردی جلو. انتخابی برای استراحت در خانه و استفاده روزمره، در سایزهای XL تا 5XL.",
+    "material": "پارچه ساده با بافت ریز و دوخت چندردیفه",
     "comingSoon": false,
     "images": [
       {

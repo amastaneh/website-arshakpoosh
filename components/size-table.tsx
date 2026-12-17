@@ -1,4 +1,6 @@
 import {sizes, type Category, type Size} from "@/lib/catalog";
+import {phone} from "@/lib/catalog";
+import {SizeInstructions} from "./size-instructions";
 import {formatMeasurement,formatRange,pajamaMeasurements} from "@/lib/size-guide";
 
 export function SizeTable({category = "pajamas", availableSizes = sizes}: {
@@ -6,7 +8,7 @@ export function SizeTable({category = "pajamas", availableSizes = sizes}: {
   availableSizes?: readonly Size[];
 }) {
   if (category !== "pajamas" || availableSizes.length === 0) {
-    return <p className="muted small mt-3">جدول اندازه‌های این محصول هنوز تأیید نشده است. برای انتخاب سایز مناسب با فروشگاه تماس بگیرید.</p>;
+    return <div className="size-advice"><p>برای انتخاب سایز و تن‌خور دلخواه، اندازه‌های لباس فعلی خود را با راهنمای زیر مقایسه کنید.</p>{category==="lounge"&&<><div className="size-options">{availableSizes.map(s=><span className="pill" dir="ltr" key={s}>{s}</span>)}</div><SizeInstructions/></>}<a className="size-consult" href={`tel:${phone}`}>مشاوره انتخاب سایز و دریافت اندازه‌های دقیق</a></div>;
   }
   return (
     <div className="size-table-wrap">
@@ -24,3 +26,4 @@ export function SizeTable({category = "pajamas", availableSizes = sizes}: {
     </div>
   );
 }
+

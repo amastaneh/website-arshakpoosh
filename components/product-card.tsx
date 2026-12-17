@@ -8,7 +8,7 @@ import {Product,available,formatPrice,productImage,stockLabel,categoryLabel,fabr
 export function FabricSwatch({product:p,active=false}:{product:Product;active?:boolean}){
  const preview=fabricPreview(p);
  return <span className={`fabric-swatch ${preview.isDetail?"":"fabric-swatch-crop"}`}>
-   <Image src={preview.src} alt="" fill sizes="(max-width: 640px) 48px, 88px" />
+   <Image src={preview.src} alt="" fill sizes="(max-width: 640px) 48px, 88px" quality={55} />
    {active&&<span className="fabric-check"><Check size={13} strokeWidth={3}/></span>}
  </span>;
 }
@@ -23,7 +23,7 @@ export function ModelCard({variants}:{variants:Product[]}) {
  const title=p.model?p.pattern??categoryLabel(p.category):p.name;
  return <article className="model-card model-card-v2">
    <Link className="model-image" href={href} aria-label={`مشاهده ${p.name}`}>
-     <Image key={p.images[0]?.src} src={productImage(p)} alt={p.images[0]?.alt??p.name} fill sizes="(max-width: 640px) 47vw, (max-width: 1024px) 32vw, 270px" className="model-main-photo"/>
+     <Image key={p.images[0]?.src} src={productImage(p)} alt={p.images[0]?.alt??p.name} fill sizes="(max-width: 639px) 45vw, (max-width: 899px) 30vw, (max-width: 1199px) 24vw, 269px" quality={65} className="model-main-photo"/>
      {p.model&&<span className="model-image-code" dir="ltr">{p.model}</span>}
      <span className={`model-stock ${available(p)?"is-available":p.comingSoon?"is-soon":"is-neutral"}`}>{stockLabel(p)}</span>
    </Link>
@@ -44,3 +44,4 @@ export function ModelCard({variants}:{variants:Product[]}) {
    </div>
  </article>
 }
+
