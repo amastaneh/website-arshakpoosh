@@ -6,7 +6,7 @@
     "category": "pajamas",
     "color": "قهوه‌ای و نعنایی",
     "price": 777000,
-    "stock": 4,
+    "stock": 40,
     "sizes": [
       "XL",
       "XXL",
@@ -37,11 +37,23 @@
     "model": "M340",
     "pattern": "چهارخانه خطی",
     "colorKey": "brown-mint",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
     "colorPalette": [
       "#433a36",
       "#a8c4bc"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
+    "basalamStock": 40
   },
   {
     "slug": "cotton-pajama-navy",
@@ -50,7 +62,7 @@
     "category": "pajamas",
     "color": "سرمه‌ای و فیروزه‌ای",
     "price": 777000,
-    "stock": 5,
+    "stock": 40,
     "sizes": [
       "XL",
       "XXL",
@@ -89,11 +101,23 @@
     "model": "M340",
     "pattern": "چهارخانه خطی",
     "colorKey": "navy-turquoise",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
     "colorPalette": [
       "#172c42",
       "#4295aa"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
+    "basalamStock": 40
   },
   {
     "slug": "pajama-m210-navy-off-white",
@@ -102,7 +126,7 @@
     "category": "pajamas",
     "color": "سرمه‌ای و استخوانی",
     "price": 777000,
-    "stock": 4,
+    "stock": 40,
     "sizes": [
       "XL",
       "XXL",
@@ -125,11 +149,23 @@
     "model": "M210",
     "pattern": "چهارخانه بلوکی",
     "colorKey": "navy-off-white",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
     "colorPalette": [
       "#23374b",
       "#e9e4d7"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
+    "basalamStock": 40
   },
   {
     "slug": "pajama-m270-dark-navy-cream",
@@ -138,7 +174,7 @@
     "category": "pajamas",
     "color": "سرمه‌ای تیره و کرم",
     "price": 777000,
-    "stock": 3,
+    "stock": 40,
     "sizes": [
       "XL",
       "XXL",
@@ -161,11 +197,23 @@
     "model": "M270",
     "pattern": "چهارخانه چندخطی",
     "colorKey": "dark-navy-cream",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
     "colorPalette": [
       "#15202d",
       "#e1d5b7"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
+    "basalamStock": 40
   },
   {
     "slug": "pajama-m270-navy-gold",
@@ -174,7 +222,7 @@
     "category": "pajamas",
     "color": "سرمه‌ای و طلایی",
     "price": 777000,
-    "stock": 5,
+    "stock": 40,
     "sizes": [
       "XL",
       "XXL",
@@ -197,11 +245,23 @@
     "model": "M270",
     "pattern": "چهارخانه چندخطی",
     "colorKey": "navy-gold",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
     "colorPalette": [
       "#152638",
       "#c6a044"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
+    "basalamStock": 40
   },
   {
     "slug": "pajama-m340-charcoal-red",
@@ -210,7 +270,7 @@
     "category": "pajamas",
     "color": "زغالی و قرمز",
     "price": 777000,
-    "stock": 5,
+    "stock": 40,
     "sizes": [
       "XL",
       "XXL",
@@ -237,11 +297,23 @@
     "model": "M340",
     "pattern": "چهارخانه خطی",
     "colorKey": "charcoal-red",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
     "colorPalette": [
       "#434348",
       "#ab3435"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
+    "basalamStock": 40
   },
   {
     "slug": "pajama-m340-dark-grey-white",
@@ -250,7 +322,7 @@
     "category": "pajamas",
     "color": "طوسی تیره و سفید",
     "price": 777000,
-    "stock": 5,
+    "stock": 40,
     "sizes": [
       "XL",
       "XXL",
@@ -273,11 +345,23 @@
     "model": "M340",
     "pattern": "چهارخانه خطی",
     "colorKey": "dark-grey-white",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
     "colorPalette": [
       "#49494b",
       "#eeeeea"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
+    "basalamStock": 40
   },
   {
     "slug": "pajama-m340-navy-red",
@@ -286,7 +370,7 @@
     "category": "pajamas",
     "color": "سرمه‌ای و قرمز",
     "price": 777000,
-    "stock": 4,
+    "stock": 40,
     "sizes": [
       "XL",
       "XXL",
@@ -305,11 +389,23 @@
     "model": "M340",
     "pattern": "چهارخانه خطی",
     "colorKey": "navy-red",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
     "colorPalette": [
       "#192a44",
       "#af373a"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
+    "basalamStock": 40
   },
   {
     "slug": "pajama-m420-charcoal-light-grey",
@@ -318,7 +414,7 @@
     "category": "pajamas",
     "color": "زغالی و طوسی روشن",
     "price": 777000,
-    "stock": 5,
+    "stock": 40,
     "sizes": [
       "XL",
       "XXL",
@@ -341,11 +437,23 @@
     "model": "M270",
     "pattern": "چهارخانه چندخطی",
     "colorKey": "charcoal-light-grey",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
     "colorPalette": [
       "#454548",
       "#b7b7b5"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
+    "basalamStock": 40
   },
   {
     "slug": "pajama-m460-olive-navy",
@@ -354,7 +462,7 @@
     "category": "pajamas",
     "color": "زیتونی و سرمه‌ای",
     "price": 777000,
-    "stock": 3,
+    "stock": 40,
     "sizes": [
       "XL",
       "XXL",
@@ -377,11 +485,23 @@
     "model": "M210",
     "pattern": "چهارخانه بلوکی",
     "colorKey": "olive-navy",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
     "colorPalette": [
       "#62684a",
       "#26394d"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
+    "basalamStock": 40
   },
   {
     "slug": "pajama-m520-blue-cream-navy",
@@ -390,7 +510,7 @@
     "category": "pajamas",
     "color": "آبی، کرم و سرمه‌ای",
     "price": 777000,
-    "stock": 4,
+    "stock": 40,
     "sizes": [
       "XL",
       "XXL",
@@ -413,12 +533,24 @@
     "model": "M520",
     "pattern": "چهارخانه کلاسیک",
     "colorKey": "blue-cream-navy",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
     "colorPalette": [
       "#7293af",
       "#e1d5c2",
       "#26394d"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
+    "basalamStock": 40
   },
   {
     "slug": "pajama-m520-light-blue-ivory",
@@ -427,7 +559,7 @@
     "category": "pajamas",
     "color": "آبی روشن و عاجی",
     "price": 777000,
-    "stock": 5,
+    "stock": 40,
     "sizes": [
       "XL",
       "XXL",
@@ -450,11 +582,23 @@
     "model": "M520",
     "pattern": "چهارخانه کلاسیک",
     "colorKey": "light-blue-ivory",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
     "colorPalette": [
       "#78a9bd",
       "#f0e7d6"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
+    "basalamStock": 40
   },
   {
     "slug": "pajama-m560-turquoise-brown-navy",
@@ -463,7 +607,7 @@
     "category": "pajamas",
     "color": "فیروزه‌ای، قهوه‌ای و سرمه‌ای",
     "price": 777000,
-    "stock": 3,
+    "stock": 40,
     "sizes": [
       "XL",
       "XXL",
@@ -486,12 +630,24 @@
     "model": "M270",
     "pattern": "چهارخانه چندخطی",
     "colorKey": "turquoise-brown-navy",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
     "colorPalette": [
       "#4e9c9e",
       "#695245",
       "#203349"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
+    "basalamStock": 40
   },
   {
     "slug": "pajama-m630-blue-grey",
@@ -500,7 +656,7 @@
     "category": "pajamas",
     "color": "آبی و طوسی",
     "price": 777000,
-    "stock": 4,
+    "stock": 40,
     "sizes": [
       "XL",
       "XXL",
@@ -523,11 +679,23 @@
     "model": "M630",
     "pattern": "چهارخانه تارتان",
     "colorKey": "blue-grey",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
     "colorPalette": [
       "#526d88",
       "#a8adb1"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
+    "basalamStock": 40
   },
   {
     "slug": "pajama-m630-sand-slate-blue",
@@ -536,7 +704,7 @@
     "category": "pajamas",
     "color": "شنی و آبی دودی",
     "price": 777000,
-    "stock": 4,
+    "stock": 40,
     "sizes": [
       "XL",
       "XXL",
@@ -559,11 +727,23 @@
     "model": "M630",
     "pattern": "چهارخانه تارتان",
     "colorKey": "sand-slate-blue",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
     "colorPalette": [
       "#c4b492",
       "#60788d"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
+    "basalamStock": 40
   },
   {
     "slug": "pajama-m630-slate-navy-cream",
@@ -572,7 +752,7 @@
     "category": "pajamas",
     "color": "سرمه‌ای دودی و کرم",
     "price": 777000,
-    "stock": 4,
+    "stock": 40,
     "sizes": [
       "XL",
       "XXL",
@@ -595,11 +775,23 @@
     "model": "M630",
     "pattern": "چهارخانه تارتان",
     "colorKey": "slate-navy-cream",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
     "colorPalette": [
       "#42566a",
       "#e2d6c0"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
+    "basalamStock": 40
   },
   {
     "slug": "pajama-m680-charcoal-slate",
@@ -608,7 +800,7 @@
     "category": "pajamas",
     "color": "زغالی و دودی",
     "price": 777000,
-    "stock": 3,
+    "stock": 40,
     "sizes": [
       "XL",
       "XXL",
@@ -631,11 +823,23 @@
     "model": "M630",
     "pattern": "چهارخانه تارتان",
     "colorKey": "charcoal-slate",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
     "colorPalette": [
       "#414344",
       "#87929d"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
+    "basalamStock": 40
   },
   {
     "slug": "pajama-m750-brown-navy-red",
@@ -644,7 +848,7 @@
     "category": "pajamas",
     "color": "قهوه‌ای، سرمه‌ای و قرمز",
     "price": 777000,
-    "stock": 5,
+    "stock": 40,
     "sizes": [
       "XL",
       "XXL",
@@ -667,12 +871,24 @@
     "model": "M630",
     "pattern": "چهارخانه تارتان",
     "colorKey": "brown-navy-red",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
     "colorPalette": [
       "#765c46",
       "#263749",
       "#a94143"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
+    "basalamStock": 40
   },
   {
     "slug": "pajama-m810-charcoal-navy-cream",
@@ -681,7 +897,7 @@
     "category": "pajamas",
     "color": "زغالی، سرمه‌ای و کرم",
     "price": 777000,
-    "stock": 4,
+    "stock": 40,
     "sizes": [
       "XL",
       "XXL",
@@ -704,12 +920,24 @@
     "model": "M210",
     "pattern": "چهارخانه بلوکی",
     "colorKey": "charcoal-navy-cream",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
     "colorPalette": [
       "#454749",
       "#25374c",
       "#ece0c9"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
+    "basalamStock": 40
   },
   {
     "slug": "pajama-m920-navy-red-white",
@@ -718,7 +946,7 @@
     "category": "pajamas",
     "color": "سرمه‌ای، قرمز و سفید",
     "price": 777000,
-    "stock": 5,
+    "stock": 40,
     "sizes": [
       "XL",
       "XXL",
@@ -741,12 +969,24 @@
     "model": "M210",
     "pattern": "چهارخانه بلوکی",
     "colorKey": "navy-red-white",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
     "colorPalette": [
       "#223347",
       "#a33b3d",
       "#f4f1e9"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10
+    },
+    "basalamStock": 40
   },
   {
     "slug": "cotton-shorts-navy",
@@ -769,7 +1009,22 @@
     "images": [],
     "colorPalette": [
       "#22364b"
-    ]
+    ],
+    "basalamStock": 0,
+    "basalamSizeStock": {
+      "XL": 0,
+      "XXL": 0,
+      "XXXL": 0,
+      "XXXXL": 0,
+      "5XL": 0
+    },
+    "sizeStock": {
+      "XL": 0,
+      "XXL": 0,
+      "XXXL": 0,
+      "XXXXL": 0,
+      "5XL": 0
+    }
   },
   {
     "slug": "cotton-shorts-gray",
@@ -792,7 +1047,22 @@
     "images": [],
     "colorPalette": [
       "#8b8d90"
-    ]
+    ],
+    "basalamStock": 0,
+    "basalamSizeStock": {
+      "XL": 0,
+      "XXL": 0,
+      "XXXL": 0,
+      "XXXXL": 0,
+      "5XL": 0
+    },
+    "sizeStock": {
+      "XL": 0,
+      "XXL": 0,
+      "XXXL": 0,
+      "XXXXL": 0,
+      "5XL": 0
+    }
   },
   {
     "slug": "cotton-undershirt-white",
@@ -815,7 +1085,22 @@
     "images": [],
     "colorPalette": [
       "#f5f4ee"
-    ]
+    ],
+    "basalamStock": 0,
+    "basalamSizeStock": {
+      "XL": 0,
+      "XXL": 0,
+      "XXXL": 0,
+      "XXXXL": 0,
+      "5XL": 0
+    },
+    "sizeStock": {
+      "XL": 0,
+      "XXL": 0,
+      "XXXL": 0,
+      "XXXXL": 0,
+      "5XL": 0
+    }
   },
   {
     "slug": "cotton-undershirt-black",
@@ -838,7 +1123,22 @@
     "images": [],
     "colorPalette": [
       "#232326"
-    ]
+    ],
+    "basalamStock": 0,
+    "basalamSizeStock": {
+      "XL": 0,
+      "XXL": 0,
+      "XXXL": 0,
+      "XXXXL": 0,
+      "5XL": 0
+    },
+    "sizeStock": {
+      "XL": 0,
+      "XXL": 0,
+      "XXXL": 0,
+      "XXXXL": 0,
+      "5XL": 0
+    }
   },
   {
     "slug": "lounge-m580-navy",
@@ -847,7 +1147,7 @@
     "category": "lounge",
     "color": "سرمه‌ای",
     "price": 787000,
-    "stock": 5,
+    "stock": 50,
     "sizes": [
       "XL",
       "XXL",
@@ -871,10 +1171,24 @@
     "model": "M580",
     "pattern": "ساده",
     "colorKey": "navy",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10,
+      "5XL": 10
+    },
     "colorPalette": [
       "#22364b"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10,
+      "5XL": 10
+    },
+    "basalamStock": 50
   },
   {
     "slug": "lounge-m580-olive",
@@ -883,7 +1197,7 @@
     "category": "lounge",
     "color": "سبز زیتونی",
     "price": 787000,
-    "stock": 5,
+    "stock": 50,
     "sizes": [
       "XL",
       "XXL",
@@ -907,10 +1221,24 @@
     "model": "M580",
     "pattern": "ساده",
     "colorKey": "olive",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10,
+      "5XL": 10
+    },
     "colorPalette": [
       "#596453"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10,
+      "5XL": 10
+    },
+    "basalamStock": 50
   },
   {
     "slug": "lounge-m580-stone-grey",
@@ -919,7 +1247,7 @@
     "category": "lounge",
     "color": "طوسی سنگی روشن",
     "price": 787000,
-    "stock": 5,
+    "stock": 50,
     "sizes": [
       "XL",
       "XXL",
@@ -943,10 +1271,24 @@
     "model": "M580",
     "pattern": "ساده",
     "colorKey": "stone-grey",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10,
+      "5XL": 10
+    },
     "colorPalette": [
       "#c1bdb3"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10,
+      "5XL": 10
+    },
+    "basalamStock": 50
   },
   {
     "slug": "lounge-m580-charcoal",
@@ -955,7 +1297,7 @@
     "category": "lounge",
     "color": "زغالی",
     "price": 787000,
-    "stock": 5,
+    "stock": 50,
     "sizes": [
       "XL",
       "XXL",
@@ -979,10 +1321,24 @@
     "model": "M580",
     "pattern": "ساده",
     "colorKey": "charcoal",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10,
+      "5XL": 10
+    },
     "colorPalette": [
       "#56534c"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10,
+      "5XL": 10
+    },
+    "basalamStock": 50
   },
   {
     "slug": "lounge-m580-sand-khaki",
@@ -991,7 +1347,7 @@
     "category": "lounge",
     "color": "خاکی شنی",
     "price": 787000,
-    "stock": 3,
+    "stock": 50,
     "sizes": [
       "XL",
       "XXL",
@@ -1015,9 +1371,23 @@
     "model": "M580",
     "pattern": "ساده",
     "colorKey": "sand-khaki",
-    "sizeStock": {},
+    "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10,
+      "5XL": 10
+    },
     "colorPalette": [
       "#b7a17e"
-    ]
+    ],
+    "basalamSizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10,
+      "5XL": 10
+    },
+    "basalamStock": 50
   }
 ]
