@@ -1,10 +1,19 @@
-import Image from "next/image";
 import Link from "next/link";
-import {LogOut} from "lucide-react";
-import {isAdmin,logout} from "./actions";
-import {AdminEditor,LoginForm} from "@/components/admin-editor";
+import {ListChecks,PackageOpen,ArrowLeft,Package,Layers,ArchiveX} from "lucide-react";
+import {isAdmin} from "./actions";
+import {LoginForm} from "@/components/admin-editor";
 import {products} from "@/lib/products";
-import {HomeReturnLink} from "@/components/shell";
-export const dynamic="force-dynamic";
-export const metadata={title:"مدیریت محصولات",robots:{index:false,follow:false}};
-export default async function Admin(){const logged=await isAdmin();return <div className="admin-page"><header className="admin-header"><div className="wrap header-inner"><Link href="/" className="brand"><Image src="/images/mark.webp" width={48} height={48} alt=""/><strong>مدیریت ارشک‌پوش</strong></Link>{logged&&<form action={logout}><button className="logout"><LogOut size={20}/> خروج</button></form>}</div></header><main className="wrap admin-main"><nav className="admin-return-nav" aria-label="مسیر بازگشت"><HomeReturnLink/></nav>{logged?<AdminEditor initialProducts={products}/>:<LoginForm/>}</main></div>}
+import {available,groupProducts} from "@/lib/catalog";
+const n=(v:number)=>v.toLocaleString("fa-IR");
+export default async function Admin(){
+ if(!await isAdmin())return <LoginForm/>;
+ const ready=products.filter(available);
+ return <section className="admin-dashboard"><h1>داشبورد مدیریت</h1><div className="admin-stats">
+ <div><Layers size={21}/><strong>{n(groupProducts(ready).length)}</strong><span>مدل فعال</span></div>
+ <div><Package size={21}/><strong>{n(ready.length)}</strong><span>تنوع کالای موجود</span></div>
+ <div><ArchiveX size={21}/><strong>{n(products.length-ready.length)}</strong><span>کالای ناموجود</span></div>
+ </div><div className="admin-dashboard-links">
+ <Link href="/admin/inventory"><div className="admin-tile-icon"><ListChecks size={25}/></div><div><h2>لیست کالا و موجودی</h2><p>کد، رنگ، قیمت، تعداد، خروجی حسابداری و تصاویر</p></div><ArrowLeft size={20}/></Link>
+ <Link href="/admin/products"><div className="admin-tile-icon"><PackageOpen size={25}/></div><div><h2>مدیریت محصولات</h2><p>افزودن و ویرایش کالا، قیمت و مشخصات</p></div><ArrowLeft size={20}/></Link>
+ </div></section>
+}
