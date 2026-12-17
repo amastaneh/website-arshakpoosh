@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useRef,useState} from "react";
+import {useRef,useState} from "react";
 import Image from "next/image";
 import {Search,Copy,Download,Images,X,Check,ExternalLink,Plus,Edit3} from "lucide-react";
 import {
@@ -13,7 +13,7 @@ import {
   siteStockTotal,
   basalamStockTotal,
 } from "@/lib/catalog";
-import {adminDraftStorageKey} from "./admin-editor";
+import {upsertProductAction} from "@/app/admin/actions";
 import {ColorPalettePicker} from "./color-palette-picker";
 
 type InventoryRow = {
@@ -100,8 +100,7 @@ const csvCell = (v: string) => '"' + safe(v).replace(/"/g, '""') + '"';
 
 export function InventoryList({ products: initialProducts }: { products: Product[] }) {
   const [items, setItems] = useState<Product[]>(initialProducts);
-  const [loaded, setLoaded] = useState(false);
-  const [fromDraft, setFromDraft] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [sizeFilter, setSizeFilter] = useState<"" | Size>("");
@@ -121,37 +120,6 @@ export function InventoryList({ products: initialProducts }: { products: Product
   const dialog = useRef<HTMLDialogElement>(null);
   const editorDialog = useRef<HTMLDialogElement>(null);
   const fallback = useRef<HTMLTextAreaElement>(null);
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(adminDraftStorageKey);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (
-          Array.isArray(parsed) &&
-          parsed.every(
-            (p) => p && typeof p.slug === "string" && Array.isArray(p.sizes) && Array.isArray(p.images)
-          )
-        ) {
-          setItems(parsed);
-          setFromDraft(true);
-        }
-      }
-    } catch {}
-    setLoaded(true);
-  }, []);
-
-  function persist(next: Product[]) {
-    setItems(next);
-    setFromDraft(true);
-    if (loaded) {
-      try {
-        localStorage.setItem(adminDraftStorageKey, JSON.stringify(next));
-      } catch {
-        setFeedback("ذخیره محلی ممکن نیست؛ فایل JSON را دانلود کنید.");
-      }
-    }
-  }
 
   function field<K extends keyof Product>(key: K, value: Product[K]) {
     setDraft((p) => ({ ...p, [key]: value }));
@@ -218,8 +186,9 @@ export function InventoryList({ products: initialProducts }: { products: Product
     setUnit(nextUnit);
   }
 
-  function saveModal(e: React.FormEvent) {
+  async function saveModal(e: React.FormEvent) {
     e.preventDefault();
+    if (saving) return;
     const colorPalette = (draft.colorPalette ?? []).filter((c) => /^#[0-9a-f]{6}$/i.test(c));
 
     const slug = draft.slug.trim();
@@ -305,25 +274,29 @@ export function InventoryList({ products: initialProducts }: { products: Product
         : basalamTotalInput,
     };
 
-    const nextItems = editingSlug
-      ? items.map((p) => (p.slug === editingSlug ? nextProduct : p))
-      : [nextProduct, ...items];
-
-    persist(nextItems);
-    closeEditorModal();
-    setFeedback(editingSlug ? `محصول «${nextProduct.name}» ویرایش شد.` : `محصول «${nextProduct.name}» اضافه شد.`);
-  }
-
-  function downloadJSON() {
-    const blob = new Blob([JSON.stringify(items, null, 2) + "\n"], {
-      type: "application/json;charset=utf-8",
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "products.json";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setSaving(true);
+    setEditorError("");
+    try {
+      const res = await upsertProductAction(nextProduct, editingSlug);
+      if (!res.ok) {
+        setEditorError(res.error);
+        return;
+      }
+      const nextItems = editingSlug
+        ? items.map((p) => (p.slug === editingSlug ? res.product : p))
+        : [res.product, ...items];
+      setItems(nextItems);
+      closeEditorModal();
+      setFeedback(
+        editingSlug
+          ? `محصول «${res.product.name}» در دیتابیس ذخیره شد.`
+          : `محصول «${res.product.name}» در دیتابیس ثبت شد.`
+      );
+    } catch {
+      setEditorError("خطا در ارتباط با دیتابیس. دوباره تلاش کنید.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   const allRows: InventoryRow[] = items
@@ -401,8 +374,7 @@ export function InventoryList({ products: initialProducts }: { products: Product
         <div>
           <h1>لیست کالا و موجودی (تفکیک رنگ و سایز)</h1>
           <p>
-            هر ترکیب «رنگ × سایز» یک ردیف مستقل با قیمت، موجودی سایت و موجودی باسلام جداگانه است
-            {fromDraft ? " (نمایش پیش‌نویس ویرایش‌شده در این دستگاه)" : ""}.
+            هر ترکیب «رنگ × سایز» یک ردیف مستقل با قیمت، موجودی سایت و موجودی باسلام جداگانه است (متصل به دیتابیس Neon).
           </p>
         </div>
         <div className="inventory-export">
@@ -426,9 +398,6 @@ export function InventoryList({ products: initialProducts }: { products: Product
           </button>
           <button type="button" className="button navy" onClick={exportCSV} disabled={!rows.length}>
             <Download size={18} /> CSV / Excel
-          </button>
-          <button type="button" className="button outline" onClick={downloadJSON}>
-            <Download size={17} /> JSON
           </button>
         </div>
       </div>
@@ -894,8 +863,8 @@ export function InventoryList({ products: initialProducts }: { products: Product
             </label>
 
             <div className="inventory-modal-actions">
-              <button className="button navy" type="submit">
-                {editingSlug ? "ذخیره تغییرات" : "ثبت محصول"}
+              <button className="button navy" type="submit" disabled={saving}>
+                {saving ? "در حال ذخیره..." : editingSlug ? "ذخیره تغییرات" : "ثبت محصول"}
               </button>
               <button className="button outline" type="button" onClick={closeEditorModal}>
                 انصراف
