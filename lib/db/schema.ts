@@ -21,6 +21,8 @@ export const productsTable = pgTable("products", {
     .notNull()
     .default({}),
   sizePrice: jsonb("size_price").$type<Partial<Record<Size, number>>>().notNull().default({}),
+  sizeViews: jsonb("size_views").$type<Partial<Record<Size, number>>>().notNull().default({}),
+  views: integer("views").notNull().default(0),
   description: text("description").notNull().default(""),
   material: text("material").notNull().default(""),
   images: jsonb("images").$type<{ src: string; alt: string }[]>().notNull().default([]),

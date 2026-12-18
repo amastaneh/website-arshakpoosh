@@ -204,6 +204,8 @@ export async function upsertProductAction(
     sizeStock: record.sizeStock,
     basalamSizeStock: record.basalamSizeStock,
     sizePrice: record.sizePrice,
+    sizeViews: input.sizeViews ?? {},
+    views: input.views ?? 0,
     description: record.description,
     material: record.material,
     images: record.images,
@@ -211,4 +213,113 @@ export async function upsertProductAction(
   };
 
   return { ok: true, product: saved };
+}
+
+export type QuickEditPayload = {
+  sizePrice: Partial<Record<Size, number>>;
+  sizeStock: Partial<Record<Size, number>>;
+  basalamSizeStock: Partial<Record<Size, number>>;
+};
+
+export type QuickEditResult =
+  | {
+      ok: true;
+      price: number | null;
+      stock: number | null;
+      basalamStock: number | null;
+      sizePrice: Partial<Record<Size, number>>;
+      sizeStock: Partial<Record<Size, number>>;
+      basalamSizeStock: Partial<Record<Size, number>>;
+    }
+  | { ok: false; error: string };
+
+export async function saveProductQuickEditsAction(
+  slug: string,
+  payload: QuickEditPayload
+): Promise<QuickEditResult> {
+  if (!(await isAdmin())) {
+    return { ok: false, error: "دسترسی غیرمجاز؛ لطفاً دوباره وارد شوید." };
+  }
+
+  const db = getDb();
+  const [row] = await db
+    .select()
+    .from(productsTable)
+    .where(eq(productsTable.slug, slug))
+    .limit(1);
+
+  if (!row) {
+    return { ok: false, error: "محصول پیدا نشد." };
+  }
+
+  const activeSizes = (row.sizes ?? []).filter((s): s is Size => sizes.includes(s));
+  const nextSizePrice: Partial<Record<Size, number>> = {};
+  const nextSizeStock: Partial<Record<Size, number>> = {};
+  const nextBasalamSizeStock: Partial<Record<Size, number>> = {};
+
+  for (const s of activeSizes) {
+    const pVal = payload.sizePrice?.[s];
+    if (pVal !== undefined) {
+      if (!Number.isSafeInteger(pVal) || pVal < 0) {
+        return { ok: false, error: `قیمت سایز ${s} نامعتبر است.` };
+      }
+      nextSizePrice[s] = pVal;
+    }
+
+    const sVal = payload.sizeStock?.[s];
+    if (sVal !== undefined) {
+      if (!Number.isInteger(sVal) || sVal < 0) {
+        return { ok: false, error: `موجودی سایت سایز ${s} نامعتبر است.` };
+      }
+      nextSizeStock[s] = sVal;
+    }
+
+    const bVal = payload.basalamSizeStock?.[s];
+    if (bVal !== undefined) {
+      if (!Number.isInteger(bVal) || bVal < 0) {
+        return { ok: false, error: `موجودی باسلام سایز ${s} نامعتبر است.` };
+      }
+      nextBasalamSizeStock[s] = bVal;
+    }
+  }
+
+  const priceVals = Object.values(nextSizePrice).filter((v): v is number => typeof v === "number");
+  const siteVals = Object.values(nextSizeStock).filter((v): v is number => typeof v === "number");
+  const basalamVals = Object.values(nextBasalamSizeStock).filter(
+    (v): v is number => typeof v === "number"
+  );
+
+  const nextPrice = priceVals.length ? Math.min(...priceVals) : null;
+  const nextStock = siteVals.length ? siteVals.reduce((a, b) => a + b, 0) : null;
+  const nextBasalamStock = basalamVals.length ? basalamVals.reduce((a, b) => a + b, 0) : null;
+
+  await db
+    .update(productsTable)
+    .set({
+      price: nextPrice,
+      stock: nextStock,
+      basalamStock: nextBasalamStock,
+      sizePrice: nextSizePrice,
+      sizeStock: nextSizeStock,
+      basalamSizeStock: nextBasalamSizeStock,
+      updatedAt: new Date(),
+    })
+    .where(eq(productsTable.slug, slug));
+
+  revalidateTag("products");
+  revalidatePath("/");
+  revalidatePath("/products");
+  revalidatePath(`/products/${slug}`);
+  revalidatePath("/admin");
+  revalidatePath("/admin/inventory");
+
+  return {
+    ok: true,
+    price: nextPrice,
+    stock: nextStock,
+    basalamStock: nextBasalamStock,
+    sizePrice: nextSizePrice,
+    sizeStock: nextSizeStock,
+    basalamSizeStock: nextBasalamSizeStock,
+  };
 }

@@ -11,6 +11,8 @@ export type Product = {
  sizeStock?:Partial<Record<Size,number>>;
  basalamSizeStock?:Partial<Record<Size,number>>;
  sizePrice?:Partial<Record<Size,number>>;
+ sizeViews?:Partial<Record<Size,number>>;
+ views?:number;
  price:number|null; stock:number|null; basalamStock?:number|null;
  sizes:Size[]; description:string; material:string;
  images:{src:string; alt:string}[]; comingSoon:boolean;

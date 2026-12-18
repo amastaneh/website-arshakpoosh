@@ -24,6 +24,8 @@ function toProduct(row: ProductRow): Product {
     sizeStock: row.sizeStock ?? {},
     basalamSizeStock: row.basalamSizeStock ?? {},
     sizePrice: row.sizePrice ?? {},
+    sizeViews: row.sizeViews ?? {},
+    views: row.views ?? 0,
     description: row.description ?? "",
     material: row.material ?? "",
     images: row.images ?? [],

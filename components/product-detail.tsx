@@ -16,11 +16,23 @@ export function ProductDetail({product:p,variants=[]}:{product:Product;variants?
  const [guideOpen,setGuideOpen]=useState(false);
  const selector=useRef<HTMLDivElement>(null);
  const guide=useRef<HTMLDetailsElement>(null);
+ const trackedRef=useRef<Set<string>>(new Set());
+
+ function trackView(slug:string,size:Size|null){
+  const key=`${slug}::${size??"default"}`;
+  if(trackedRef.current.has(key))return;
+  trackedRef.current.add(key);
+  fetch(`/api/products/${encodeURIComponent(slug)}/view`,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({size}),
+   keepalive:true,
+  }).catch(()=>{});
+ }
 
  useEffect(()=>{
   const raw=new URLSearchParams(window.location.search).get("size");
-  if(!raw)return;
-  const matched=sizes.find(s=>s.toLowerCase()===raw.trim().toLowerCase());
+  const matched=raw?sizes.find(s=>s.toLowerCase()===raw.trim().toLowerCase())??null:null;
   if(matched&&sizeAvailable(p,matched)){
    setSelected(matched);
    const lower=matched.toLowerCase();
@@ -29,6 +41,10 @@ export function ProductDetail({product:p,variants=[]}:{product:Product;variants?
     url.searchParams.set("size",lower);
     window.history.replaceState(null,"",url.pathname+url.search+url.hash);
    }
+   trackView(p.slug,matched);
+  }else{
+   const smallest=p.sizes.find(s=>sizeAvailable(p,s))??p.sizes[0]??null;
+   trackView(p.slug,smallest);
   }
  },[p]);
 
@@ -37,8 +53,12 @@ export function ProductDetail({product:p,variants=[]}:{product:Product;variants?
   setSelected(next);
   setNotice("");
   const url=new URL(window.location.href);
-  if(next)url.searchParams.set("size",next.toLowerCase());
-  else url.searchParams.delete("size");
+  if(next){
+   url.searchParams.set("size",next.toLowerCase());
+   trackView(p.slug,next);
+  }else{
+   url.searchParams.delete("size");
+  }
   window.history.replaceState(null,"",url.pathname+url.search+url.hash);
  }
 

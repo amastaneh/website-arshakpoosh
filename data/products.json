@@ -1141,13 +1141,14 @@
     }
   },
   {
-    "slug": "lounge-m580-navy",
-    "code": "M580-NAVY",
-    "name": "شلوار راحتی مردانه شادمهر مدل کلاسیک – سرمه‌ای",
+    "slug": "lounge-m580-petrol",
+    "code": "M580-PETROL",
+    "name": "شلوار راحتی مردانه شادمهر مدل کلاسیک – پترول / آبی‌دودی",
     "category": "lounge",
-    "color": "سرمه‌ای",
+    "color": "پترول / آبی‌دودی",
     "price": 787000,
     "stock": 50,
+    "basalamStock": 50,
     "sizes": [
       "XL",
       "XXL",
@@ -1155,22 +1156,22 @@
       "XXXXL",
       "5XL"
     ],
-    "description": "شلوار راحتی مردانه شادمهر مدل کلاسیک M580، رنگ سرمه‌ای؛ با پارچه ساده و بافت ریز، تن‌خور آزاد، کمر کشی و دو جیب کاربردی جلو. انتخابی برای استراحت در خانه و استفاده روزمره، در سایزهای XL تا 5XL.",
+    "description": "شلوار راحتی مردانه شادمهر مدل کلاسیک M580، رنگ پترول / آبی‌دودی؛ با پارچه ساده و بافت ریز، تن‌خور آزاد، کمر کشی و دو جیب کاربردی جلو. انتخابی برای استراحت در خانه و استفاده روزمره، در سایزهای XL تا 5XL.",
     "material": "پارچه ساده با بافت ریز و دوخت چندردیفه",
     "comingSoon": false,
     "images": [
       {
-        "src": "/images/products/arshakpoosh-lounge-m580-navy-xl-01.png",
-        "alt": "نمای کامل شلوار راحتی سرمه‌ای، نمونه سایز XL"
+        "src": "/images/products/arshakpoosh-lounge-m580-petrol-xl-01.jpeg",
+        "alt": "نمای کامل شلوار راحتی پترول / آبی‌دودی، نمونه سایز XL"
       },
       {
-        "src": "/images/products/arshakpoosh-lounge-m580-navy-xl-02.png",
-        "alt": "نمای نزدیک بافت پارچه و دوخت شلوار راحتی سرمه‌ای"
+        "src": "/images/products/arshakpoosh-lounge-m580-petrol-xl-02.jpeg",
+        "alt": "نمای نزدیک بافت پارچه و دوخت شلوار راحتی پترول / آبی‌دودی"
       }
     ],
     "model": "M580",
     "pattern": "ساده",
-    "colorKey": "navy",
+    "colorKey": "petrol",
     "sizeStock": {
       "XL": 10,
       "XXL": 10,
@@ -1178,9 +1179,6 @@
       "XXXXL": 10,
       "5XL": 10
     },
-    "colorPalette": [
-      "#22364b"
-    ],
     "basalamSizeStock": {
       "XL": 10,
       "XXL": 10,
@@ -1188,16 +1186,19 @@
       "XXXXL": 10,
       "5XL": 10
     },
-    "basalamStock": 50
+    "colorPalette": [
+      "#42566a"
+    ]
   },
   {
     "slug": "lounge-m580-olive",
     "code": "M580-OLIVE",
-    "name": "شلوار راحتی مردانه شادمهر مدل کلاسیک – سبز زیتونی",
+    "name": "شلوار راحتی مردانه شادمهر مدل کلاسیک – زیتونی",
     "category": "lounge",
-    "color": "سبز زیتونی",
+    "color": "زیتونی",
     "price": 787000,
     "stock": 50,
+    "basalamStock": 50,
     "sizes": [
       "XL",
       "XXL",
@@ -1205,17 +1206,17 @@
       "XXXXL",
       "5XL"
     ],
-    "description": "شلوار راحتی مردانه شادمهر مدل کلاسیک M580، رنگ سبز زیتونی؛ با پارچه ساده و بافت ریز، تن‌خور آزاد، کمر کشی و دو جیب کاربردی جلو. انتخابی برای استراحت در خانه و استفاده روزمره، در سایزهای XL تا 5XL.",
+    "description": "شلوار راحتی مردانه شادمهر مدل کلاسیک M580، رنگ زیتونی؛ با پارچه ساده و بافت ریز، تن‌خور آزاد، کمر کشی و دو جیب کاربردی جلو. انتخابی برای استراحت در خانه و استفاده روزمره، در سایزهای XL تا 5XL.",
     "material": "پارچه ساده با بافت ریز و دوخت چندردیفه",
     "comingSoon": false,
     "images": [
       {
-        "src": "/images/products/arshakpoosh-lounge-m580-olive-xl-01.png",
-        "alt": "نمای کامل شلوار راحتی سبز زیتونی، نمونه سایز XL"
+        "src": "/images/products/arshakpoosh-lounge-m580-olive-xl-01.jpeg",
+        "alt": "نمای کامل شلوار راحتی زیتونی، نمونه سایز XL"
       },
       {
-        "src": "/images/products/arshakpoosh-lounge-m580-olive-xl-02.png",
-        "alt": "نمای نزدیک بافت پارچه و دوخت شلوار راحتی سبز زیتونی"
+        "src": "/images/products/arshakpoosh-lounge-m580-olive-xl-02.jpeg",
+        "alt": "نمای نزدیک بافت پارچه و دوخت شلوار راحتی زیتونی"
       }
     ],
     "model": "M580",
@@ -1228,9 +1229,6 @@
       "XXXXL": 10,
       "5XL": 10
     },
-    "colorPalette": [
-      "#596453"
-    ],
     "basalamSizeStock": {
       "XL": 10,
       "XXL": 10,
@@ -1238,16 +1236,19 @@
       "XXXXL": 10,
       "5XL": 10
     },
-    "basalamStock": 50
+    "colorPalette": [
+      "#62684a"
+    ]
   },
   {
-    "slug": "lounge-m580-stone-grey",
-    "code": "M580-STONE-GREY",
-    "name": "شلوار راحتی مردانه شادمهر مدل کلاسیک – طوسی سنگی روشن",
+    "slug": "lounge-m580-ash",
+    "code": "M580-ASH",
+    "name": "شلوار راحتی مردانه شادمهر مدل کلاسیک – خاکستری روشن",
     "category": "lounge",
-    "color": "طوسی سنگی روشن",
+    "color": "خاکستری روشن",
     "price": 787000,
     "stock": 50,
+    "basalamStock": 50,
     "sizes": [
       "XL",
       "XXL",
@@ -1255,23 +1256,30 @@
       "XXXXL",
       "5XL"
     ],
-    "description": "شلوار راحتی مردانه شادمهر مدل کلاسیک M580، رنگ طوسی سنگی روشن؛ با پارچه ساده و بافت ریز، تن‌خور آزاد، کمر کشی و دو جیب کاربردی جلو. انتخابی برای استراحت در خانه و استفاده روزمره، در سایزهای XL تا 5XL.",
+    "description": "شلوار راحتی مردانه شادمهر مدل کلاسیک M580، رنگ خاکستری روشن؛ با پارچه ساده و بافت ریز، تن‌خور آزاد، کمر کشی و دو جیب کاربردی جلو. انتخابی برای استراحت در خانه و استفاده روزمره، در سایزهای XL تا 5XL.",
     "material": "پارچه ساده با بافت ریز و دوخت چندردیفه",
     "comingSoon": false,
     "images": [
       {
-        "src": "/images/products/arshakpoosh-lounge-m580-stone-grey-xl-01.png",
-        "alt": "نمای کامل شلوار راحتی طوسی سنگی روشن، نمونه سایز XL"
+        "src": "/images/products/arshakpoosh-lounge-m580-ash-xl-01.jpeg",
+        "alt": "نمای کامل شلوار راحتی خاکستری روشن، نمونه سایز XL"
       },
       {
-        "src": "/images/products/arshakpoosh-lounge-m580-stone-grey-xl-02.png",
-        "alt": "نمای نزدیک بافت پارچه و دوخت شلوار راحتی طوسی سنگی روشن"
+        "src": "/images/products/arshakpoosh-lounge-m580-ash-xl-02.jpeg",
+        "alt": "نمای نزدیک بافت پارچه و دوخت شلوار راحتی خاکستری روشن"
       }
     ],
     "model": "M580",
     "pattern": "ساده",
-    "colorKey": "stone-grey",
+    "colorKey": "ash",
     "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10,
+      "5XL": 10
+    },
+    "basalamSizeStock": {
       "XL": 10,
       "XXL": 10,
       "XXXL": 10,
@@ -1280,24 +1288,17 @@
     },
     "colorPalette": [
       "#c1bdb3"
-    ],
-    "basalamSizeStock": {
-      "XL": 10,
-      "XXL": 10,
-      "XXXL": 10,
-      "XXXXL": 10,
-      "5XL": 10
-    },
-    "basalamStock": 50
+    ]
   },
   {
-    "slug": "lounge-m580-charcoal",
-    "code": "M580-CHARCOAL",
-    "name": "شلوار راحتی مردانه شادمهر مدل کلاسیک – زغالی",
+    "slug": "lounge-m580-grey",
+    "code": "M580-GREY",
+    "name": "شلوار راحتی مردانه شادمهر مدل کلاسیک – طوسی",
     "category": "lounge",
-    "color": "زغالی",
+    "color": "طوسی",
     "price": 787000,
     "stock": 50,
+    "basalamStock": 50,
     "sizes": [
       "XL",
       "XXL",
@@ -1305,23 +1306,30 @@
       "XXXXL",
       "5XL"
     ],
-    "description": "شلوار راحتی مردانه شادمهر مدل کلاسیک M580، رنگ زغالی؛ با پارچه ساده و بافت ریز، تن‌خور آزاد، کمر کشی و دو جیب کاربردی جلو. انتخابی برای استراحت در خانه و استفاده روزمره، در سایزهای XL تا 5XL.",
+    "description": "شلوار راحتی مردانه شادمهر مدل کلاسیک M580، رنگ طوسی؛ با پارچه ساده و بافت ریز، تن‌خور آزاد، کمر کشی و دو جیب کاربردی جلو. انتخابی برای استراحت در خانه و استفاده روزمره، در سایزهای XL تا 5XL.",
     "material": "پارچه ساده با بافت ریز و دوخت چندردیفه",
     "comingSoon": false,
     "images": [
       {
-        "src": "/images/products/arshakpoosh-lounge-m580-charcoal-xl-01.png",
-        "alt": "نمای کامل شلوار راحتی زغالی، نمونه سایز XL"
+        "src": "/images/products/arshakpoosh-lounge-m580-grey-xl-01.jpeg",
+        "alt": "نمای کامل شلوار راحتی طوسی، نمونه سایز XL"
       },
       {
-        "src": "/images/products/arshakpoosh-lounge-m580-charcoal-xl-02.png",
-        "alt": "نمای نزدیک بافت پارچه و دوخت شلوار راحتی زغالی"
+        "src": "/images/products/arshakpoosh-lounge-m580-grey-xl-02.jpeg",
+        "alt": "نمای نزدیک بافت پارچه و دوخت شلوار راحتی طوسی"
       }
     ],
     "model": "M580",
     "pattern": "ساده",
-    "colorKey": "charcoal",
+    "colorKey": "grey",
     "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10,
+      "5XL": 10
+    },
+    "basalamSizeStock": {
       "XL": 10,
       "XXL": 10,
       "XXXL": 10,
@@ -1329,25 +1337,18 @@
       "5XL": 10
     },
     "colorPalette": [
-      "#56534c"
-    ],
-    "basalamSizeStock": {
-      "XL": 10,
-      "XXL": 10,
-      "XXXL": 10,
-      "XXXXL": 10,
-      "5XL": 10
-    },
-    "basalamStock": 50
+      "#87929d"
+    ]
   },
   {
-    "slug": "lounge-m580-sand-khaki",
-    "code": "M580-SAND-KHAKI",
-    "name": "شلوار راحتی مردانه شادمهر مدل کلاسیک – خاکی شنی",
+    "slug": "lounge-m580-khaki",
+    "code": "M580-KHAKI",
+    "name": "شلوار راحتی مردانه شادمهر مدل کلاسیک – خاکی",
     "category": "lounge",
-    "color": "خاکی شنی",
+    "color": "خاکی",
     "price": 787000,
     "stock": 50,
+    "basalamStock": 50,
     "sizes": [
       "XL",
       "XXL",
@@ -1355,23 +1356,30 @@
       "XXXXL",
       "5XL"
     ],
-    "description": "شلوار راحتی مردانه شادمهر مدل کلاسیک M580، رنگ خاکی شنی؛ با پارچه ساده و بافت ریز، تن‌خور آزاد، کمر کشی و دو جیب کاربردی جلو. انتخابی برای استراحت در خانه و استفاده روزمره، در سایزهای XL تا 5XL.",
+    "description": "شلوار راحتی مردانه شادمهر مدل کلاسیک M580، رنگ خاکی؛ با پارچه ساده و بافت ریز، تن‌خور آزاد، کمر کشی و دو جیب کاربردی جلو. انتخابی برای استراحت در خانه و استفاده روزمره، در سایزهای XL تا 5XL.",
     "material": "پارچه ساده با بافت ریز و دوخت چندردیفه",
     "comingSoon": false,
     "images": [
       {
-        "src": "/images/products/arshakpoosh-lounge-m580-sand-khaki-xl-01.png",
-        "alt": "نمای کامل شلوار راحتی خاکی شنی، نمونه سایز XL"
+        "src": "/images/products/arshakpoosh-lounge-m580-khaki-xl-01.jpeg",
+        "alt": "نمای کامل شلوار راحتی خاکی، نمونه سایز XL"
       },
       {
-        "src": "/images/products/arshakpoosh-lounge-m580-sand-khaki-xl-02.png",
-        "alt": "نمای نزدیک بافت پارچه و دوخت شلوار راحتی خاکی شنی"
+        "src": "/images/products/arshakpoosh-lounge-m580-khaki-xl-02.jpeg",
+        "alt": "نمای نزدیک بافت پارچه و دوخت شلوار راحتی خاکی"
       }
     ],
     "model": "M580",
     "pattern": "ساده",
-    "colorKey": "sand-khaki",
+    "colorKey": "khaki",
     "sizeStock": {
+      "XL": 10,
+      "XXL": 10,
+      "XXXL": 10,
+      "XXXXL": 10,
+      "5XL": 10
+    },
+    "basalamSizeStock": {
       "XL": 10,
       "XXL": 10,
       "XXXL": 10,
@@ -1380,14 +1388,6 @@
     },
     "colorPalette": [
       "#b7a17e"
-    ],
-    "basalamSizeStock": {
-      "XL": 10,
-      "XXL": 10,
-      "XXXL": 10,
-      "XXXXL": 10,
-      "5XL": 10
-    },
-    "basalamStock": 50
+    ]
   }
 ]

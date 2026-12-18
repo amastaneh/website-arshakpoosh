@@ -1,7 +1,23 @@
 "use client";
 import {useRef,useState} from "react";
 import Image from "next/image";
-import {Search,Copy,Download,Images,X,Check,ExternalLink,Plus,Edit3} from "lucide-react";
+import {
+  Search,
+  Copy,
+  Download,
+  Images,
+  X,
+  Check,
+  ExternalLink,
+  Plus,
+  Edit3,
+  LayoutGrid,
+  Table2,
+  Loader2,
+  Eye,
+  Save,
+  RotateCcw,
+} from "lucide-react";
 import {
   Product,
   Size,
@@ -9,11 +25,12 @@ import {
   sizes,
   categories,
   categoryLabel,
+  productImage,
   sizePrice,
   siteStockTotal,
   basalamStockTotal,
 } from "@/lib/catalog";
-import {upsertProductAction} from "@/app/admin/actions";
+import {saveProductQuickEditsAction,upsertProductAction} from "@/app/admin/actions";
 import {ColorPalettePicker} from "./color-palette-picker";
 
 type InventoryRow = {
@@ -24,6 +41,13 @@ type InventoryRow = {
   price: number | null;
   siteStock: number | null;
   basalamStock: number | null;
+  views: number;
+};
+
+type CardDraft = {
+  priceK: Partial<Record<Size, string>>;
+  site: Partial<Record<Size, string>>;
+  basalam: Partial<Record<Size, string>>;
 };
 
 const emptyProduct: Product = {
@@ -75,6 +99,7 @@ const headings = [
   "قیمت واحد (تومان)",
   "موجودی سایت",
   "موجودی باسلام",
+  "بازدید",
   "لینک محصول",
   "لینک تصاویر",
 ];
@@ -89,6 +114,7 @@ function values(r: InventoryRow) {
     String(r.price ?? ""),
     String(r.siteStock ?? ""),
     String(r.basalamStock ?? ""),
+    String(r.views),
     location.origin + "/products/" + r.product.slug + "?size=" + r.size.toLowerCase(),
     r.product.images.map((i) => location.origin + i.src).join(" | "),
   ];
@@ -98,9 +124,32 @@ const safe = (v: string) => (/^[=+\-@\t\r]/.test(v) ? "'" + v : v);
 const tsvCell = (v: string) => safe(v).replace(/[\t\r\n]+/g, " ");
 const csvCell = (v: string) => '"' + safe(v).replace(/"/g, '""') + '"';
 
+function initCardDraft(p: Product): CardDraft {
+  const priceK: Partial<Record<Size, string>> = {};
+  const site: Partial<Record<Size, string>> = {};
+  const basalam: Partial<Record<Size, string>> = {};
+  for (const s of p.sizes) {
+    const pr = sizePrice(p, s);
+    priceK[s] = pr === null ? "" : String(pr / 1000);
+    const ss = p.sizeStock?.[s];
+    site[s] = ss === undefined ? "" : String(ss);
+    const bs = p.basalamSizeStock?.[s];
+    basalam[s] = bs === undefined ? "" : String(bs);
+  }
+  return { priceK, site, basalam };
+}
+
 export function InventoryList({ products: initialProducts }: { products: Product[] }) {
   const [items, setItems] = useState<Product[]>(initialProducts);
-  const [saving, setSaving] = useState(false);
+  const [view, setView] = useState<"cards" | "table">("cards");
+  const [savingModal, setSavingModal] = useState(false);
+
+  // Per-card quick edit drafts + save statuses
+  const [cardDrafts, setCardDrafts] = useState<Record<string, CardDraft>>({});
+  const [cardSaving, setCardSaving] = useState<Record<string, boolean>>({});
+  const [cardSaved, setCardSaved] = useState<Record<string, boolean>>({});
+  const [cardError, setCardError] = useState<Record<string, string>>({});
+
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [sizeFilter, setSizeFilter] = useState<"" | Size>("");
@@ -109,7 +158,7 @@ export function InventoryList({ products: initialProducts }: { products: Product
   const [copied, setCopied] = useState("");
   const [gallery, setGallery] = useState<Product | null>(null);
 
-  // Add / Edit popup modal state
+  // Add / Edit full popup modal state
   const [editingSlug, setEditingSlug] = useState<string | null>(null);
   const [focusSize, setFocusSize] = useState<Size | null>(null);
   const [draft, setDraft] = useState<Product>({ ...emptyProduct });
@@ -120,6 +169,164 @@ export function InventoryList({ products: initialProducts }: { products: Product
   const dialog = useRef<HTMLDialogElement>(null);
   const editorDialog = useRef<HTMLDialogElement>(null);
   const fallback = useRef<HTMLTextAreaElement>(null);
+
+  function updateCardField(
+    p: Product,
+    fieldKey: "priceK" | "site" | "basalam",
+    size: Size,
+    val: string
+  ) {
+    setCardError((prev) => {
+      if (!prev[p.slug]) return prev;
+      const next = { ...prev };
+      delete next[p.slug];
+      return next;
+    });
+    setCardSaved((prev) => {
+      if (!prev[p.slug]) return prev;
+      const next = { ...prev };
+      delete next[p.slug];
+      return next;
+    });
+    setCardDrafts((prev) => {
+      const current = prev[p.slug] ?? initCardDraft(p);
+      return {
+        ...prev,
+        [p.slug]: {
+          ...current,
+          [fieldKey]: {
+            ...current[fieldKey],
+            [size]: val,
+          },
+        },
+      };
+    });
+  }
+
+  function discardCardDraft(slug: string) {
+    setCardDrafts((prev) => {
+      const next = { ...prev };
+      delete next[slug];
+      return next;
+    });
+    setCardError((prev) => {
+      const next = { ...prev };
+      delete next[slug];
+      return next;
+    });
+  }
+
+  function isCardDirty(p: Product): boolean {
+    const cd = cardDrafts[p.slug];
+    if (!cd) return false;
+    const base = initCardDraft(p);
+    return p.sizes.some(
+      (s) =>
+        (cd.priceK[s] ?? "") !== (base.priceK[s] ?? "") ||
+        (cd.site[s] ?? "") !== (base.site[s] ?? "") ||
+        (cd.basalam[s] ?? "") !== (base.basalam[s] ?? "")
+    );
+  }
+
+  async function saveCard(p: Product) {
+    const cd = cardDrafts[p.slug];
+    if (!cd || cardSaving[p.slug]) return;
+
+    const nextSizePrice: Partial<Record<Size, number>> = {};
+    const nextSizeStock: Partial<Record<Size, number>> = {};
+    const nextBasalamSizeStock: Partial<Record<Size, number>> = {};
+
+    for (const s of p.sizes) {
+      const rawPrice = (cd.priceK[s] ?? "").trim();
+      if (rawPrice !== "") {
+        const computed = Math.round(Number(rawPrice) * 1000);
+        if (!Number.isSafeInteger(computed) || computed < 0) {
+          setCardError((prev) => ({ ...prev, [p.slug]: `قیمت سایز ${s} نامعتبر است.` }));
+          return;
+        }
+        nextSizePrice[s] = computed;
+      }
+
+      const rawSite = (cd.site[s] ?? "").trim();
+      if (rawSite !== "") {
+        const n = Number(rawSite);
+        if (!Number.isInteger(n) || n < 0) {
+          setCardError((prev) => ({ ...prev, [p.slug]: `موجودی سایت سایز ${s} نامعتبر است.` }));
+          return;
+        }
+        nextSizeStock[s] = n;
+      }
+
+      const rawBasalam = (cd.basalam[s] ?? "").trim();
+      if (rawBasalam !== "") {
+        const n = Number(rawBasalam);
+        if (!Number.isInteger(n) || n < 0) {
+          setCardError((prev) => ({ ...prev, [p.slug]: `موجودی باسلام سایز ${s} نامعتبر است.` }));
+          return;
+        }
+        nextBasalamSizeStock[s] = n;
+      }
+    }
+
+    setCardSaving((prev) => ({ ...prev, [p.slug]: true }));
+    setCardError((prev) => {
+      const next = { ...prev };
+      delete next[p.slug];
+      return next;
+    });
+
+    try {
+      const res = await saveProductQuickEditsAction(p.slug, {
+        sizePrice: nextSizePrice,
+        sizeStock: nextSizeStock,
+        basalamSizeStock: nextBasalamSizeStock,
+      });
+
+      if (!res.ok) {
+        setCardError((prev) => ({ ...prev, [p.slug]: res.error }));
+        return;
+      }
+
+      setItems((prev) =>
+        prev.map((item) =>
+          item.slug === p.slug
+            ? {
+                ...item,
+                price: res.price,
+                stock: res.stock,
+                basalamStock: res.basalamStock,
+                sizePrice: res.sizePrice,
+                sizeStock: res.sizeStock,
+                basalamSizeStock: res.basalamSizeStock,
+              }
+            : item
+        )
+      );
+
+      setCardDrafts((prev) => {
+        const next = { ...prev };
+        delete next[p.slug];
+        return next;
+      });
+      setCardSaved((prev) => ({ ...prev, [p.slug]: true }));
+      setFeedback(`تغییرات «${p.color} (${p.model ?? p.code})» در دیتابیس ذخیره شد.`);
+      setTimeout(() => {
+        setCardSaved((prev) => {
+          const next = { ...prev };
+          delete next[p.slug];
+          return next;
+        });
+      }, 2200);
+    } catch {
+      setCardError((prev) => ({ ...prev, [p.slug]: "خطا در ارتباط با دیتابیس. دوباره تلاش کنید." }));
+    } finally {
+      setCardSaving((prev) => {
+        const next = { ...prev };
+        delete next[p.slug];
+        return next;
+      });
+    }
+  }
 
   function field<K extends keyof Product>(key: K, value: Product[K]) {
     setDraft((p) => ({ ...p, [key]: value }));
@@ -188,7 +395,7 @@ export function InventoryList({ products: initialProducts }: { products: Product
 
   async function saveModal(e: React.FormEvent) {
     e.preventDefault();
-    if (saving) return;
+    if (savingModal) return;
     const colorPalette = (draft.colorPalette ?? []).filter((c) => /^#[0-9a-f]{6}$/i.test(c));
 
     const slug = draft.slug.trim();
@@ -274,7 +481,7 @@ export function InventoryList({ products: initialProducts }: { products: Product
         : basalamTotalInput,
     };
 
-    setSaving(true);
+    setSavingModal(true);
     setEditorError("");
     try {
       const res = await upsertProductAction(nextProduct, editingSlug);
@@ -286,6 +493,7 @@ export function InventoryList({ products: initialProducts }: { products: Product
         ? items.map((p) => (p.slug === editingSlug ? res.product : p))
         : [res.product, ...items];
       setItems(nextItems);
+      discardCardDraft(res.product.slug);
       closeEditorModal();
       setFeedback(
         editingSlug
@@ -295,24 +503,26 @@ export function InventoryList({ products: initialProducts }: { products: Product
     } catch {
       setEditorError("خطا در ارتباط با دیتابیس. دوباره تلاش کنید.");
     } finally {
-      setSaving(false);
+      setSavingModal(false);
     }
   }
 
-  const allRows: InventoryRow[] = items
+  const sortedProducts = items
     .slice()
-    .sort((a, b) => (a.model ?? "Z").localeCompare(b.model ?? "Z") || a.code.localeCompare(b.code))
-    .flatMap((p) =>
-      p.sizes.map((size) => ({
-        id: `${p.slug}::${size}`,
-        sku: `${p.code}-${size}`,
-        product: p,
-        size,
-        price: sizePrice(p, size),
-        siteStock: p.sizeStock?.[size] ?? null,
-        basalamStock: p.basalamSizeStock?.[size] ?? null,
-      }))
-    );
+    .sort((a, b) => (a.model ?? "Z").localeCompare(b.model ?? "Z") || a.code.localeCompare(b.code));
+
+  const allRows: InventoryRow[] = sortedProducts.flatMap((p) =>
+    p.sizes.map((size) => ({
+      id: `${p.slug}::${size}`,
+      sku: `${p.code}-${size}`,
+      product: p,
+      size,
+      price: sizePrice(p, size),
+      siteStock: p.sizeStock?.[size] ?? null,
+      basalamStock: p.basalamSizeStock?.[size] ?? null,
+      views: p.sizeViews?.[size] ?? 0,
+    }))
+  );
 
   const rows = allRows.filter((r) => {
     const p = r.product;
@@ -325,7 +535,17 @@ export function InventoryList({ products: initialProducts }: { products: Product
       .every((q) => normalize([r.sku, p.code, p.model, p.name, p.pattern, p.color, r.size].join(" ")).includes(q));
   });
 
-  const matchingProducts = [...new Map(rows.map((r) => [r.product.slug, r.product])).values()];
+  const groupedCards = (() => {
+    const map = new Map<string, { product: Product; rows: InventoryRow[] }>();
+    for (const r of rows) {
+      const existing = map.get(r.product.slug);
+      if (existing) existing.rows.push(r);
+      else map.set(r.product.slug, { product: r.product, rows: [r] });
+    }
+    return [...map.values()];
+  })();
+
+  const matchingProducts = groupedCards.map((g) => g.product);
   const totalSiteStock =
     sizeFilter || channelFilter
       ? rows.reduce((sum, r) => sum + (r.siteStock ?? 0), 0)
@@ -372,10 +592,8 @@ export function InventoryList({ products: initialProducts }: { products: Product
     <section className="inventory-page">
       <div className="inventory-heading">
         <div>
-          <h1>لیست کالا و موجودی (تفکیک رنگ و سایز)</h1>
-          <p>
-            هر ترکیب «رنگ × سایز» یک ردیف مستقل با قیمت، موجودی سایت و موجودی باسلام جداگانه است (متصل به دیتابیس Neon).
-          </p>
+          <h1>مدیریت کالا و موجودی</h1>
+          <p>قیمت (هزار تومان) و موجودی سایت و باسلام را تغییر دهید و روی ذخیره بزنید</p>
         </div>
         <div className="inventory-export">
           <button type="button" className="button gold" onClick={openAddModal}>
@@ -397,13 +615,9 @@ export function InventoryList({ products: initialProducts }: { products: Product
             {copied === "all" ? <Check size={17} /> : <Copy size={17} />} کپی جدول
           </button>
           <button type="button" className="button navy" onClick={exportCSV} disabled={!rows.length}>
-            <Download size={18} /> CSV / Excel
+            <Download size={18} /> اکسل
           </button>
         </div>
-      </div>
-
-      <div className="inventory-warning">
-        موجودی ثبت‌شده سایت و باسلام را پیش از استفاده حسابداری با شمارش واقعی تطبیق دهید.
       </div>
 
       <div className="inventory-toolbar">
@@ -411,166 +625,397 @@ export function InventoryList({ products: initialProducts }: { products: Product
           <Search size={19} />
           <input
             aria-label="جستجوی کالا"
-            placeholder="جستجو: کد، مدل، رنگ یا سایز"
+            placeholder="جستجو: کد، مدل، رنگ یا سایز..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
           {query && (
-            <button aria-label="پاک کردن جستجو" onClick={() => setQuery("")}>
+            <button type="button" aria-label="پاک کردن جستجو" onClick={() => setQuery("")}>
               <X size={18} />
             </button>
           )}
         </label>
-        <select aria-label="دسته کالا" value={category} onChange={(e) => setCategory(e.target.value)}>
-          <option value="">همه دسته‌ها</option>
-          {categories.map((c) => (
-            <option value={c.id} key={c.id}>
-              {c.label}
-            </option>
-          ))}
-        </select>
-        <select
-          aria-label="فیلتر سایز"
-          value={sizeFilter}
-          onChange={(e) => setSizeFilter(e.target.value as "" | Size)}
-        >
-          <option value="">همه سایزها</option>
-          {sizes.map((s) => (
-            <option value={s} key={s}>
-              {s}
-            </option>
-          ))}
-        </select>
-        <select
-          aria-label="فیلتر کانال موجودی"
-          value={channelFilter}
-          onChange={(e) => setChannelFilter(e.target.value as "" | "site" | "basalam")}
-        >
-          <option value="">همه کانال‌ها</option>
-          <option value="site">فقط موجود در سایت</option>
-          <option value="basalam">فقط موجود در باسلام</option>
-        </select>
+        <div className="inventory-filters-row">
+          <select aria-label="دسته کالا" value={category} onChange={(e) => setCategory(e.target.value)}>
+            <option value="">همه دسته‌ها</option>
+            {categories.map((c) => (
+              <option value={c.id} key={c.id}>
+                {c.label}
+              </option>
+            ))}
+          </select>
+          <select
+            aria-label="فیلتر سایز"
+            value={sizeFilter}
+            onChange={(e) => setSizeFilter(e.target.value as "" | Size)}
+          >
+            <option value="">همه سایزها</option>
+            {sizes.map((s) => (
+              <option value={s} key={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+          <select
+            aria-label="فیلتر کانال موجودی"
+            value={channelFilter}
+            onChange={(e) => setChannelFilter(e.target.value as "" | "site" | "basalam")}
+          >
+            <option value="">همه کانال‌ها</option>
+            <option value="site">موجود در سایت</option>
+            <option value="basalam">موجود در باسلام</option>
+          </select>
+        </div>
       </div>
 
-      <div className="inventory-summary">
-        <span>
-          <b>{digits(rows.length)}</b> ردیف (رنگ × سایز)
-        </span>
-        <span>
-          موجودی سایت: <b>{digits(totalSiteStock)}</b> عدد
-        </span>
-        <span>
-          موجودی باسلام: <b>{digits(totalBasalamStock)}</b> عدد
-        </span>
-        <span className="inventory-feedback" role="status">
-          {feedback}
-        </span>
+      <div className="inventory-bar">
+        <div className="inventory-view-switch" role="group" aria-label="حالت نمایش">
+          <button
+            type="button"
+            className={view === "cards" ? "active" : ""}
+            aria-pressed={view === "cards"}
+            onClick={() => setView("cards")}
+          >
+            <LayoutGrid size={15} /> ویرایش سریع
+          </button>
+          <button
+            type="button"
+            className={view === "table" ? "active" : ""}
+            aria-pressed={view === "table"}
+            onClick={() => setView("table")}
+          >
+            <Table2 size={15} /> جدول حسابداری
+          </button>
+        </div>
+
+        <div className="inventory-summary">
+          <span>
+            <b>{digits(groupedCards.length)}</b> کالا
+          </span>
+          <span className="summary-pill site">
+            سایت: <b>{digits(totalSiteStock)}</b>
+          </span>
+          <span className="summary-pill basalam">
+            باسلام: <b>{digits(totalBasalamStock)}</b>
+          </span>
+          {feedback && (
+            <span className="inventory-feedback" role="status">
+              {feedback}
+            </span>
+          )}
+        </div>
       </div>
 
       <textarea hidden ref={fallback} readOnly className="inventory-copy-fallback" aria-label="متن قابل کپی" />
 
-      <div className="inventory-table-wrap">
-        <table className="inventory-table">
-          <thead>
-            <tr>
-              <th>کد کالا</th>
-              <th>کد مدل</th>
-              <th>نام مدل</th>
-              <th>رنگ</th>
-              <th>سایز</th>
-              <th>قیمت (تومان)</th>
-              <th>موجودی سایت</th>
-              <th>موجودی باسلام</th>
-              <th>عملیات</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => {
-              const p = r.product;
+      {view === "cards" ? (
+        groupedCards.length ? (
+          <div className="quick-cards-grid">
+            {groupedCards.map(({ product: p, rows: pRows }) => {
+              const baseDraft = initCardDraft(p);
+              const cd = cardDrafts[p.slug] ?? baseDraft;
+              const dirty = isCardDirty(p);
+              const isSaving = Boolean(cardSaving[p.slug]);
+              const isSaved = Boolean(cardSaved[p.slug]);
+              const errMsg = cardError[p.slug];
+
               return (
-                <tr key={r.id}>
-                  <td className="inv-code" dir="ltr">
-                    <a
-                      href={`/products/${p.slug}?size=${encodeURIComponent(r.size.toLowerCase())}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inv-sku-link"
-                      title="باز کردن صفحه محصول با این سایز"
-                    >
-                      {r.sku}
-                    </a>
-                  </td>
-                  <td className="inv-model" dir="ltr">
-                    {p.model ?? "—"}
-                  </td>
-                  <td className="inv-name">{modelName(p)}</td>
-                  <td className="inv-color">
-                    <span className="inv-swatch" style={{ background: swatch(p) }} />
-                    {p.color}
-                  </td>
-                  <td className="inv-size" dir="ltr">
-                    <span className="inv-size-badge">{r.size}</span>
-                  </td>
-                  <td className="inv-price">
-                    <span className="inv-mobile-label">قیمت: </span>
-                    {r.price === null ? "—" : digits(r.price)}
-                  </td>
-                  <td className="inv-stock">
-                    <span className="inv-mobile-label">سایت: </span>
-                    <span className={r.siteStock === 0 ? "inv-zero" : "inv-quantity"}>
-                      {r.siteStock === null ? "—" : digits(r.siteStock)}
-                    </span>
-                  </td>
-                  <td className="inv-basalam">
-                    <span className="inv-mobile-label">باسلام: </span>
-                    <span className={r.basalamStock === 0 ? "inv-zero" : "inv-quantity inv-basalam-qty"}>
-                      {r.basalamStock === null ? "—" : digits(r.basalamStock)}
-                    </span>
-                  </td>
-                  <td className="inv-actions">
-                    <a
-                      href={`/products/${p.slug}?size=${encodeURIComponent(r.size.toLowerCase())}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      title="باز کردن صفحه محصول"
-                      aria-label={`باز کردن صفحه ${r.sku}`}
-                    >
-                      <ExternalLink size={18} />
-                    </a>
+                <article
+                  key={p.slug}
+                  className={`quick-card ${dirty ? "is-dirty" : ""} ${isSaved ? "is-saved" : ""}`}
+                >
+                  <div className="quick-card-head">
                     <button
                       type="button"
-                      title="ویرایش محصول"
-                      aria-label={`ویرایش ${r.sku}`}
-                      onClick={() => openEditModal(p, r.size)}
-                    >
-                      <Edit3 size={18} />
-                    </button>
-                    <button
-                      type="button"
-                      title="تصاویر کالا"
-                      aria-label={`تصاویر ${r.sku}`}
+                      className="quick-card-thumb"
+                      onClick={() => p.images.length && openImages(p)}
                       disabled={!p.images.length}
-                      onClick={() => openImages(p)}
+                      title={p.images.length ? "مشاهده تصاویر" : "بدون تصویر"}
                     >
-                      <Images size={18} />
-                      <small>{digits(p.images.length)}</small>
+                      <Image src={productImage(p)} alt={p.name} width={48} height={48} quality={55} />
+                      {p.images.length > 0 && <span>{digits(p.images.length)}</span>}
                     </button>
-                    <button
-                      type="button"
-                      title="کپی ردیف"
-                      aria-label={`کپی ردیف ${r.sku}`}
-                      onClick={() => copy(values(r).map(tsvCell).join("\t"), r.id)}
-                    >
-                      {copied === r.id ? <Check size={18} /> : <Copy size={18} />}
-                    </button>
-                  </td>
-                </tr>
+
+                    <div className="quick-card-info">
+                      <div className="quick-card-title-row">
+                        <h3>{modelName(p)}</h3>
+                        {p.model && (
+                          <span className="quick-model-tag" dir="ltr">
+                            {p.model}
+                          </span>
+                        )}
+                      </div>
+                      <div className="quick-card-sub">
+                        <span className="inv-swatch" style={{ background: swatch(p) }} />
+                        <span>{p.color}</span>
+                        <span className="quick-dot">·</span>
+                        <span className="quick-views-pill" title="کل بازدید این رنگ">
+                          <Eye size={12} /> {digits(p.views ?? 0)}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="quick-card-actions">
+                      <button
+                        type="button"
+                        className="quick-icon-btn"
+                        title="ویرایش کامل مشخصات"
+                        aria-label={`ویرایش ${p.name}`}
+                        onClick={() => openEditModal(p)}
+                      >
+                        <Edit3 size={16} />
+                      </button>
+                      <a
+                        href={`/products/${p.slug}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="quick-icon-btn"
+                        title="مشاهده در فروشگاه"
+                        aria-label={`باز کردن ${p.name}`}
+                      >
+                        <ExternalLink size={16} />
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="quick-matrix">
+                    <div className="quick-matrix-head">
+                      <span>سایز</span>
+                      <span>قیمت (ه.ت)</span>
+                      <span className="col-site">سایت</span>
+                      <span className="col-basalam">باسلام</span>
+                    </div>
+
+                    {pRows.map((r) => {
+                      const priceVal = cd.priceK[r.size] ?? "";
+                      const siteVal = cd.site[r.size] ?? "";
+                      const basalamVal = cd.basalam[r.size] ?? "";
+
+                      const priceDirty = priceVal !== (baseDraft.priceK[r.size] ?? "");
+                      const siteDirty = siteVal !== (baseDraft.site[r.size] ?? "");
+                      const basalamDirty = basalamVal !== (baseDraft.basalam[r.size] ?? "");
+
+                      return (
+                        <div key={r.id} className="quick-matrix-row">
+                          <a
+                            href={`/products/${p.slug}?size=${encodeURIComponent(r.size.toLowerCase())}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="quick-size-pill"
+                            dir="ltr"
+                            title={`باز کردن سایز ${r.size} در سایت`}
+                          >
+                            <b>{r.size}</b>
+                            <small dir="rtl">
+                              <Eye size={10} /> {digits(r.views)}
+                            </small>
+                          </a>
+
+                          <input
+                            type="number"
+                            min="0"
+                            step="any"
+                            inputMode="decimal"
+                            dir="ltr"
+                            className={`qm-input price ${priceDirty ? "dirty" : ""}`}
+                            aria-label={`قیمت سایز ${r.size} به هزار تومان`}
+                            placeholder="—"
+                            value={priceVal}
+                            onFocus={(e) => e.currentTarget.select()}
+                            onChange={(e) => updateCardField(p, "priceK", r.size, e.target.value)}
+                          />
+
+                          <input
+                            type="number"
+                            min="0"
+                            step="1"
+                            inputMode="numeric"
+                            dir="ltr"
+                            className={`qm-input site ${siteDirty ? "dirty" : ""}`}
+                            aria-label={`موجودی سایت سایز ${r.size}`}
+                            placeholder="۰"
+                            value={siteVal}
+                            onFocus={(e) => e.currentTarget.select()}
+                            onChange={(e) => updateCardField(p, "site", r.size, e.target.value)}
+                          />
+
+                          <input
+                            type="number"
+                            min="0"
+                            step="1"
+                            inputMode="numeric"
+                            dir="ltr"
+                            className={`qm-input basalam ${basalamDirty ? "dirty" : ""}`}
+                            aria-label={`موجودی باسلام سایز ${r.size}`}
+                            placeholder="۰"
+                            value={basalamVal}
+                            onFocus={(e) => e.currentTarget.select()}
+                            onChange={(e) => updateCardField(p, "basalam", r.size, e.target.value)}
+                          />
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {errMsg && (
+                    <p className="quick-card-error" role="alert">
+                      {errMsg}
+                    </p>
+                  )}
+
+                  {(dirty || isSaved) && (
+                    <div className="quick-card-foot">
+                      {dirty ? (
+                        <>
+                          <button
+                            type="button"
+                            className="quick-save-btn"
+                            disabled={isSaving}
+                            onClick={() => saveCard(p)}
+                          >
+                            {isSaving ? (
+                              <>
+                                <Loader2 size={15} className="spin" /> در حال ذخیره...
+                              </>
+                            ) : (
+                              <>
+                                <Save size={15} /> ذخیره تغییرات
+                              </>
+                            )}
+                          </button>
+                          <button
+                            type="button"
+                            className="quick-cancel-btn"
+                            disabled={isSaving}
+                            onClick={() => discardCardDraft(p.slug)}
+                            title="برگرداندن تغییرات"
+                          >
+                            <RotateCcw size={15} /> لغو
+                          </button>
+                        </>
+                      ) : (
+                        <span className="quick-saved-badge">
+                          <Check size={15} /> ذخیره شد
+                        </span>
+                      )}
+                    </div>
+                  )}
+                </article>
               );
             })}
-          </tbody>
-        </table>
-        {!rows.length && <p className="inventory-empty">کالایی مطابق جستجو یافت نشد.</p>}
-      </div>
+          </div>
+        ) : (
+          <p className="inventory-empty">کالایی مطابق جستجو یافت نشد.</p>
+        )
+      ) : (
+        <div className="inventory-table-wrap">
+          <table className="inventory-table">
+            <thead>
+              <tr>
+                <th>کد کالا</th>
+                <th>کد مدل</th>
+                <th>نام مدل</th>
+                <th>رنگ</th>
+                <th>سایز</th>
+                <th>قیمت (تومان)</th>
+                <th>موجودی سایت</th>
+                <th>موجودی باسلام</th>
+                <th>بازدید</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => {
+                const p = r.product;
+                return (
+                  <tr key={r.id}>
+                    <td className="inv-code" dir="ltr">
+                      <a
+                        href={`/products/${p.slug}?size=${encodeURIComponent(r.size.toLowerCase())}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inv-sku-link"
+                        title="باز کردن صفحه محصول با این سایز"
+                      >
+                        {r.sku}
+                      </a>
+                    </td>
+                    <td className="inv-model" dir="ltr">
+                      {p.model ?? "—"}
+                    </td>
+                    <td className="inv-name">{modelName(p)}</td>
+                    <td className="inv-color">
+                      <span className="inv-swatch" style={{ background: swatch(p) }} />
+                      {p.color}
+                    </td>
+                    <td className="inv-size" dir="ltr">
+                      <span className="inv-size-badge">{r.size}</span>
+                    </td>
+                    <td className="inv-price">
+                      <span className="inv-mobile-label">قیمت: </span>
+                      {r.price === null ? "—" : digits(r.price)}
+                    </td>
+                    <td className="inv-stock">
+                      <span className="inv-mobile-label">سایت: </span>
+                      <span className={r.siteStock === 0 ? "inv-zero" : "inv-quantity"}>
+                        {r.siteStock === null ? "—" : digits(r.siteStock)}
+                      </span>
+                    </td>
+                    <td className="inv-basalam">
+                      <span className="inv-mobile-label">باسلام: </span>
+                      <span className={r.basalamStock === 0 ? "inv-zero" : "inv-quantity inv-basalam-qty"}>
+                        {r.basalamStock === null ? "—" : digits(r.basalamStock)}
+                      </span>
+                    </td>
+                    <td className="inv-views">
+                      <span className="inv-mobile-label">بازدید: </span>
+                      <span>{digits(r.views)}</span>
+                    </td>
+                    <td className="inv-actions">
+                      <a
+                        href={`/products/${p.slug}?size=${encodeURIComponent(r.size.toLowerCase())}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        title="باز کردن صفحه محصول"
+                        aria-label={`باز کردن صفحه ${r.sku}`}
+                      >
+                        <ExternalLink size={18} />
+                      </a>
+                      <button
+                        type="button"
+                        title="ویرایش محصول"
+                        aria-label={`ویرایش ${r.sku}`}
+                        onClick={() => openEditModal(p, r.size)}
+                      >
+                        <Edit3 size={18} />
+                      </button>
+                      <button
+                        type="button"
+                        title="تصاویر کالا"
+                        aria-label={`تصاویر ${r.sku}`}
+                        disabled={!p.images.length}
+                        onClick={() => openImages(p)}
+                      >
+                        <Images size={18} />
+                        <small>{digits(p.images.length)}</small>
+                      </button>
+                      <button
+                        type="button"
+                        title="کپی ردیف"
+                        aria-label={`کپی ردیف ${r.sku}`}
+                        onClick={() => copy(values(r).map(tsvCell).join("\t"), r.id)}
+                      >
+                        {copied === r.id ? <Check size={18} /> : <Copy size={18} />}
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          {!rows.length && <p className="inventory-empty">کالایی مطابق جستجو یافت نشد.</p>}
+        </div>
+      )}
 
       {/* Images Gallery Dialog */}
       <dialog
@@ -863,8 +1308,8 @@ export function InventoryList({ products: initialProducts }: { products: Product
             </label>
 
             <div className="inventory-modal-actions">
-              <button className="button navy" type="submit" disabled={saving}>
-                {saving ? "در حال ذخیره..." : editingSlug ? "ذخیره تغییرات" : "ثبت محصول"}
+              <button className="button navy" type="submit" disabled={savingModal}>
+                {savingModal ? "در حال ذخیره..." : editingSlug ? "ذخیره تغییرات" : "ثبت محصول"}
               </button>
               <button className="button outline" type="button" onClick={closeEditorModal}>
                 انصراف
