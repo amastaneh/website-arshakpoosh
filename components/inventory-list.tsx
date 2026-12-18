@@ -11,8 +11,6 @@ import {
   ExternalLink,
   Plus,
   Edit3,
-  LayoutGrid,
-  Table2,
   Loader2,
   Eye,
   Save,
@@ -139,9 +137,14 @@ function initCardDraft(p: Product): CardDraft {
   return { priceK, site, basalam };
 }
 
-export function InventoryList({ products: initialProducts }: { products: Product[] }) {
+export function InventoryList({
+  products: initialProducts,
+  mode = "cards",
+}: {
+  products: Product[];
+  mode?: "cards" | "table";
+}) {
   const [items, setItems] = useState<Product[]>(initialProducts);
-  const [view, setView] = useState<"cards" | "table">("cards");
   const [savingModal, setSavingModal] = useState(false);
 
   // Per-card quick edit drafts + save statuses
@@ -592,31 +595,39 @@ export function InventoryList({ products: initialProducts }: { products: Product
     <section className="inventory-page">
       <div className="inventory-heading">
         <div>
-          <h1>مدیریت کالا و موجودی</h1>
-          <p>قیمت (هزار تومان) و موجودی سایت و باسلام را تغییر دهید و روی ذخیره بزنید</p>
+          <h1>{mode === "cards" ? "ویرایش سریع موجودی و قیمت" : "جدول حسابداری و موجودی"}</h1>
+          <p>
+            {mode === "cards"
+              ? "قیمت (هزار تومان) و موجودی سایت و باسلام را تغییر دهید و روی ذخیره بزنید"
+              : "لیست کامل تفکیک رنگ و سایز، آمار بازدید و خروجی اکسل"}
+          </p>
         </div>
         <div className="inventory-export">
           <button type="button" className="button gold" onClick={openAddModal}>
             <Plus size={18} /> افزودن محصول
           </button>
-          <button
-            type="button"
-            className="button outline"
-            onClick={() =>
-              copy(
-                [headings, ...rows.map(values)]
-                  .map((row) => row.map(tsvCell).join("\t"))
-                  .join("\n"),
-                "all"
-              )
-            }
-            disabled={!rows.length}
-          >
-            {copied === "all" ? <Check size={17} /> : <Copy size={17} />} کپی جدول
-          </button>
-          <button type="button" className="button navy" onClick={exportCSV} disabled={!rows.length}>
-            <Download size={18} /> اکسل
-          </button>
+          {mode === "table" && (
+            <>
+              <button
+                type="button"
+                className="button outline"
+                onClick={() =>
+                  copy(
+                    [headings, ...rows.map(values)]
+                      .map((row) => row.map(tsvCell).join("\t"))
+                      .join("\n"),
+                    "all"
+                  )
+                }
+                disabled={!rows.length}
+              >
+                {copied === "all" ? <Check size={17} /> : <Copy size={17} />} کپی جدول
+              </button>
+              <button type="button" className="button navy" onClick={exportCSV} disabled={!rows.length}>
+                <Download size={18} /> اکسل
+              </button>
+            </>
+          )}
         </div>
       </div>
 
@@ -669,28 +680,10 @@ export function InventoryList({ products: initialProducts }: { products: Product
       </div>
 
       <div className="inventory-bar">
-        <div className="inventory-view-switch" role="group" aria-label="حالت نمایش">
-          <button
-            type="button"
-            className={view === "cards" ? "active" : ""}
-            aria-pressed={view === "cards"}
-            onClick={() => setView("cards")}
-          >
-            <LayoutGrid size={15} /> ویرایش سریع
-          </button>
-          <button
-            type="button"
-            className={view === "table" ? "active" : ""}
-            aria-pressed={view === "table"}
-            onClick={() => setView("table")}
-          >
-            <Table2 size={15} /> جدول حسابداری
-          </button>
-        </div>
-
         <div className="inventory-summary">
           <span>
-            <b>{digits(groupedCards.length)}</b> کالا
+            <b>{digits(mode === "cards" ? groupedCards.length : rows.length)}</b>{" "}
+            {mode === "cards" ? "کالا" : "ردیف (رنگ × سایز)"}
           </span>
           <span className="summary-pill site">
             سایت: <b>{digits(totalSiteStock)}</b>
@@ -708,7 +701,7 @@ export function InventoryList({ products: initialProducts }: { products: Product
 
       <textarea hidden ref={fallback} readOnly className="inventory-copy-fallback" aria-label="متن قابل کپی" />
 
-      {view === "cards" ? (
+      {mode === "cards" ? (
         groupedCards.length ? (
           <div className="quick-cards-grid">
             {groupedCards.map(({ product: p, rows: pRows }) => {

@@ -185,6 +185,7 @@ export async function upsertProductAction(
   revalidatePath(`/products/${slug}`);
   if (originalSlug && originalSlug !== slug) revalidatePath(`/products/${originalSlug}`);
   revalidatePath("/admin");
+  revalidatePath("/admin/quick-edit");
   revalidatePath("/admin/inventory");
 
   const saved: Product = {
@@ -311,6 +312,7 @@ export async function saveProductQuickEditsAction(
   revalidatePath("/products");
   revalidatePath(`/products/${slug}`);
   revalidatePath("/admin");
+  revalidatePath("/admin/quick-edit");
   revalidatePath("/admin/inventory");
 
   return {

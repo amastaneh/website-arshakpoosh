@@ -1,5 +1,5 @@
 import Link from "next/link";
-import {ListChecks,ArrowLeft,Package,Layers,ArchiveX} from "lucide-react";
+import {SlidersHorizontal,Table2,ArrowLeft,Package,Layers,ArchiveX} from "lucide-react";
 import {isAdmin} from "./actions";
 import {LoginForm} from "@/components/admin-editor";
 import {getProductsUncached} from "@/lib/products";
@@ -16,6 +16,7 @@ export default async function Admin(){
  <div><Package size={21}/><strong>{n(siteUnits)}</strong><span>موجودی سایت</span></div>
  <div><ArchiveX size={21}/><strong>{n(basalamUnits)}</strong><span>موجودی باسلام</span></div>
  </div><div className="admin-dashboard-links">
- <Link href="/admin/inventory"><div className="admin-tile-icon"><ListChecks size={25}/></div><div><h2>لیست کالا و موجودی</h2><p>تفکیک رنگ و سایز، افزودن و ویرایش کالا، موجودی سایت و باسلام و خروجی اکسل</p></div><ArrowLeft size={20}/></Link>
+ <Link href="/admin/quick-edit"><div className="admin-tile-icon"><SlidersHorizontal size={25}/></div><div><h2>ویرایش سریع</h2><p>تغییر سریع قیمت و موجودی سایت و باسلام برای هر سایز با ذخیره یکجا</p></div><ArrowLeft size={20}/></Link>
+ <Link href="/admin/inventory"><div className="admin-tile-icon"><Table2 size={25}/></div><div><h2>جدول حسابداری</h2><p>لیست کامل تفکیک رنگ و سایز، بازدید، کپی جدول و خروجی اکسل</p></div><ArrowLeft size={20}/></Link>
  </div></section>
 }
