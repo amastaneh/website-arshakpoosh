@@ -97,12 +97,12 @@ export async function upsertProductAction(
   for (const s of validSizes) {
     const sVal = input.sizeStock?.[s];
     if (sVal !== undefined) {
-      if (!Number.isInteger(sVal) || sVal < 0) return { ok: false, error: `موجودی سایت سایز ${s} نامعتبر است.` };
+      if (!Number.isInteger(sVal) || sVal < 0) return { ok: false, error: `موجودی انبار عمده‌فروشی سایز ${s} نامعتبر است.` };
       sizeStock[s] = sVal;
     }
     const bVal = input.basalamSizeStock?.[s];
     if (bVal !== undefined) {
-      if (!Number.isInteger(bVal) || bVal < 0) return { ok: false, error: `موجودی باسلام سایز ${s} نامعتبر است.` };
+      if (!Number.isInteger(bVal) || bVal < 0) return { ok: false, error: `موجودی انبار باسلام سایز ${s} نامعتبر است.` };
       basalamSizeStock[s] = bVal;
     }
     const pVal = input.sizePrice?.[s];
@@ -270,7 +270,7 @@ export async function saveProductQuickEditsAction(
     const sVal = payload.sizeStock?.[s];
     if (sVal !== undefined) {
       if (!Number.isInteger(sVal) || sVal < 0) {
-        return { ok: false, error: `موجودی سایت سایز ${s} نامعتبر است.` };
+        return { ok: false, error: `موجودی انبار عمده‌فروشی سایز ${s} نامعتبر است.` };
       }
       nextSizeStock[s] = sVal;
     }
@@ -278,7 +278,7 @@ export async function saveProductQuickEditsAction(
     const bVal = payload.basalamSizeStock?.[s];
     if (bVal !== undefined) {
       if (!Number.isInteger(bVal) || bVal < 0) {
-        return { ok: false, error: `موجودی باسلام سایز ${s} نامعتبر است.` };
+        return { ok: false, error: `موجودی انبار باسلام سایز ${s} نامعتبر است.` };
       }
       nextBasalamSizeStock[s] = bVal;
     }

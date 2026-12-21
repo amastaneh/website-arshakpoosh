@@ -95,8 +95,8 @@ const headings = [
   "رنگ",
   "سایز",
   "قیمت واحد (تومان)",
-  "موجودی سایت",
-  "موجودی باسلام",
+  "انبار عمده‌فروشی",
+  "انبار باسلام",
   "بازدید",
   "لینک محصول",
   "لینک تصاویر",
@@ -254,7 +254,7 @@ export function InventoryList({
       if (rawSite !== "") {
         const n = Number(rawSite);
         if (!Number.isInteger(n) || n < 0) {
-          setCardError((prev) => ({ ...prev, [p.slug]: `موجودی سایت سایز ${s} نامعتبر است.` }));
+          setCardError((prev) => ({ ...prev, [p.slug]: `موجودی انبار عمده‌فروشی سایز ${s} نامعتبر است.` }));
           return;
         }
         nextSizeStock[s] = n;
@@ -264,7 +264,7 @@ export function InventoryList({
       if (rawBasalam !== "") {
         const n = Number(rawBasalam);
         if (!Number.isInteger(n) || n < 0) {
-          setCardError((prev) => ({ ...prev, [p.slug]: `موجودی باسلام سایز ${s} نامعتبر است.` }));
+          setCardError((prev) => ({ ...prev, [p.slug]: `موجودی انبار باسلام سایز ${s} نامعتبر است.` }));
           return;
         }
         nextBasalamSizeStock[s] = n;
@@ -598,8 +598,8 @@ export function InventoryList({
           <h1>{mode === "cards" ? "ویرایش سریع موجودی و قیمت" : "جدول حسابداری و موجودی"}</h1>
           <p>
             {mode === "cards"
-              ? "قیمت (هزار تومان) و موجودی سایت و باسلام را تغییر دهید و روی ذخیره بزنید"
-              : "لیست کامل تفکیک رنگ و سایز، آمار بازدید و خروجی اکسل"}
+              ? "قیمت (هزار تومان) و موجودی انبار عمده‌فروشی و انبار باسلام را تغییر دهید و روی ذخیره بزنید"
+              : "لیست کامل تفکیک رنگ و سایز، موجودی دو انبار، آمار بازدید و خروجی اکسل"}
           </p>
         </div>
         <div className="inventory-export">
@@ -668,13 +668,13 @@ export function InventoryList({
             ))}
           </select>
           <select
-            aria-label="فیلتر کانال موجودی"
+            aria-label="فیلتر انبار"
             value={channelFilter}
             onChange={(e) => setChannelFilter(e.target.value as "" | "site" | "basalam")}
           >
-            <option value="">همه کانال‌ها</option>
-            <option value="site">موجود در سایت</option>
-            <option value="basalam">موجود در باسلام</option>
+            <option value="">همه انبارها</option>
+            <option value="site">موجود در انبار عمده</option>
+            <option value="basalam">موجود در انبار باسلام</option>
           </select>
         </div>
       </div>
@@ -686,10 +686,10 @@ export function InventoryList({
             {mode === "cards" ? "کالا" : "ردیف (رنگ × سایز)"}
           </span>
           <span className="summary-pill site">
-            سایت: <b>{digits(totalSiteStock)}</b>
+            انبار عمده: <b>{digits(totalSiteStock)}</b>
           </span>
           <span className="summary-pill basalam">
-            باسلام: <b>{digits(totalBasalamStock)}</b>
+            انبار باسلام: <b>{digits(totalBasalamStock)}</b>
           </span>
           {feedback && (
             <span className="inventory-feedback" role="status">
@@ -775,7 +775,7 @@ export function InventoryList({
                     <div className="quick-matrix-head">
                       <span>سایز</span>
                       <span>قیمت (ه.ت)</span>
-                      <span className="col-site">سایت</span>
+                      <span className="col-site">عمده</span>
                       <span className="col-basalam">باسلام</span>
                     </div>
 
@@ -825,7 +825,7 @@ export function InventoryList({
                             inputMode="numeric"
                             dir="ltr"
                             className={`qm-input site ${siteDirty ? "dirty" : ""}`}
-                            aria-label={`موجودی سایت سایز ${r.size}`}
+                            aria-label={`انبار عمده‌فروشی سایز ${r.size}`}
                             placeholder="۰"
                             value={siteVal}
                             onFocus={(e) => e.currentTarget.select()}
@@ -839,7 +839,7 @@ export function InventoryList({
                             inputMode="numeric"
                             dir="ltr"
                             className={`qm-input basalam ${basalamDirty ? "dirty" : ""}`}
-                            aria-label={`موجودی باسلام سایز ${r.size}`}
+                            aria-label={`انبار باسلام سایز ${r.size}`}
                             placeholder="۰"
                             value={basalamVal}
                             onFocus={(e) => e.currentTarget.select()}
@@ -911,8 +911,8 @@ export function InventoryList({
                 <th>رنگ</th>
                 <th>سایز</th>
                 <th>قیمت (تومان)</th>
-                <th>موجودی سایت</th>
-                <th>موجودی باسلام</th>
+                <th>انبار عمده‌فروشی</th>
+                <th>انبار باسلام</th>
                 <th>بازدید</th>
                 <th>عملیات</th>
               </tr>
@@ -949,7 +949,7 @@ export function InventoryList({
                       {r.price === null ? "—" : digits(r.price)}
                     </td>
                     <td className="inv-stock">
-                      <span className="inv-mobile-label">سایت: </span>
+                      <span className="inv-mobile-label">عمده: </span>
                       <span className={r.siteStock === 0 ? "inv-zero" : "inv-quantity"}>
                         {r.siteStock === null ? "—" : digits(r.siteStock)}
                       </span>
@@ -1078,7 +1078,7 @@ export function InventoryList({
               <p>
                 {editingSlug
                   ? `${draft.code} · ${draft.color}${focusSize ? ` (سایز انتخابی: ${focusSize})` : ""}`
-                  : "مشخصات، قیمت و موجودی سایت و باسلام را وارد کنید"}
+                  : "مشخصات، قیمت و موجودی انبار عمده‌فروشی و انبار باسلام را وارد کنید"}
               </p>
             </div>
             <button type="button" aria-label="بستن پنجره" onClick={closeEditorModal}>
@@ -1183,7 +1183,7 @@ export function InventoryList({
             </fieldset>
 
             <fieldset>
-              <legend>قیمت و موجودی هر سایز (سایت و باسلام)</legend>
+              <legend>قیمت و موجودی هر سایز (انبار عمده و باسلام)</legend>
               <label>
                 واحد قیمت
                 <select value={unit} onChange={(e) => changeUnit(Number(e.target.value))}>
@@ -1195,8 +1195,8 @@ export function InventoryList({
                 <div className="variant-matrix-head">
                   <span>سایز</span>
                   <span>قیمت ({unit === 1000 ? "هزار ت" : "میلیون ت"})</span>
-                  <span>موجودی سایت</span>
-                  <span>موجودی باسلام</span>
+                  <span>انبار عمده</span>
+                  <span>انبار باسلام</span>
                 </div>
                 {draft.sizes.map((s) => (
                   <div
@@ -1223,7 +1223,7 @@ export function InventoryList({
                       type="number"
                       min="0"
                       step="1"
-                      aria-label={`موجودی سایت سایز ${s}`}
+                      aria-label={`انبار عمده‌فروشی سایز ${s}`}
                       placeholder="۰"
                       value={draft.sizeStock?.[s] ?? ""}
                       onChange={(e) => {
@@ -1237,7 +1237,7 @@ export function InventoryList({
                       type="number"
                       min="0"
                       step="1"
-                      aria-label={`موجودی باسلام سایز ${s}`}
+                      aria-label={`انبار باسلام سایز ${s}`}
                       placeholder="۰"
                       value={draft.basalamSizeStock?.[s] ?? ""}
                       onChange={(e) => {

@@ -1,8 +1,8 @@
 "use client";
 import {useState} from "react";
 import Link from "next/link";
-import {Search, X, SlidersHorizontal, Check, ChevronDown, PackageOpen, LayoutGrid, ArrowDownUp} from "lucide-react";
-import {categories,sizes,Product,Category,Size,groupProducts,available,minPrice,sizeAvailable,modelKey} from "@/lib/catalog";
+import {Search, X, SlidersHorizontal, Check, ChevronDown, LayoutGrid, ArrowDownUp} from "lucide-react";
+import {categories,sizes,Product,Category,Size,groupProducts,minPrice,sizeAvailable,modelKey} from "@/lib/catalog";
 import {ModelCard} from "./product-card";
 
 const toggle=<T,>(values:T[],value:T)=>values.includes(value)?values.filter(v=>v!==value):[...values,value];
@@ -16,7 +16,6 @@ export function CatalogFilters({products,initialCategory}:{products:Product[];in
  const [category,setCategory]=useState<Category|"all">(categories.some(c=>c.id===initialCategory)?initialCategory as Category:"all");
  const [selectedSizes,setSizes]=useState<Size[]>([]);
  const [query,setQuery]=useState("");
- const [inStock,setInStock]=useState(false);
  const [model,setModel]=useState("");
  const [pattern,setPattern]=useState("");
  const [colors,setColors]=useState<string[]>([]);
@@ -24,23 +23,22 @@ export function CatalogFilters({products,initialCategory}:{products:Product[];in
  const [showColors,setShowColors]=useState(false);
  const [colorQuery,setColorQuery]=useState("");
  const [sort,setSort]=useState("default");
- const base=products.filter(p=>category==="all"?p.images.length>0||available(p):p.category===category);
+ const base=products.filter(p=>category==="all"?true:p.category===category);
  const models=[...new Set(base.flatMap(p=>p.model?[p.model]:[]))].sort();
  const patterns=[...new Set(base.flatMap(p=>p.pattern?[p.pattern]:[]))];
  const colorOptions=[...new Map(base.map(p=>[p.color,p])).values()];
  const filtered=base.filter(p=>
-  (!selectedSizes.length||selectedSizes.some(s=>sizeAvailable(p,s)))&&(!inStock||available(p))&&(!model||p.model===model)&&(!pattern||p.pattern===pattern)&&(!colors.length||colors.includes(p.color))&&normalize(query).split(" ").every(term=>normalize([p.name,p.code,p.color,p.colorKey,p.pattern,p.model].join(" ")).includes(term)));
+  (!selectedSizes.length||selectedSizes.some(s=>sizeAvailable(p,s)))&&(!model||p.model===model)&&(!pattern||p.pattern===pattern)&&(!colors.length||colors.includes(p.color))&&normalize(query).split(" ").every(term=>normalize([p.name,p.code,p.color,p.colorKey,p.pattern,p.model].join(" ")).includes(term)));
  const groups=groupProducts(filtered);
  if(sort!=="default")groups.sort((a,b)=>{
-   const price=(g:Product[])=>Math.min(...g.filter(p=>available(p)&&minPrice(p)!==null).map(p=>minPrice(p)!));
+   const price=(g:Product[])=>Math.min(...g.filter(p=>minPrice(p)!==null).map(p=>minPrice(p)!));
    const pa=price(a),pb=price(b);if(pa===pb)return 0;if(!Number.isFinite(pa))return 1;if(!Number.isFinite(pb))return -1;
    return sort==="low"?pa-pb:pb-pa;
  });
- const count=selectedSizes.length+colors.length+Number(!!model)+Number(!!pattern)+Number(inStock);
+ const count=selectedSizes.length+colors.length+Number(!!model)+Number(!!pattern);
  const hasFilters=!!(count||query||category!=="all"||sort!=="default");
  function selectCategory(c:Category|"all"){setCategory(c);setModel("");setPattern("");setColors([]);setColorQuery("");setShowColors(false)}
- function clear(){selectCategory("all");setSizes([]);setQuery("");setInStock(false);setSort("default")}
- const categoryUnavailable=category!=="all"&&base.every(p=>!available(p))&&!query&&!count;
+ function clear(){selectCategory("all");setSizes([]);setQuery("");setSort("default")}
  return <>
  <section className="catalog-panel" aria-label="جستجو و فیلتر محصولات">
   <div className="catalog-search-row">
@@ -62,10 +60,10 @@ export function CatalogFilters({products,initialCategory}:{products:Product[];in
     <div className="catalog-color-control"><span>رنگ‌بندی</span><button className="catalog-color-trigger" onClick={()=>setShowColors(!showColors)} aria-expanded={showColors} aria-controls="catalog-colors"><span className="catalog-palette-stack">{(colors.length?colorOptions.filter(p=>colors.includes(p.color)):colorOptions).slice(0,3).map(p=><i key={p.color} className="palette-disc" style={{background:palette(p.colorPalette)}}/>)}</span><span>{colors.length?`${colors.length.toLocaleString("fa-IR")} رنگ انتخاب‌شده`:"همه رنگ‌ها"}</span><ChevronDown size={17}/></button></div>
    </div>
    {showColors&&<div id="catalog-colors" className="catalog-color-panel"><div className="catalog-color-top"><label className="search-field"><Search size={17}/><input aria-label="جستجوی رنگ" placeholder="جستجوی رنگ" value={colorQuery} onChange={e=>setColorQuery(e.target.value)}/></label><button onClick={()=>setColors([])}>همه رنگ‌ها</button><button aria-label="بستن رنگ‌ها" onClick={()=>setShowColors(false)}><X size={20}/></button></div><div className="catalog-color-options">{colorOptions.filter(p=>normalize(p.color).includes(normalize(colorQuery))).map(p=><button key={p.color} className={colors.includes(p.color)?"active":""} aria-pressed={colors.includes(p.color)} onClick={()=>setColors(toggle(colors,p.color))}><i className="palette-disc" style={{background:palette(p.colorPalette)}}/><span>{p.color}</span>{colors.includes(p.color)&&<Check size={16}/>}</button>)}</div></div>}
-   <div className="catalog-filter-foot"><label className="catalog-stock-toggle"><input type="checkbox" checked={inStock} onChange={e=>setInStock(e.target.checked)}/><span className="switch-track"/><span>فقط محصولات موجود</span></label>{hasFilters&&<button className="catalog-reset" onClick={clear}><X size={15}/> پاک کردن فیلترها</button>}</div>
+   {hasFilters&&<div className="catalog-filter-foot"><button className="catalog-reset" onClick={clear}><X size={15}/> پاک کردن فیلترها</button></div>}
   </div>}
  </section>
- <div className="catalog-results"><p aria-live="polite">{categoryUnavailable?"بدون موجودی":<>{groups.length.toLocaleString("fa-IR")} مدل <span>·</span> {filtered.length.toLocaleString("fa-IR")} گزینه</>}</p><label><ArrowDownUp size={17}/><select aria-label="ترتیب نمایش" value={sort} onChange={e=>setSort(e.target.value)}><option value="default">ترتیب پیش‌فرض</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option></select></label></div>
- {categoryUnavailable?<div className="empty-state"><PackageOpen size={36}/><h2>فعلاً ناموجود</h2><p>برای اطلاع از موجودی جدید با ما در ارتباط باشید.</p><Link href="/contact" className="button navy">ارتباط با فروشگاه</Link></div>:filtered.length?<div className="product-grid">{groups.map(group=><ModelCard key={modelKey(group[0])} variants={group}/>)}</div>:<div className="empty-state"><Search size={36}/><h2>محصولی پیدا نشد</h2><p>فیلترها را تغییر دهید و دوباره جستجو کنید.</p><button className="button navy" onClick={clear}>نمایش همه محصولات</button></div>}
+ <div className="catalog-results"><p aria-live="polite">{groups.length.toLocaleString("fa-IR")} مدل <span>·</span> {filtered.length.toLocaleString("fa-IR")} گزینه</p><label><ArrowDownUp size={17}/><select aria-label="ترتیب نمایش" value={sort} onChange={e=>setSort(e.target.value)}><option value="default">ترتیب پیش‌فرض</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option></select></label></div>
+ {filtered.length?<div className="product-grid">{groups.map(group=><ModelCard key={modelKey(group[0])} variants={group}/>)}</div>:<div className="empty-state"><Search size={36}/><h2>محصولی پیدا نشد</h2><p>فیلترها را تغییر دهید و دوباره جستجو کنید.</p><button className="button navy" onClick={clear}>نمایش همه محصولات</button></div>}
  </>
 }

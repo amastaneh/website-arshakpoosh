@@ -2,8 +2,8 @@
 import {useEffect,useRef,useState} from "react";
 import {ProductGallery} from "./product-gallery";
 import Link from "next/link";
-import {ArrowRight, Phone, MessageSquareText, Ruler, Check, Share2} from "lucide-react";
-import {available,categoryLabel,formatPrice,phone,priceRangeLabel,Product,Size,sizes,sizePrice,stockLabel,sizeAvailable} from "@/lib/catalog";
+import {ArrowRight, Phone, MessageSquareText, Ruler, Share2} from "lucide-react";
+import {categoryLabel,formatPrice,phone,priceRangeLabel,Product,Size,sizes,sizePrice,sizeAvailable} from "@/lib/catalog";
 import {FabricSwatch} from "./product-card";
 import {SizeTable} from "./size-table";
 import {formatMeasurement,formatRange,pajamaMeasurements} from "@/lib/size-guide";
@@ -82,7 +82,6 @@ export function ProductDetail({product:p,variants=[]}:{product:Product;variants?
    <div className="detail-info">
     <div className="detail-label">
      <span>{categoryLabel(p.category)} • <b dir="ltr">{p.code}</b></span>
-     <span className={`status ${available(p)?"in-stock":"soon"}`}>{available(p)?<><Check size={15}/> موجود</>:stockLabel(p)}</span>
     </div>
     <h1>{p.name}</h1>
     <p className="detail-color">رنگ: {p.color}{p.model&&<> · مدل <b dir="ltr">{p.model}</b></>}{p.pattern&&<> · {p.pattern}</>}</p>
@@ -97,31 +96,31 @@ export function ProductDetail({product:p,variants=[]}:{product:Product;variants?
       </div>
      </div>
     )}
-    {available(p)&&(
+    {p.sizes.length>0&&(
      <div className="size-selector" ref={selector}>
       <div className="section-heading">
        <h2>انتخاب سایز</h2>
        <button className="inline-size-guide" type="button" aria-expanded={guideOpen} aria-controls="product-size-guide" onClick={openGuide}><Ruler size={18}/> راهنمای سایز</button>
       </div>
       <div className="size-options">
-       {p.sizes.map(s=><button key={s} type="button" dir="ltr" disabled={!sizeAvailable(p,s)} className={selected===s?"pill selected":"pill"} aria-pressed={selected===s} onClick={()=>selectSize(s)}>{s}</button>)}
+       {p.sizes.map(s=><button key={s} type="button" dir="ltr" className={selected===s?"pill selected":"pill"} aria-pressed={selected===s} onClick={()=>selectSize(s)}>{s}</button>)}
       </div>
       {selected&&p.category==="pajamas"&&<p className="small muted mt-2" aria-live="polite">{measurements?`دور کمر ${formatRange(measurements.waist)} و قد شلوار ${formatMeasurement(measurements.length)} سانتی‌متر (با خطای ۲ تا ۳ سانتی‌متر).`:"برای دریافت اندازه دقیق این سایز با فروشگاه تماس بگیرید."}</p>}
       <p className="notice" aria-live="polite">{notice}</p>
      </div>
     )}
-    {available(p)&&<div className="detail-price" aria-live="polite">{selected?formatPrice(sizePrice(p,selected)):priceRangeLabel(p)}</div>}
+    <div className="detail-price" aria-live="polite">{selected?formatPrice(sizePrice(p,selected)):priceRangeLabel(p)}</div>
     <p className="detail-desc">{p.description}</p>
     {p.material&&<div className="material"><b>جنس: </b>{p.material}</div>}
-    {available(p)&&(
+    {p.sizes.length>0&&(
      <details id="product-size-guide" ref={guide} open={guideOpen} onToggle={e=>setGuideOpen(e.currentTarget.open)} className="details-box">
       <summary><Ruler size={19}/> جدول راهنمای سایزبندی</summary>
       <SizeTable category={p.category} availableSizes={p.sizes}/>
      </details>
     )}
     <div className="detail-actions">
-     <a className="button navy" href={`tel:${phone}`}><Phone size={20}/> {available(p)?"تماس برای سفارش":"تماس با فروشگاه"}</a>
-     {available(p)?selected?<a className="button gold" href={sms}><MessageSquareText size={20}/> ارسال پیامک سفارش</a>:<button className="button gold" onClick={requestSize}><MessageSquareText size={20}/> ارسال پیامک سفارش</button>:<a className="button gold" href={`sms:${phone}?body=${encodeURIComponent("سلام، درباره موجودی "+p.name+" سؤال دارم.")}`}>اطلاع از موجودی جدید</a>}
+     <a className="button navy" href={`tel:${phone}`}><Phone size={20}/> تماس برای سفارش</a>
+     {selected?<a className="button gold" href={sms}><MessageSquareText size={20}/> ارسال پیامک سفارش</a>:<button className="button gold" onClick={requestSize}><MessageSquareText size={20}/> ارسال پیامک سفارش</button>}
     </div>
    </div>
   </div>

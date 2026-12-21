@@ -42,9 +42,7 @@ export function groupMinPrice(variants:Product[]):number|null{
  return list.length?Math.min(...list):null;
 }
 export function groupPriceLabel(variants:Product[]):string{
- const avail=variants.filter(available);
- const source=avail.length?avail:variants;
- const list=source.flatMap(productPrices);
+ const list=variants.flatMap(productPrices);
  if(!list.length)return formatPrice(null);
  const min=Math.min(...list),max=Math.max(...list);
  return min===max?formatPrice(min):`از ${formatPrice(min)}`;
@@ -63,10 +61,10 @@ export function basalamStockTotal(p:Product):number|null{
 }
 export const categoryLabel = (id:Category) => categories.find(c=>c.id===id)?.label ?? id;
 export const productImage = (p:Product) => p.images[0]?.src ?? "/images/placeholder.webp";
-export const available = (p:Product) => {const total=siteStockTotal(p);return !p.comingSoon && total!==null && total>0;};
+export const available = (p:Product) => !p.comingSoon;
 
-export const stockLabel = (p:Product) => available(p) ? "موجود" : p.comingSoon ? "ناموجود" : siteStockTotal(p)===null ? "استعلام موجودی" : "ناموجود";
-export const sizeAvailable = (p:Product,s:Size) => !p.comingSoon && siteStockTotal(p)!==0 && p.sizes.includes(s) && p.sizeStock?.[s]!==0;
+export const stockLabel = (p:Product) => p.comingSoon ? "به‌زودی" : "";
+export const sizeAvailable = (p:Product,s:Size) => p.sizes.includes(s);
 export const modelKey = (p:Product) => p.model ? p.category+":"+p.model : p.slug;
 export function groupProducts(list:Product[]){const groups=new Map<string,Product[]>();for(const p of list){const k=modelKey(p);const current=groups.get(k);if(current)current.push(p);else groups.set(k,[p]);}return [...groups.values()];}
 
