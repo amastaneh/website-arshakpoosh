@@ -18,13 +18,13 @@ export function ProductGallery({images}:{images:Photo[]}){
  function close(){setZoomed(false);setMagnified(false)}
  return <div>
   <div className="gallery" onTouchStart={e=>{start.current=e.touches[0].clientX}} onTouchEnd={e=>{if(start.current!==null){const diff=e.changedTouches[0].clientX-start.current;if(Math.abs(diff)>45){move(diff>0?1:-1);e.preventDefault()}start.current=null}}}>
-   <button className="gallery-photo-button" aria-label="بزرگ‌نمایی تصویر محصول" onClick={()=>images.length&&setZoomed(true)} type="button" disabled={!images.length}><Image src={photos[current].src} alt={photos[current].alt} fill priority={current===0} sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 899px) calc(100vw - 48px), 560px" quality={65} className="object-contain"/></button>
+   <button className="gallery-photo-button" aria-label="بزرگ‌نمایی تصویر محصول" onClick={()=>images.length&&setZoomed(true)} type="button" disabled={!images.length}><Image src={photos[current].src} alt={photos[current].alt} fill priority={current===0} sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 899px) calc(100vw - 48px), 560px" quality={65} className="object-cover"/></button>
    {images.length>0&&<button className="gallery-zoom" aria-label="نمایش تصویر با کیفیت اصلی" onClick={()=>setZoomed(true)}><Maximize2 size={20}/></button>}
    {photos.length>1&&<><button className="gallery-prev" onClick={()=>move(-1)} aria-label="تصویر قبلی"><ChevronRight/></button><button className="gallery-next" onClick={()=>move(1)} aria-label="تصویر بعدی"><ChevronLeft/></button></>}
   </div>
   {photos.length>1&&<><div className="gallery-dots">{photos.map((img,i)=><button key={img.src} className={i===current?"active":""} onClick={()=>setCurrent(i)} aria-label={img.alt} aria-pressed={i===current}/>)}</div><div className="thumbnails">{photos.map((img,i)=><button key={img.src} className={i===current?"active":""} onClick={()=>setCurrent(i)} aria-label={img.alt} aria-pressed={i===current}><Image src={img.src} alt="" width={76} height={76} quality={55}/></button>)}</div></>}
   {images.length>0&&<p className="small muted mt-2">برای مشاهده جزئیات پارچه، روی تصویر بزنید. سایز روی لیبل صرفاً نمونه است.</p>}
-  <dialog ref={dialog} className="photo-lightbox" aria-label="نمای بزرگ تصویر محصول" onClose={close} onCancel={close} onKeyDown={e=>{if(!magnified&&photos.length>1){if(e.key==="ArrowLeft")move(1);if(e.key==="ArrowRight")move(-1)}}}>
+  <dialog ref={dialog} className="photo-lightbox" aria-label="نمای بزرگ تصویر محصول" onClick={e=>{if(e.target===dialog.current)close()}} onClose={close} onCancel={close} onKeyDown={e=>{if(!magnified&&photos.length>1){if(e.key==="ArrowLeft")move(1);if(e.key==="ArrowRight")move(-1)}}}>
    {zoomed&&<>
     <div ref={pan} className={`lightbox-pan ${magnified?"magnified":""}`}
       onClick={e=>{if(e.target===pan.current&&!magnified)close()}}

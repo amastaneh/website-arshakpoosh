@@ -15,6 +15,8 @@ import {
   Eye,
   Save,
   RotateCcw,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import {
   Product,
@@ -121,6 +123,127 @@ function values(r: InventoryRow) {
 const safe = (v: string) => (/^[=+\-@\t\r]/.test(v) ? "'" + v : v);
 const tsvCell = (v: string) => safe(v).replace(/[\t\r\n]+/g, " ");
 const csvCell = (v: string) => '"' + safe(v).replace(/"/g, '""') + '"';
+
+function QuickPhotoStage({
+  product: p,
+  onEdit,
+}: {
+  product: Product;
+  onEdit: () => void;
+}) {
+  const [idx, setIdx] = useState(0);
+  const touchX = useRef<number | null>(null);
+  const imgs = p.images.length
+    ? p.images
+    : [{ src: productImage(p), alt: p.name }];
+  const safeIdx = idx < imgs.length ? idx : 0;
+  const current = imgs[safeIdx];
+  const hasMultiple = imgs.length > 1;
+
+  function prev() {
+    setIdx((i) => (i - 1 + imgs.length) % imgs.length);
+  }
+  function next() {
+    setIdx((i) => (i + 1) % imgs.length);
+  }
+
+  return (
+    <div
+      className="quick-photo-stage"
+      onTouchStart={(e) => {
+        touchX.current = e.touches[0]?.clientX ?? null;
+      }}
+      onTouchEnd={(e) => {
+        if (!hasMultiple || touchX.current === null) return;
+        const dx = (e.changedTouches[0]?.clientX ?? touchX.current) - touchX.current;
+        touchX.current = null;
+        if (Math.abs(dx) > 35) {
+          if (dx > 0) prev();
+          else next();
+        }
+      }}
+    >
+      <Image
+        key={current.src}
+        src={current.src}
+        alt={current.alt || p.name}
+        fill
+        sizes="(max-width: 700px) calc(100vw - 32px), 380px"
+        quality={65}
+        className="quick-photo-img"
+      />
+
+      <div className="quick-photo-top">
+        <div className="quick-photo-badges">
+          {p.model && (
+            <span className="quick-photo-badge" dir="ltr">
+              {p.model}
+            </span>
+          )}
+          {hasMultiple && (
+            <span className="quick-photo-badge counter" dir="ltr">
+              {digits(safeIdx + 1)}/{digits(imgs.length)}
+            </span>
+          )}
+        </div>
+        <div className="quick-photo-actions">
+          <button
+            type="button"
+            className="quick-photo-icon"
+            title="ویرایش کامل مشخصات"
+            aria-label={`ویرایش ${p.name}`}
+            onClick={onEdit}
+          >
+            <Edit3 size={16} />
+          </button>
+          <a
+            href={`/products/${p.slug}`}
+            target="_blank"
+            rel="noreferrer"
+            className="quick-photo-icon"
+            title="مشاهده در فروشگاه"
+            aria-label={`باز کردن ${p.name}`}
+          >
+            <ExternalLink size={16} />
+          </a>
+        </div>
+      </div>
+
+      {hasMultiple && (
+        <>
+          <button
+            type="button"
+            className="quick-photo-nav prev"
+            aria-label="تصویر قبلی"
+            onClick={prev}
+          >
+            <ChevronRight size={18} />
+          </button>
+          <button
+            type="button"
+            className="quick-photo-nav next"
+            aria-label="تصویر بعدی"
+            onClick={next}
+          >
+            <ChevronLeft size={18} />
+          </button>
+          <div className="quick-photo-dots" role="tablist" aria-label="تصاویر محصول">
+            {imgs.map((img, i) => (
+              <button
+                key={`${img.src}-${i}`}
+                type="button"
+                aria-label={`تصویر ${i + 1}`}
+                aria-pressed={i === safeIdx}
+                className={i === safeIdx ? "active" : ""}
+                onClick={() => setIdx(i)}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
 function initCardDraft(p: Product): CardDraft {
   const priceK: Partial<Record<Size, string>> = {};
@@ -717,57 +840,22 @@ export function InventoryList({
                   key={p.slug}
                   className={`quick-card ${dirty ? "is-dirty" : ""} ${isSaved ? "is-saved" : ""}`}
                 >
-                  <div className="quick-card-head">
-                    <button
-                      type="button"
-                      className="quick-card-thumb"
-                      onClick={() => p.images.length && openImages(p)}
-                      disabled={!p.images.length}
-                      title={p.images.length ? "مشاهده تصاویر" : "بدون تصویر"}
-                    >
-                      <Image src={productImage(p)} alt={p.name} width={48} height={48} quality={55} />
-                      {p.images.length > 0 && <span>{digits(p.images.length)}</span>}
-                    </button>
+                  <QuickPhotoStage product={p} onEdit={() => openEditModal(p)} />
 
+                  <div className="quick-card-head">
                     <div className="quick-card-info">
                       <div className="quick-card-title-row">
                         <h3>{modelName(p)}</h3>
-                        {p.model && (
-                          <span className="quick-model-tag" dir="ltr">
-                            {p.model}
-                          </span>
-                        )}
+                        <span className="quick-views-pill" title="کل بازدید این رنگ">
+                          <Eye size={12} /> {digits(p.views ?? 0)}
+                        </span>
                       </div>
                       <div className="quick-card-sub">
                         <span className="inv-swatch" style={{ background: swatch(p) }} />
                         <span>{p.color}</span>
                         <span className="quick-dot">·</span>
-                        <span className="quick-views-pill" title="کل بازدید این رنگ">
-                          <Eye size={12} /> {digits(p.views ?? 0)}
-                        </span>
+                        <span dir="ltr">{p.code}</span>
                       </div>
-                    </div>
-
-                    <div className="quick-card-actions">
-                      <button
-                        type="button"
-                        className="quick-icon-btn"
-                        title="ویرایش کامل مشخصات"
-                        aria-label={`ویرایش ${p.name}`}
-                        onClick={() => openEditModal(p)}
-                      >
-                        <Edit3 size={16} />
-                      </button>
-                      <a
-                        href={`/products/${p.slug}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="quick-icon-btn"
-                        title="مشاهده در فروشگاه"
-                        aria-label={`باز کردن ${p.name}`}
-                      >
-                        <ExternalLink size={16} />
-                      </a>
                     </div>
                   </div>
 
@@ -911,8 +999,8 @@ export function InventoryList({
                 <th>رنگ</th>
                 <th>سایز</th>
                 <th>قیمت (تومان)</th>
-                <th>انبار عمده‌فروشی</th>
-                <th>انبار باسلام</th>
+                <th>عمده</th>
+                <th>باسلام</th>
                 <th>بازدید</th>
                 <th>عملیات</th>
               </tr>
@@ -936,7 +1024,17 @@ export function InventoryList({
                     <td className="inv-model" dir="ltr">
                       {p.model ?? "—"}
                     </td>
-                    <td className="inv-name">{modelName(p)}</td>
+                    <td className="inv-name">
+                      <a
+                        href={`/products/${p.slug}?size=${encodeURIComponent(r.size.toLowerCase())}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inv-name-link"
+                        title="باز کردن صفحه محصول با این سایز"
+                      >
+                        {modelName(p)}
+                      </a>
+                    </td>
                     <td className="inv-color">
                       <span className="inv-swatch" style={{ background: swatch(p) }} />
                       {p.color}
@@ -965,22 +1063,13 @@ export function InventoryList({
                       <span>{digits(r.views)}</span>
                     </td>
                     <td className="inv-actions">
-                      <a
-                        href={`/products/${p.slug}?size=${encodeURIComponent(r.size.toLowerCase())}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        title="باز کردن صفحه محصول"
-                        aria-label={`باز کردن صفحه ${r.sku}`}
-                      >
-                        <ExternalLink size={18} />
-                      </a>
                       <button
                         type="button"
                         title="ویرایش محصول"
                         aria-label={`ویرایش ${r.sku}`}
                         onClick={() => openEditModal(p, r.size)}
                       >
-                        <Edit3 size={18} />
+                        <Edit3 size={17} />
                       </button>
                       <button
                         type="button"
@@ -989,16 +1078,8 @@ export function InventoryList({
                         disabled={!p.images.length}
                         onClick={() => openImages(p)}
                       >
-                        <Images size={18} />
+                        <Images size={17} />
                         <small>{digits(p.images.length)}</small>
-                      </button>
-                      <button
-                        type="button"
-                        title="کپی ردیف"
-                        aria-label={`کپی ردیف ${r.sku}`}
-                        onClick={() => copy(values(r).map(tsvCell).join("\t"), r.id)}
-                      >
-                        {copied === r.id ? <Check size={18} /> : <Copy size={18} />}
                       </button>
                     </td>
                   </tr>
